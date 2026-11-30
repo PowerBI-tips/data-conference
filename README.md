@@ -1,6 +1,6 @@
 # Get your MCP and Skills.md here: Agentic Development to the MAX
 
-Full-day pre-conference workshop at Power Conference 2026, Prague, for intermediate and experienced Power BI and Fabric practitioners (level 200 to 300). It runs on December 2, 2026, from 9:00 to 17:00, at the Clarion Congress Hotel Prague. The day is for Power BI developers who have tried GitHub Copilot but do not yet have a structured workflow, Fabric developers and data engineers who want to see where MCP servers fit, and tech leads and architects who want hands-on evidence before recommending agentic tools. Teaching blocks and hands-on labs alternate through apps, semantic models, and reports.
+Full-day pre-conference workshop at Power Conference 2026, Prague, for intermediate and experienced Power BI and Fabric practitioners (level 200 to 300). It runs on December 2, 2026, from 9:00 to 17:00, at the Clarion Congress Hotel Prague. The day is for Power BI developers who have tried GitHub Copilot but do not yet have a structured workflow, Fabric developers and data engineers who want to see where MCP servers fit, and tech leads and architects who want hands-on evidence before recommending agentic tools. The day is seven blocks. After setup, each block is a lecture followed by a hands-on lab, moving through apps, semantic models, and reports.
 
 ## What you'll learn
 
@@ -13,25 +13,64 @@ Full-day pre-conference workshop at Power Conference 2026, Prague, for intermedi
 
 ## Agenda
 
-| Time | Block |
-| --- | --- |
-| 9:00 to 9:15 | Arrival and setup check |
-| 9:15 to 9:45 | Block 1. Intros and getting started with agents |
-| 9:45 to 10:15 | Block 2. Power BI Desktop: build an app |
-| 10:15 to 10:45 | Block 3. Lab 1: Desktop apps |
-| 10:45 to 11:00 | Break |
-| 11:00 to 11:30 | Block 4. Rayfin app building with Rayfin Fabricator |
-| 11:30 to 12:00 | Block 5. Lab 2: install and build with Rayfin Fabricator |
-| 12:00 to 12:45 | Lunch |
-| 12:45 to 13:15 | Block 6. Building with Rayfin inside VS Code |
-| 13:15 to 13:45 | Block 7. Lab 3: build from a Rayfin template |
-| 13:45 to 14:15 | Block 8. Model development with MCP servers |
-| 14:15 to 14:45 | Block 9. Lab 4: MCP servers to shape the model |
-| 14:45 to 15:00 | Break |
-| 15:00 to 15:30 | Block 10. Shaping PBIP with agents |
-| 15:30 to 16:00 | Block 11. Lab 5: report pages, visuals and themes |
-| 16:00 to 16:30 | Block 12. Wrap up and final thoughts |
-| 16:30 to 17:00 | Block 13. Lab 6: open Q&A and final projects |
+Lab numbers follow the slide deck: Lab 1 in Block 2, Lab 2 in Block 3, Lab 4 in Block 4, Lab 5 in Block 5, Lab 3 in Block 6, and Lab 6 in Block 7.
+
+### Block 1. 9:00 to 9:30. Setup, Wi-Fi, Self-Check, and Getting Started with Agents (Part 1)
+
+- Cover and Wi-Fi.
+- Room self-check: Power BI Desktop signed in, VS Code Copilot Chat in Agent mode, and Fabricator installed.
+- How the day runs: 30 minutes of lecture, then 30 minutes of hands-on lab.
+- Getting started with agents.
+
+### Block 2. 9:30 to 10:45. Agents and Power BI Desktop Apps
+
+- Four building blocks: agent, harness, tools, and skills.
+- Anatomy of a skill and a tool call.
+- Guidelines and a mental model.
+- Anatomy of a Fabric app.
+- Setup, connecting GitHub Copilot, and a published semantic model.
+
+**Lab 1. 10:15 to 10:45. Building an App in Power BI Desktop (Schedule Builder).** Steps and the scraped dataset are in [lab1/README.md](lab1/README.md) (`lab1/data/`).
+
+### Break. 10:45 to 11:00
+
+### Block 3. 11:00 to 12:00. Rayfin Fabricator App
+
+- Build and refine.
+- What Rayfin is (Fabric apps).
+- Security example (Fabric UDFs).
+- Installing Fabricator.
+- Capabilities tour and tip wrap-up.
+
+**Lab 2. 11:30 to 12:00. Session Takeaway Card Maker.** Coming soon in `lab2/`.
+
+### Lunch. 12:00 to 13:00
+
+### Block 4. 13:00 to 14:00. Desktop Models with MCP
+
+Model development with MCP servers: the Power BI Modeling MCP, connecting to Desktop models, and shaping measures and metadata safely.
+
+**Lab 4. 13:30 to 14:00. MCP Servers to Shape the Model.** Coming soon in `lab4/`.
+
+### Block 5. 14:00 to 15:00. Shaping PBIP with Agents
+
+PBIP project format, report pages, visuals, themes, and verifying with the Desktop Bridge.
+
+**Lab 5. 14:30 to 15:00. Report Pages, Visuals, and Themes.** Coming soon in `lab5/`.
+
+### Block 6. 15:00 to 16:00. Building with Rayfin inside VS Code
+
+Scaffold from the official Rayfin template gallery ([microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin)), then build and customize in VS Code with Copilot Chat in Agent mode.
+
+**Lab 3. 15:30 to 16:00. Build with VS Code from a Rayfin Template.** Coming soon in `lab3/`.
+
+### Block 7. 16:00 to 17:00. Wrap Up and Final Thoughts
+
+- Recap and decision map.
+- Skills and prompt library walkthrough.
+- Next steps, versioning skills, and measuring the win.
+
+**Lab 6. 16:30 to 17:00. Open Q&A and Final Projects.** Coming soon in `lab6/`.
 
 ## Prerequisites
 
@@ -49,16 +88,16 @@ Business and enterprise Copilot accounts need an admin to turn on the "MCP serve
 
 ## Labs
 
-1. **Lab 1: Desktop apps.** Build a Power Conference 2026 Schedule Builder in Power BI Desktop for Apps. Steps and data: [lab1/README.md](lab1/README.md).
-2. **Lab 2: Rayfin Fabricator.** Install Fabricator and build a small working app.
-3. **Lab 3: Rayfin template.** Scaffold an app from the Rayfin template gallery and customize it with the agent in VS Code.
-4. **Lab 4: MCP servers.** Connect the agent to a model and improve it through MCP.
-5. **Lab 5: PBIP report.** Use the agent to reshape an existing PBIP report and verify it with the Desktop Bridge.
-6. **Lab 6: Open Q&A.** Apply the day to your own project and get answers.
+1. **Lab 1: Building an App in Power BI Desktop (Schedule Builder).** Block 2, 10:15 to 10:45. Steps and data: [lab1/README.md](lab1/README.md).
+2. **Lab 2: Session Takeaway Card Maker.** Block 3, 11:30 to 12:00. Coming soon in `lab2/`.
+3. **Lab 3: Build with VS Code from a Rayfin Template.** Block 6, 15:30 to 16:00. Coming soon in `lab3/`.
+4. **Lab 4: MCP Servers to Shape the Model.** Block 4, 13:30 to 14:00. Coming soon in `lab4/`.
+5. **Lab 5: Report Pages, Visuals, and Themes.** Block 5, 14:30 to 15:00. Coming soon in `lab5/`.
+6. **Lab 6: Open Q&A and Final Projects.** Block 7, 16:30 to 17:00. Coming soon in `lab6/`.
 
 ## Materials
 
-Lab 1 steps, prompts, and the conference data files are in [lab1/README.md](lab1/README.md). Coming soon: the other lab instructions, a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
+Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. `lab2/` through `lab6/` are coming soon. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
 
 ## Useful links
 
