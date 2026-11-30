@@ -1,0 +1,371 @@
+[
+  {
+    "speaker_id": "74d1e00b-8cb4-4fba-a782-cc9e48670bfd",
+    "name": "Adam Poslední",
+    "tagline": "Fabric Data Engineering | Power Apps | Power Automate",
+    "bio": "",
+    "photo_url": "https://cdn.sessionize.com/image/97e5-200o200o2-XTtBUJzakh7DaJYgejTZg2.jpg",
+    "session_ids": [
+      "1395576"
+    ]
+  },
+  {
+    "speaker_id": "3c2dccea-d68a-425d-ac21-4086496d06cd",
+    "name": "Alexander Arvidsson",
+    "tagline": "Making Data Matter",
+    "bio": "Alexander is the Lead Data Transformation Architect at Advania in Sweden, where he spends his days helping clients of all shapes and sizes to take better care of - and make more sense of - their data.\nHe has spent the last 29 years poking around with data, databases, and related infrastructure services such as storage, networking, and virtualization, occasionally emerging from the technical darkness to attend a Star Wars convention somewhere in the world.\nHe is a long-time Data Platform MVP, frequent international speaker, podcaster, Pluralsight author, blogger, and a Microsoft Certified Trainer, focusing on the Microsoft data platform stack.",
+    "photo_url": "https://cdn.sessionize.com/image/ee61-200o200o2-PpeGx4x6j9Q8CJDV2npqY5.png",
+    "session_ids": [
+      "1219421"
+    ]
+  },
+  {
+    "speaker_id": "14a50614-f33b-4dcb-b8a8-763a1623ecf2",
+    "name": "Anouck Fierens",
+    "tagline": "MVP | MCT",
+    "bio": "Anouck is specializing in Microsoft 365 and the Power Platform. She has more than 12 years of experience working with Microsoft technology, starting as a SharePoint developer and evolving to a modern workplace engineer. She is skilled in designing and implementing solutions for SharePoint and Teams, as well as leveraging the low/no code capabilities of the Power Platform to create apps, flows, and chatbots.\nAs a Microsoft Certified Trainer, Anouck is highly qualified to provide all your training needs, whether you want to take an official Microsoft course or a custom-made one tailored to your organization. She is also a Microsoft Most Valuable Professional (MVP) in M365 and Business Applications.\nAnouck is passionate about empowering people to work smarter and faster with Microsoft 365. She loves to share her knowledge and best practices through blogs, webinars, and events. She is always eager to learn new things and explore new possibilities with Microsoft technology.",
+    "photo_url": "https://cdn.sessionize.com/image/9e4b-200o200o2-QrwcijafSEgdFRmzHjcotP.jpg",
+    "session_ids": [
+      "1279090"
+    ]
+  },
+  {
+    "speaker_id": "caf510c2-96ab-486d-8f3e-f1b43c41c901",
+    "name": "Balazs Horvath",
+    "tagline": "Founder, Lead Architect at VisualLabs",
+    "bio": "Balazs Horvath has spent thirteen years on both sides of software projects, first implementing Microsoft transformations at KPMG and HCL, now running a Microsoft Partner Company he built. As Founder of VisualLabs, serving clients across the UK, US and Europe, he works with CFOs and COOs on the decisions that make technology investments actually change how a business performs, increasingly on where AI hype turns into AI value.",
+    "photo_url": "https://cdn.sessionize.com/image/71a6-200o200o2-LLc2fA13cV8vJX2vKqKyfc.png",
+    "session_ids": [
+      "1213467"
+    ]
+  },
+  {
+    "speaker_id": "e9735820-91a2-49ca-a713-f292d7168f5e",
+    "name": "Bas Land",
+    "tagline": "Data Architect / Microsoft Dataplatform MVP & MCT",
+    "bio": "Bas has founded Kimura and is an experienced Data Solution Architect with over 12 years as a consultant in various technologies but focusing on Microsoft Fabric currently. \nHe speaks, creates YouTube videos, and blogs about these experiences to share knowledge with the community. \nHe holds a Microsoft Dataplatform MVP award and is a Microsoft Certified Trainer.\nIn his spare time he likes to practice sports (Brazilian jiu-jitsu, running, weight lifting) and also to travel with his wife, son, and their three-year-old dachshund Chester.",
+    "photo_url": "https://cdn.sessionize.com/image/3b19-200o200o2-f4N66DYTSg3nQmtQ9iEdnX.jpg",
+    "session_ids": [
+      "1182373"
+    ]
+  },
+  {
+    "speaker_id": "1fdb7870-e14d-490f-b863-324d9500be93",
+    "name": "Ben den Blanken",
+    "tagline": "Microsoft Business Applications MVP, Copilot Studio and Power Platform Expert at Wortell",
+    "bio": "Enabling people to create meaningful connections with their customers through technology is what drives me. Over the years, I’ve learned that real impact doesn’t come from tools alone, but from aligning people around a shared goal and giving them the confidence and space to contribute.\nThat belief is what originally drew me to the Power Platform and it’s exactly why AI is a natural next step, not a change in direction. Where low-code empowered business teams to build apps, automate processes, and generate insights themselves, AI takes this a step further by amplifying human capability rather than replacing it.\nI’m motivated by working closely with end users, understanding their challenges, and turning their ideas into practical solutions, whether that’s through apps, automation, or intelligent agent. The technology evolves, but my focus stays the same: empowering people to shape their own success, together.",
+    "photo_url": "https://cdn.sessionize.com/image/1fcb-200o200o2-ETBcBUKojHXNnr564FB53r.jpg",
+    "session_ids": [
+      "1169600",
+      "1198457"
+    ]
+  },
+  {
+    "speaker_id": "7a1e8d33-8ad7-4a11-a038-a82ec48d9c23",
+    "name": "Blake Beckemeyer",
+    "tagline": "Solution Advisor - Applied Information Sciences",
+    "bio": "Blake, a technical lead of Power Platform and Fabric solutions at Applied Information Sciences, eagerly shares knowledge around low-code and analytical products, constantly searching for opportunities for integration and simplification in any solution he works on and proposes. He started out in the mortgage industry and quickly saw the need for data-driven decisions that ultimately led him to Power BI, then Power Platform, and at present focusing on solution design and low-code governance. He loves a good challenge such as migrating messy legacy data to Power Platform, designing complex semantic models in Power BI, and showing others new things. He lives in Indiana and maintains an active professional singing schedule, giving him a signature energetic and visceral presentational style, even if there’s no singing involved!",
+    "photo_url": "https://cdn.sessionize.com/image/794f-200o200o2-aT1aSkWhTnYQyM3xYcN7oC.jpg",
+    "session_ids": [
+      "1251688"
+    ]
+  },
+  {
+    "speaker_id": "f18488dc-6252-494a-83a1-ee9d21f5d136",
+    "name": "Bülent Altinsoy",
+    "tagline": "Microsoft MVP & MCT | Power Platform & Copilot Studio Senior Expert @ Avanade | International Speaker | Community Leader | Content Creator | Trainer | Mentor",
+    "bio": "Bülent works at Avanade since over a decade and as Senior Expert in Power Platform and Copilot Studio in Germany. \nHis passion is to share his knowledge and learnings around Power Platform & Dynamics 365. Bülent is a Microsoft MVP since 2025 and an MCT since 2021.",
+    "photo_url": "https://cdn.sessionize.com/image/6b6d-200o200o2-Wp1Hc1e1khKtCA9sPuSU5R.png",
+    "session_ids": [
+      "1174773"
+    ]
+  },
+  {
+    "speaker_id": "b2aa67b1-d97b-4687-8613-c24a3f209801",
+    "name": "Carl Cookson",
+    "tagline": "Microsoft Architect, MVP",
+    "bio": "Power Platform seasoned (ex) developer with a passion for community and enabling everyone.\nI am a seasoned professional developer who has experience with Dynamics 365 as well as other CRMs for over 20 years.\nMicrosoft MVP for Business Applications since 2020",
+    "photo_url": "https://cdn.sessionize.com/image/9573-200o200o2-9J529CPqBWRHNaUKZPM2HX.png",
+    "session_ids": [
+      "1282521"
+    ]
+  },
+  {
+    "speaker_id": "45fa5d30-1045-4ac5-93cb-cc6e59072b8a",
+    "name": "Cathrine Bruvold",
+    "tagline": "Head of Power Platform & MVP",
+    "bio": "Microsoft Business Applications MVP in Power Apps. \nPower Platform enthusiast and solution architect with great passion for building and developing functional & aestethic Power Apps and Copilot Studio Agents ✨",
+    "photo_url": "https://cdn.sessionize.com/image/c4ed-200o200o2-9UPzmyWpX3MLtU7PgAG51Q.jpg",
+    "session_ids": [
+      "1217801"
+    ]
+  },
+  {
+    "speaker_id": "9d69bf45-0e60-4803-b7e3-21aca8c893db",
+    "name": "David Lorenzo",
+    "tagline": "Microsoft MVP Business Apps | Power Platform Solutions Architect at Prodware",
+    "bio": "Desde 2010 en el mundo .NET, diseñando y construyendo soluciones basadas en Azure. Desde 2021, enfocado más al mundo Power Platform y la Inteligencia Artifical.",
+    "photo_url": "https://cdn.sessionize.com/image/c200-200o200o2-41D5J85pPocQMUSf7L2PDA.jpg",
+    "session_ids": [
+      "1200548",
+      "1245869"
+    ]
+  },
+  {
+    "speaker_id": "5b08b32a-1f66-4336-b203-a038fb8a3427",
+    "name": "Elvira Cekrezi",
+    "tagline": "Power Platform Developer",
+    "bio": "I transform challenges into seamless solutions- automating workflows, building custom apps, and resolving complex issues with ease.\nWith Power Apps, Power Automate, and Power Pages, I streamline processes, elevate efficiency, and bring innovation to life.",
+    "photo_url": "https://cdn.sessionize.com/image/5311-200o200o2-QRRe1muX4hjTXrpuPPuQRv.png",
+    "session_ids": [
+      "1212577"
+    ]
+  },
+  {
+    "speaker_id": "351e8dd2-233e-451e-b3b3-98ade150b9a5",
+    "name": "Gerjon Kunst",
+    "tagline": "CTO | Microsoft MVP | AI | CLOUD | EUC | MCT | Tech Optimist | Host “Impact of AI Explored” | Public Speaker",
+    "bio": "Gerjon Kunst works as CTO at RawWorks in het Netherlands, focusing on AI, future Workspace and Cloud. He has been awarded the Microsoft MVP tile for his work in AI. Gerjon has 25 years of experience in the IT business starting as a system engineer working his way up to a IT pro with broad and in depth knowledge of AI, Workspace and Cloud. Gerjon is a known presenter on Expertslive, Azure/M365/Citrix User Groups and E2EVC. He has a Podcast called the Impact of AI: Explored with James 'O Regan and as he is a Microsoft Certified Trainer you might have met him in a classroom somewhere",
+    "photo_url": "https://cdn.sessionize.com/image/c239-200o200o2-GVQ9xwnhBFx8njcAPkexfr.jpg",
+    "session_ids": [
+      "1192284"
+    ]
+  },
+  {
+    "speaker_id": "3b96b6c8-6517-4485-9044-ee1c8706203e",
+    "name": "Hugo Bernier",
+    "tagline": "Enterprise Platform Architect",
+    "bio": "Hugo is the world's laziest developer. He will always look for the easiest way to solve a problem. \nHe is also a member of the Microsoft 365 Patterns and Practices (PnP) team. \nAs a Microsoft MVP and former McKinsey & Company consultant, Hugo combines his love of technology and his management consulting experience to help organizations solve business problems quickly using enabling Microsoft technologies. \nHugo worked in Canada, the United States, Germany, Finland, Singapore, Hungary, France, and the United Kingdom, where he consumed vast amounts of coffee.",
+    "photo_url": "https://cdn.sessionize.com/image/ccec-200o200o2-c8-6517-4485-9044-ee1c8706203e.51e1a7f8-4d68-4d07-be39-b35d01c46752.png",
+    "session_ids": [
+      "1282569"
+    ]
+  },
+  {
+    "speaker_id": "c02334db-1b43-45ef-ad8a-663852ae4084",
+    "name": "Jan Chlebek",
+    "tagline": "MCT, Business Applications & Automation CoE Lead @ Clouds On Mars",
+    "bio": "10x certified Microsoft Expert and MCT with 5 years of experience in Microsoft technologies. Active public speaker, blogger, and code snippet author with countless public contributions, prominent both on LinkedIn and GitHub. I thrive on hyper-optimizing applications and tackling challenges at the forefront of technology, ensuring that global clients harness the full potential of both Low Code (with Microsoft Power Platform) and full-stack web development solutions with AI-assisted development to drive their business. Whether it’s simplifying complex workflows or building hyper-optimized applications, I’m always seeking smarter ways to get things done. I’m also deeply committed to empowering others. Teaching and mentoring aren’t just things I do - they’re at the heart of what drives me.\nAt Clouds On Mars, my role as Tech Lead involves driving solution architecture and development of countless enterprise projects in Power Platform, Azure services, and TypeScript (React)/Python web-based projects.",
+    "photo_url": "https://cdn.sessionize.com/image/5a0f-200o200o2-MuLhcFTDX7abi7BQ9eBnmq.jpg",
+    "session_ids": [
+      "1185205"
+    ]
+  },
+  {
+    "speaker_id": "d5e1bdf6-5ae5-4d42-a515-16b777314227",
+    "name": "Jan Kvíčala",
+    "tagline": "NAVERTICA CRM konzultant",
+    "bio": "CRM Consultant | Power Platform & Power Apps Specialist",
+    "photo_url": "https://cdn.sessionize.com/image/1a4f-200o200o2-Sy9cU8uu8hYoJf6qSevQWz.jpg",
+    "session_ids": [
+      "1385427"
+    ]
+  },
+  {
+    "speaker_id": "ac2807e3-aa55-4b0d-a580-6646a47a1686",
+    "name": "Jiří Doležal",
+    "tagline": "AI Solutions Architect & Lead",
+    "bio": "",
+    "photo_url": "https://cdn.sessionize.com/image/73ae-200o200o2-EwugCWqz2b6Au4H8Wai13o.png",
+    "session_ids": [
+      "1385439"
+    ]
+  },
+  {
+    "speaker_id": "eb5e6fb4-0e39-41fa-91f1-41f647c12579",
+    "name": "Joe Griffin",
+    "tagline": "CEO at proMX UK Limited / Business Applications MVP",
+    "bio": "Joe Griffin is CEO of proMX UK Limited, a Microsoft Inner Circle partner within the proMX group of companies. As a holder of over 40+ Microsoft technical certifications covering the entire Microsoft cloud stack, including Dynamics 365, Power Platform, Microsoft Azure, Artificial Intelligence and more, Joe is a seasoned professional, technical architect and trainer, with a passion for implementing effective technology solutions. Joe's experience covers a variety of industries, including energy, managed services, retail, print & direct mail and the UK utility sector. Joe has been a Microsoft Most Valuable Professional (MVP) since 2020, and contributes regularly at conferences and user groups across the globe. When Joe is not working, he enjoys reading, learning about history, walking, video games and catching up with the latest film and TV shows.",
+    "photo_url": "https://cdn.sessionize.com/image/e376-200o200o2-KKv1qUnv19yahwohfjWXf2.jpg",
+    "session_ids": [
+      "1194764",
+      "1215483"
+    ]
+  },
+  {
+    "speaker_id": "907e1839-2c8b-497d-af4f-d1a352d675c9",
+    "name": "Kamil Glaba",
+    "tagline": "Software Engineer at Keepit",
+    "bio": "",
+    "photo_url": "https://cdn.sessionize.com/image/818c-200o200o2-YXA6QuTEqw3bJBwhG1smQs.jpg",
+    "session_ids": [
+      "1386512"
+    ]
+  },
+  {
+    "speaker_id": "3344a734-ab91-4a4b-838e-36f9a49c541e",
+    "name": "Karl-Johan Spiik",
+    "tagline": "Microsoft MVP Power Automate, AI Ambassador, Power Platform Architect, Author, Leadership hacker | Senior Consultant @ CGI",
+    "bio": "Karl-Johan has done 19 years projects with Microsoft technologies. Past seven years he has been working with the Power Platform, particularly with Power Automate, Power Apps and Copilot Studio, and have extended its capabilities with Microsoft 365 and Dynamics 365 products as well as Azure resources. Karl-Johan has completed about 100 projects with various industries and organization sizes as role of Architect, Developer and Scrum Master. Karl-Johan has written four books about Community-Led Orientation and masters shared leadership theory and practice as well.",
+    "photo_url": "https://cdn.sessionize.com/image/d7f0-200o200o2-X3mjxoAM2xMBiZZTeL4SwD.png",
+    "session_ids": [
+      "1177649"
+    ]
+  },
+  {
+    "speaker_id": "256f007b-36e6-48d6-878b-9ce81e0c1639",
+    "name": "Karlis Rokis",
+    "tagline": "Consultant",
+    "bio": "Karlis designs practical business solutions using Microsoft Power Platform, focusing on workflow automation, operational tools, and data-driven applications. His work is centred around understanding real business processes and translating them into solutions that are usable, structured, and maintainable.\nHe has worked across multiple domains including logistics, retail, sales, and customer service, building solutions that extend existing systems and improve day-to-day operations.\nWith a background in business informatics and research in low-code development, Karlis is interested in helping others move beyond quick apps and build solutions that remain aligned with business needs as they grow.",
+    "photo_url": "https://cdn.sessionize.com/image/8bc0-200o200o2-WHBRzUASmCJqLv6L22Tynj.jpg",
+    "session_ids": [
+      "1245869"
+    ]
+  },
+  {
+    "speaker_id": "266b8a40-2b77-4236-b58e-9a776c12ec45",
+    "name": "Katerina Chernevskaya",
+    "tagline": "Power Platform Architect at KPMG | BizApps MVP | MCT",
+    "bio": "Katerina, an MVP, MCT, and renowned public speaker, focuses on Power Platform & AI. With twenty years of experience and key certifications in PROSCI, PMI, Power Platform Solution Architect, she leads in app development, AI, and adaptive work models. Active in the Microsoft community, Katerina mentors new tech talent and supports innovation. Katerina takes part in the #SharingIsCaring initiative, guiding community contributions to the Microsoft Sample Solution Gallery.\nhttps://www.linkedin.com/in/katerinachernevskaya/",
+    "photo_url": "https://cdn.sessionize.com/image/900c-200o200o2-f4RskUEcsK1SuHQBgcgpNk.jpg",
+    "session_ids": [
+      "1174773"
+    ]
+  },
+  {
+    "speaker_id": "ef0edfec-5000-4385-b237-967eea1cec33",
+    "name": "Keith Atherton",
+    "tagline": "Power Platform Solution Architect | Microsoft MVP | MCT | 11x Microsoft Certified | User Group Leader | LinkedIn Learning Instructor | Speaker | Podcaster",
+    "bio": "Power Platform Solution Architect, Microsoft MVP for Business Applications, Microsoft Certified Trainer (MCT), 11x Microsoft certified, published LinkedIn Learning instructor, public speaker, Power Platform Community High Five user group founder, On Air in the Cloud podcast host, blogger, and mentor.\nVersatile solution architect with over 25 years' international experience of leading and developing software solutions in permanent and contract roles for sectors including finance, legal, manufacturing, construction, game development, retail, healthcare, travel, and charity.\nFind me online: \nhttps://linktr.ee/keithatherton",
+    "photo_url": "https://cdn.sessionize.com/image/e7a1-200o200o2-L8oAQ6cuBs2bk47grhQAHS.png",
+    "session_ids": [
+      "1219075",
+      "1214470"
+    ]
+  },
+  {
+    "speaker_id": "4bac8b9a-1b6c-4a6c-81f1-0847bad78599",
+    "name": "Maxim Anatsko",
+    "tagline": "Independent BI Engineer | Microsoft Fabric & Power BI",
+    "bio": "Max is an independent BI consultant specializing in Microsoft Fabric and Power BI, with a focus on semantic model performance, correctness, and automation. He builds developer tools for the Power BI ecosystem, including MCP Engine, TMDL Explorer, and PBIR CLI, and created DAXBench to evaluate LLMs on DAX against real semantic models through execution rather than static examples. Much of his recent work explores AI-assisted and agent-driven workflows for BI development, with an emphasis on methods that can be measured rather than merely demoed.",
+    "photo_url": "https://cdn.sessionize.com/image/e0e7-200o200o2-Lk28Lchz8xfDfpXnBzswnF.jpg",
+    "session_ids": [
+      "1223495"
+    ]
+  },
+  {
+    "speaker_id": "4a514d52-62f3-4d8e-9a8c-cc8afc9d2735",
+    "name": "Michał Ziemba",
+    "tagline": "Microsoft Solution Architect, Microsoft Regional Community Leader, Microsoft Certified Trainer (MCT)",
+    "bio": "I use my passion for Microsoft 365 and Power Platform to make business processes more optimized, efficient and secure.\nI co-organize Baltic Summit, Baltic Power Platform Community live events, CollabDays Poland and Global Power Platform Bootcamp Polish Edition.\nI share my almost three decades of experience in change management adopting Microsoft services with others during classes and conferences.",
+    "photo_url": "https://cdn.sessionize.com/image/c662-200o200o2-41W6DAV8Gzoa1KZswQUysi.jpg",
+    "session_ids": [
+      "1275081"
+    ]
+  },
+  {
+    "speaker_id": "708f948d-6f60-4985-97f3-908663520a8b",
+    "name": "Mihail Mateev",
+    "tagline": "Senior Solution Architect at EPAM Systems, Soft Project, Owner",
+    "bio": "Mihail Mateev is an owner, Solution Architect, Senior Technical Evangelist at SoftProject, responsible for .Net, IoT and cloud solutions. Mihail currently works as a Senior Solution Architect at EPAM Systems. He also worked many years like a Technical evangelist in the Infragistics. Last years Mihail was focused on various areas related to technology Microsoft: Visual Studio , ASP.Net, Windows client apps, MS SQL Server and Microsoft Azure.",
+    "photo_url": "https://cdn.sessionize.com/image/1106-200o200o2-dS4ZsmJdKeLSbHQoe7aHL.jpg",
+    "session_ids": [
+      "1275062"
+    ]
+  },
+  {
+    "speaker_id": "3f9be865-c4f4-41ce-b8b0-1d330031f10b",
+    "name": "Mike Carlo",
+    "tagline": "Data Platform MVP, President Carlo Solutions, Fabric & Power BI Contributors",
+    "bio": "Act like the Business think like IT\nI'm very passionate about data and analytics. I've spent a massive amount of time learning Power BI. Through this learning process I felt that others may also be interested. Thus, I created a website, a knowledge repository for all things Power BI, ( powerbi.tips ). This site is uniquely set up for people to read and learn about data modeling and visualizations within Power BI.",
+    "photo_url": "https://cdn.sessionize.com/image/dd53-200o200o2-HKfHnfEF61XfmE7J1SJ5bB.jpg",
+    "session_ids": [
+      "1195959",
+      "1195960"
+    ]
+  },
+  {
+    "speaker_id": "a228ca55-9d76-4c62-8f5f-c88a127fc6a1",
+    "name": "Nathalie Leenders",
+    "tagline": "MVP Business Applications |MCT | Power Platform Consultant at Wortell",
+    "bio": "Nathalie started off as a hairstylist who could often fix the computer. She found her love for computers, and quickly turned to IT. \nNow after almost 15 years in IT she has found her true passion in the Power Platform and it's community. \nAnything she learn along the way she wishes to teach to others, so she also became a trainer, speaker and MCT. \nShe's an MVP in Business Applications and hobbyist PowerBI. She loves cats, rollercoasters and travelling. \nYou'll often find her on the community calls posting the dancing badgers gif whenever someone mentions the word badge, and actively encourages others to pursue their badge quests.",
+    "photo_url": "https://cdn.sessionize.com/image/b19f-200o200o2-wEkHAawrZ9CiexiHSfMt2Y.jpg",
+    "session_ids": [
+      "1169600",
+      "1282569"
+    ]
+  },
+  {
+    "speaker_id": "902d727f-def5-4861-babe-96f6035669a0",
+    "name": "Neil Rowlands",
+    "tagline": "Power Platform Consultant, Architect and Freelance Trainer",
+    "bio": "- I'm a senior Power Platform and Power BI practitioner-trainer with a previous career in digital marketing and data analysis.\n- I am a regular speaker at UK user groups and a co-host of D365PPUG South-West and Power Platform User Group Wales, which meet quarterly in Bristol and Cardiff.\n- I hold 9 certifications: AB-730, AB-731, MB-280, PL-100, PL-200, PL-300, PL-400, PL-500 & PL-600 plus 6 Fundamentals​.\n- I am an experienced Microsoft Certified Trainer and have introduced hundreds of people to Power BI and Power Platform.\n- Instead of presenting technical walkthroughs which are passive for the audience, I treat each session like a mini-training session, creating opportunities for attendees to engage their minds and contribute.",
+    "photo_url": "https://cdn.sessionize.com/image/ab32-200o200o2-dk7t5JpRsHS3EdxGUmfe1.jpg",
+    "session_ids": [
+      "1219075",
+      "1206060"
+    ]
+  },
+  {
+    "speaker_id": "4a7a556c-1fee-454a-9b3d-7142b2492b8c",
+    "name": "Paul Murana",
+    "tagline": "Flow like the wind!",
+    "bio": "Paul is an independent IT consultant that adds value to organisations by optimising processes and integrating applications.\nPaul is passionate about the Microsoft Power Platform and is both a super user on the Power Automate community forums and a Microsoft MVP.",
+    "photo_url": "https://cdn.sessionize.com/image/6b1c-200o200o2-Hf4NqR93CsXi7xuUZq8sHa.jpg",
+    "session_ids": [
+      "1287194"
+    ]
+  },
+  {
+    "speaker_id": "c3d7ba80-aa98-4cdc-a93d-3a1b3fb8bd57",
+    "name": "Samir Makwana",
+    "tagline": "MVP (Copilot Studio)| Founder of Cloudtrify | Cloud Solution Architect | Angel Investor",
+    "bio": "Samir Makwana empowers enterprises and government agencies to harness the full power of Microsoft Cloud—and especially its cutting-edge AI stack—to build secure, value-driven businesses. With 17 years as a software developer, pre-sales engineer, and solution architect, he’s architected end-to-end IT transformations that blend security, automation, and collaboration.\nA true AI evangelist, Samir designs PoCs and production systems leveraging Azure AI services (Cognitive Services, Azure OpenAI, Semantic Kernel), Copilot Studio, and Power Platform AI—applying deep prompt engineering, vector search/RAG patterns, and grounding techniques to deliver next-gen user experiences. He’s integrated generative AI agents into Office 365 and custom apps, automated workflows with Power Automate and Logic Apps, and secured data with Zero Trust and Microsoft Purview.\nAs Founder & Principal Architect of Cloudtrify Inc., Samir crafts both short- and long-term cloud-native and AI solutions that drive ROI, user adoption, and maintainability—always with responsible AI and compliance top-of-mind.",
+    "photo_url": "https://cdn.sessionize.com/image/c28f-200o200o2-HUwkyeCCq75RtdA5njw1ny.jpg",
+    "session_ids": [
+      "1200548"
+    ]
+  },
+  {
+    "speaker_id": "a26a7cb1-94f2-459d-82c6-c6e7e0fb1201",
+    "name": "Sebastian Sieber",
+    "tagline": "2x Microsoft MVP | Global Director Technology at proMX AG | Microsoft Dynamics 365 Project Operations Specialist | Speaker, Blogger, AI Enthusiast and Power Platform Advocate",
+    "bio": "For the past decade, Sebastian has been a member of the ISV Solutions team at proMX AG. During this time, proMX’s project and resource management tool, proRM Fast Start, has won numerous awards. Sebastian was one of proMX’s liaisons to Microsoft’s Dynamics 365 Project Operations development team, thus gaining exceptionally thorough knowledge of the product almost since its first release. He has proven his Power Platform expertise in several successful implementation projects for proMX's international customers.\nIn addition to his technical leadership, Sebastian now also orchestrates proMX’s AI and Innovation investments, identifying emerging technologies and turning them into real-world solutions for business impact. His unique blend of hands-on product experience and strategic foresight makes him a sought-after speaker at industry events.",
+    "photo_url": "https://cdn.sessionize.com/image/4e3f-200o200o2-XiDkPKTHpeD6LvRp1wonpp.jpg",
+    "session_ids": [
+      "1194764",
+      "1215483"
+    ]
+  },
+  {
+    "speaker_id": "059ad15c-1e19-4351-bacc-198530aa1d85",
+    "name": "Tomas Riha",
+    "tagline": "Business process automation consultant | Microsoft MVP",
+    "bio": "Business process automation consultant who spent ~10 years automating business processes using Microsoft technologies, currently working with Power Platform, SharePoint, Teams, and the other M365 tools.",
+    "photo_url": "https://cdn.sessionize.com/image/690a-200o200o2-a5CSzdYSLzEuwU7y87NivL.jpg",
+    "session_ids": [
+      "1287194"
+    ]
+  },
+  {
+    "speaker_id": "197ed83a-6386-47f8-bcf1-4ba5007eba1b",
+    "name": "Tomáš Kasík",
+    "tagline": "Founder & Head of Implementation",
+    "bio": "",
+    "photo_url": "https://cdn.sessionize.com/image/cbbc-200o200o2-S6FsYTgo67vbPAisUFUiPF.jpg",
+    "session_ids": [
+      "1385441"
+    ]
+  },
+  {
+    "speaker_id": "449c173f-a6fa-44f4-bc11-15b045044ecf",
+    "name": "Tomáš Kutěj",
+    "tagline": "CEO & Innovation Strategist",
+    "bio": "",
+    "photo_url": "https://cdn.sessionize.com/image/d576-200o200o2-BEVABEgh6UpNkCjDLCDsEd.png",
+    "session_ids": [
+      "1385439"
+    ]
+  },
+  {
+    "speaker_id": "86ad078d-a7d8-4431-b2c3-3b2ce7bbe05c",
+    "name": "Valerie Junk",
+    "tagline": "Data Analytics, Visualization & Storytelling | Microsoft Data Platform MVP | Wortell",
+    "bio": "Hi there. I am Valerie Junk. \nI am passionate about creating insights from data and designing dashboards using Power BI. With my expertise in data analytics and visualization, I support companies in developing effective data-driven strategies that yield results and take the business to the next level.\nMicrosoft Data Platform MVP",
+    "photo_url": "https://cdn.sessionize.com/image/4f4f-200o200o2-wv3gBYfpKv5J77vbE9PJm9.png",
+    "session_ids": [
+      "1219421",
+      "1218504"
+    ]
+  }
+]

@@ -49,7 +49,7 @@ Business and enterprise Copilot accounts need an admin to turn on the "MCP serve
 
 ## Labs
 
-1. **Lab 1: Desktop apps.** Build and preview a report app on the workshop semantic model.
+1. **Lab 1: Desktop apps.** Build a Power Conference 2026 Schedule Builder in Power BI Desktop for Apps. Steps and data: [lab1/README.md](lab1/README.md).
 2. **Lab 2: Rayfin Fabricator.** Install Fabricator and build a small working app.
 3. **Lab 3: Rayfin template.** Scaffold an app from the Rayfin template gallery and customize it with the agent in VS Code.
 4. **Lab 4: MCP servers.** Connect the agent to a model and improve it through MCP.
@@ -58,7 +58,7 @@ Business and enterprise Copilot accounts need an admin to turn on the "MCP serve
 
 ## Materials
 
-This repo currently contains only this README. Coming soon: lab instructions, prompts, starter files, a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
+Lab 1 steps, prompts, and the conference data files are in [lab1/README.md](lab1/README.md). Coming soon: the other lab instructions, a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
 
 ## Useful links
 
