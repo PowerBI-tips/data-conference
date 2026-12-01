@@ -56,13 +56,13 @@ Model development with MCP servers: the Power BI Modeling MCP, connecting to Des
 
 PBIP project format, report pages, visuals, themes, and verifying with the Desktop Bridge.
 
-**Lab 4. 14:30 to 15:00. PBIP build reports.** Coming soon in `lab4/`.
+**Lab 4. 14:30 to 15:00. PBIP build reports.** Steps, the theme, and reference files are in [lab4/README.md](lab4/README.md) (`lab4/assets/`, `lab4/reference/`).
 
 ### Block 6. 15:00 to 16:00. Building with Rayfin inside VS Code
 
 Scaffold from the official Rayfin template gallery ([microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin)), then build and customize in VS Code with Copilot Chat in Agent mode.
 
-**Lab 5. 15:30 to 16:00. Build from a Rayfin template in VS Code.** Coming soon in `lab5/`.
+**Lab 5. 15:30 to 16:00. Build from a Rayfin template in VS Code.** Steps for the Rayfin Semantic Directory template are in [lab5/README.md](lab5/README.md) (`lab5/semantic-directory-map.md`).
 
 ### Block 7. 16:00 to 17:00. Wrap Up and Final Thoughts
 
@@ -70,7 +70,7 @@ Scaffold from the official Rayfin template gallery ([microsoft/awesome-rayfin](h
 - Skills and prompt library walkthrough.
 - Next steps, versioning skills, and measuring the win.
 
-**Lab 6. 16:30 to 17:00. Open Q&A and Final Projects.** Coming soon in `lab6/`.
+**Lab 6. 16:30 to 17:00. IBCS Trainer game.** Steps, screenshots, and the local mode reference for the Rayfin IBCS Trainer game are in [lab6/README.md](lab6/README.md) (`lab6/assets/`, `lab6/reference/`).
 
 ## Prerequisites
 
@@ -91,13 +91,13 @@ Business and enterprise Copilot accounts need an admin to turn on the "MCP serve
 1. **Lab 1: Building an App in Power BI Desktop (Schedule Builder).** Block 2, 10:15 to 10:45. Steps and data: [lab1/README.md](lab1/README.md).
 2. **Lab 2: Session Takeaway Card Maker.** Block 3, 11:30 to 12:00. Steps and assets: [lab2/README.md](lab2/README.md).
 3. **Lab 3: MCP servers to shape the model.** Block 4, 13:30 to 14:00. Steps and files: [lab3/README.md](lab3/README.md).
-4. **Lab 4: PBIP build reports.** Block 5, 14:30 to 15:00. Coming soon in `lab4/`.
-5. **Lab 5: Build from a Rayfin template in VS Code.** Block 6, 15:30 to 16:00. Coming soon in `lab5/`.
-6. **Lab 6: Open Q&A and final projects.** Block 7, 16:30 to 17:00. Coming soon in `lab6/`.
+4. **Lab 4: PBIP build reports.** Block 5, 14:30 to 15:00. Steps and files: [lab4/README.md](lab4/README.md).
+5. **Lab 5: Build from a Rayfin template in VS Code.** Block 6, 15:30 to 16:00. Steps for the Rayfin Semantic Directory template: [lab5/README.md](lab5/README.md).
+6. **Lab 6: IBCS Trainer game.** Block 7, 16:30 to 17:00. Steps and files: [lab6/README.md](lab6/README.md).
 
 ## Materials
 
-Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. Lab 2 is in the repo: steps and prompts in [lab2/README.md](lab2/README.md), card backgrounds in `lab2/assets/`, and session files in `lab2/data/`. Lab 3 is in the repo: steps and prompts in [lab3/README.md](lab3/README.md), the Contoso PBIP in `lab3/model/`, and CSV files in `lab3/data/`. `lab4/` through `lab6/` are coming soon. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
+Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. Lab 2 is in the repo: steps and prompts in [lab2/README.md](lab2/README.md), card backgrounds in `lab2/assets/`, and session files in `lab2/data/`. Lab 3 is in the repo: steps and prompts in [lab3/README.md](lab3/README.md), the Contoso PBIP in `lab3/model/`, and CSV files in `lab3/data/`. Lab 4 is in the repo: steps and prompts in [lab4/README.md](lab4/README.md), the theme and scrims in `lab4/assets/`, column mappings in `lab4/contoso-visual-column-mappings.md`, a finished page in `lab4/reference/`, and the measures fallback in `lab4/fallback/`. Lab 5 is in the repo: steps and prompts for the Rayfin Semantic Directory template in [lab5/README.md](lab5/README.md), and the folder map in `lab5/semantic-directory-map.md`. Lab 6 is in the repo: steps and prompts for the Rayfin IBCS Trainer game in [lab6/README.md](lab6/README.md), screenshots in `lab6/assets/`, and the local mode reference in `lab6/reference/`. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
 
 ## Useful links
 

@@ -1,0 +1,48 @@
+table 'Sales Measures'
+	lineageTag: 59884716-50d2-408f-832e-310ffa3e6d5e
+
+	measure 'Sales Amount' = SUMX ( sales, sales[Quantity] * sales[NetPrice] * sales[ExchangeRate] )
+		formatString: #,0.00
+		displayFolder: Sales
+		lineageTag: 6a2364b1-fa43-4281-949c-fcaa826ab0bd
+
+	measure 'Total Cost' = SUMX ( sales, sales[Quantity] * sales[UnitCost] * sales[ExchangeRate] )
+		formatString: #,0.00
+		displayFolder: Sales
+		lineageTag: 97208aa8-d5a8-4cc5-811c-8b87c88b1d86
+
+	measure Margin = [Sales Amount] - [Total Cost]
+		formatString: #,0.00
+		displayFolder: Sales
+		lineageTag: cc88931c-8f20-48be-991a-32da2f0a3c81
+
+	measure 'Margin %' = DIVIDE ( [Margin], [Sales Amount] )
+		formatString: 0.00%
+		displayFolder: Sales
+		lineageTag: 5719ce9a-9447-4197-abcb-ad6ca4818ae3
+
+	measure Orders = DISTINCTCOUNT ( sales[OrderKey] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: d428ab7a-6090-4d0e-9bd1-174ee70894cc
+
+	measure Customers = DISTINCTCOUNT ( sales[CustomerKey] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: 090e1750-715d-412f-b5a9-5867c8dca7c5
+
+	column Value
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1aebd3a2-c5d5-4405-a180-e7dc0d7b2f83
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = User
+
+	partition 'Sales Measures' = calculated
+		mode: import
+		source = ROW ( "Value", 1 )
+

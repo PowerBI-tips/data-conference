@@ -1,0 +1,209 @@
+{
+  "description": "Box positions for Lab 4 scrim backgrounds. Place each visual inside its box, inset by 8 px. Coordinates are top-left x, y plus width and height in pixels. Use the size block that matches the report page size (Power BI default page is 1280x720).",
+  "imageSize": {
+    "width": 1920,
+    "height": 1080
+  },
+  "margin": 40,
+  "gap": 24,
+  "titleBand": {
+    "x": 0,
+    "y": 0,
+    "width": 1920,
+    "height": 90
+  },
+  "visualInset": 8,
+  "layouts": {
+    "scrim-kpi-main": {
+      "file": "lab4/assets/scrims/scrim-kpi-main.png",
+      "boxes": [
+        {
+          "id": "kpi1",
+          "page1920x1080": {
+            "x": 40,
+            "y": 90,
+            "width": 442,
+            "height": 180
+          },
+          "page1280x720": {
+            "x": 27,
+            "y": 60,
+            "width": 294,
+            "height": 120
+          }
+        },
+        {
+          "id": "kpi2",
+          "page1920x1080": {
+            "x": 506,
+            "y": 90,
+            "width": 442,
+            "height": 180
+          },
+          "page1280x720": {
+            "x": 337,
+            "y": 60,
+            "width": 295,
+            "height": 120
+          }
+        },
+        {
+          "id": "kpi3",
+          "page1920x1080": {
+            "x": 972,
+            "y": 90,
+            "width": 442,
+            "height": 180
+          },
+          "page1280x720": {
+            "x": 648,
+            "y": 60,
+            "width": 295,
+            "height": 120
+          }
+        },
+        {
+          "id": "kpi4",
+          "page1920x1080": {
+            "x": 1438,
+            "y": 90,
+            "width": 442,
+            "height": 180
+          },
+          "page1280x720": {
+            "x": 959,
+            "y": 60,
+            "width": 294,
+            "height": 120
+          }
+        },
+        {
+          "id": "main",
+          "page1920x1080": {
+            "x": 40,
+            "y": 294,
+            "width": 1840,
+            "height": 746
+          },
+          "page1280x720": {
+            "x": 27,
+            "y": 196,
+            "width": 1226,
+            "height": 497
+          }
+        }
+      ]
+    },
+    "scrim-three-columns": {
+      "file": "lab4/assets/scrims/scrim-three-columns.png",
+      "boxes": [
+        {
+          "id": "left",
+          "page1920x1080": {
+            "x": 40,
+            "y": 90,
+            "width": 597,
+            "height": 950
+          },
+          "page1280x720": {
+            "x": 27,
+            "y": 60,
+            "width": 398,
+            "height": 633
+          }
+        },
+        {
+          "id": "center",
+          "page1920x1080": {
+            "x": 661,
+            "y": 90,
+            "width": 598,
+            "height": 950
+          },
+          "page1280x720": {
+            "x": 441,
+            "y": 60,
+            "width": 398,
+            "height": 633
+          }
+        },
+        {
+          "id": "right",
+          "page1920x1080": {
+            "x": 1283,
+            "y": 90,
+            "width": 597,
+            "height": 950
+          },
+          "page1280x720": {
+            "x": 855,
+            "y": 60,
+            "width": 398,
+            "height": 633
+          }
+        }
+      ]
+    },
+    "scrim-single-panel": {
+      "file": "lab4/assets/scrims/scrim-single-panel.png",
+      "boxes": [
+        {
+          "id": "main",
+          "page1920x1080": {
+            "x": 40,
+            "y": 90,
+            "width": 1840,
+            "height": 950
+          },
+          "page1280x720": {
+            "x": 27,
+            "y": 60,
+            "width": 1226,
+            "height": 633
+          }
+        }
+      ]
+    },
+    "scrim-third-two-thirds": {
+      "file": "lab4/assets/scrims/scrim-third-two-thirds.png",
+      "boxes": [
+        {
+          "id": "left",
+          "page1920x1080": {
+            "x": 40,
+            "y": 90,
+            "width": 605,
+            "height": 950
+          },
+          "page1280x720": {
+            "x": 27,
+            "y": 60,
+            "width": 403,
+            "height": 633
+          }
+        },
+        {
+          "id": "right",
+          "page1920x1080": {
+            "x": 669,
+            "y": 90,
+            "width": 1211,
+            "height": 950
+          },
+          "page1280x720": {
+            "x": 446,
+            "y": 60,
+            "width": 807,
+            "height": 633
+          }
+        }
+      ]
+    }
+  },
+  "titleBand1280x720": {
+    "x": 0,
+    "y": 0,
+    "width": 1280,
+    "height": 60
+  }
+}

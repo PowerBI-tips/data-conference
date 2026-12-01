@@ -1,0 +1,44 @@
+{
+  "name": "ContosoPrague.json",
+  "dataColors": [
+    "#1B3A57",
+    "#3EC6D6",
+    "#F6C15A",
+    "#C8553D",
+    "#3D7EAE",
+    "#6B8F71",
+    "#8E6C8A",
+    "#A3A3A3"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#243038",
+  "tableAccent": "#3EC6D6",
+  "good": "#6B8F71",
+  "neutral": "#F6C15A",
+  "bad": "#C8553D",
+  "maximum": "#1B3A57",
+  "center": "#3EC6D6",
+  "minimum": "#EAF7F9",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#1B3A57"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#243038"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#243038"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#1B3A57"
+    }
+  }
+}

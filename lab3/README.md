@@ -4,6 +4,8 @@ Your agent shapes the Contoso semantic model through MCP.
 
 This lab is the hands-on part of Block 4 (13:00 to 14:00) on Wednesday 2 December 2026. Lab time is 13:30 to 14:00 (30 minutes). You connect an agent to the Contoso model, read it before you change it, and leave with measures, descriptions, and a git diff you can undo.
 
+Install Skills for Fabric (section 1) before 13:30, during the lecture or the break. It downloads files and needs a VS Code reload. Do not leave it for lab time.
+
 Suggested pace:
 
 - Minutes 0 to 6: sections 1 and 2. The PBIP is open, `DataFolder` points at your `lab3/data` folder, and the refresh has finished. No prompt yet.
@@ -26,6 +28,7 @@ The model is `lab3/model/Contoso 1M.pbip`. The rows live in `lab3/data/`. There 
 
 When the lab is done, an attendee can:
 
+- Show the `semantic-model-authoring` skill and the `powerbi-modeling-mcp` server from Skills for Fabric loaded in the chat.
 - See the eight data tables, plus a `Sales Measures` table the agent added.
 - Use Sales Amount, Total Cost, Margin, Margin %, Orders, Customers, and Sales YoY.
 - Read a description on each data table and on each new measure.
@@ -37,7 +40,7 @@ When the lab is done, an attendee can:
 > Commit the repo before the first change. Git is the undo. A transaction in the MCP server lets you review a change before it stays, and `git diff` shows the TMDL after Desktop saves.
 
 > **Note:**
-> Use the local Power BI Modeling MCP server for this lab. It can see Power BI Desktop and a PBIP folder. The hosted server cannot. Register one of them in the chat, not both. Two servers with the same tools make the agent pick the wrong one.
+> Use the local Power BI Modeling MCP server for this lab. It can see Power BI Desktop and a PBIP folder. The hosted server cannot. You get the local server from the `powerbi-authoring` plugin in Skills for Fabric, as `powerbi-modeling-mcp`, and you use the same plugin again in Lab 4. Register that one server, not two. If you already installed the Power BI Modeling MCP VS Code extension, disable it or stop its server. Two servers with the same tools make the agent pick the wrong one.
 
 ## Files in this folder
 
@@ -147,35 +150,136 @@ Each data table loads from the `DataFolder` parameter through a `FolderLoad` que
 
 Work through this list before you open the model. Fix a gap now. It is much slower to discover it after the first prompt.
 
-- [ ] Windows. The local Power BI Modeling MCP server does not run on macOS. On a Mac, use the hosted server for a Fabric model, or pair with a Windows machine for this lab. This lab uses Desktop, so Windows is the path.
+- [ ] Windows. The local Power BI Modeling MCP server does not run on macOS, so the server the plugin starts will not run on a Mac either. On a Mac, use the hosted server for a Fabric model, or pair with a Windows machine for this lab. This lab uses Desktop, so Windows is the path.
 - [ ] Power BI Desktop, current build. You need it to open a PBIP and refresh.
 - [ ] PBIP open works. If **File > Options and settings > Options > Preview features** still lists Power BI projects (PBIP), turn that on and restart Desktop. If the checkbox is gone, open the `.pbip` directly.
 - [ ] VS Code, with the GitHub Copilot Chat extension. Set chat to **Agent** mode.
 - [ ] GitHub Copilot Pro or Pro+. A Microsoft 365 Copilot license does not take the place of GitHub Copilot.
-- [ ] The Power BI Modeling MCP server is installed. The supported installs are the [VS Code extension](https://aka.ms/powerbi-modeling-mcp-vscode) or the npm package `@microsoft/powerbi-modeling-mcp`. The npx config is below.
-- [ ] In the Command Palette, run **MCP: List Servers**. `powerbi-modeling-mcp` is listed. Start it, or restart it, then **Show Output** if the start is quiet.
-- [ ] In a new Copilot chat, Agent mode, the modeling tools are available and selected.
+- [ ] Node.js 22.12 or later, the workshop version. The plugin starts the MCP server with `npx`. Check with `node --version`.
+- [ ] The `powerbi-authoring` plugin from Skills for Fabric is installed. Steps are in **Install Skills for Fabric in VS Code** below.
+- [ ] All four checks in **Check that the skill and the server are loaded** pass. **MCP: List Servers** shows one Power BI server, `powerbi-modeling-mcp`, and it is running.
+- [ ] The Power BI Modeling MCP VS Code extension is disabled, if you installed it before. You do not need it for this workshop.
 - [ ] On GitHub.com, **MCP servers in Copilot** is on. Business and enterprise accounts often have this off until an admin enables it. If the server is installed and still missing from the tool list, this policy is the first thing to check.
 - [ ] Git is installed. You can commit in this repo. Commit before section 5 so you can diff and revert.
 - [ ] This repo is cloned on a local disk. The parameter default is `C:\repos\data-conference\lab3\data`. If your clone lives somewhere else, you will change that parameter in section 2.
 - [ ] You can put Power BI Desktop and VS Code side by side. You will watch the model while the agent calls tools.
 
 > **Note:**
-> The local server and the hosted server are the same product with two installs. Hosted lives at `https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring`. It reaches models in a Fabric workspace, and it has no transactions. A Fabric admin turns it on with the tenant setting **Users can use the Power BI Model Context Protocol server endpoint**. Nothing in that tenant setting blocks the local server. The local server talks to Desktop and to PBIP files on disk, and it can begin, commit, and roll back a transaction. Pick the local server today.
+> The local server and the hosted server are the same product with two installs. Hosted lives at `https://api.fabric.microsoft.com/v1/mcp/powerbi/authoring`. It reaches models in a Fabric workspace, and it has no transactions. A Fabric admin turns it on with the tenant setting **Users can use the Power BI Model Context Protocol server endpoint**. Nothing in that tenant setting blocks the local server. The local server talks to Desktop and to PBIP files on disk, and it can begin, commit, and roll back a transaction. Pick the local server today. The `powerbi-authoring` plugin gives you the local one.
 
 > **Note:**
 > Write and Build are different permissions on a model in the service. Write can create and change model objects. Build can query. With only Build, the server can run DAX and cannot change a measure. Desktop on your machine does not use that permission. You need Write, and XMLA set to Read Write on the capacity, only if you point the agent at a Fabric model instead of this PBIP.
 
-<!-- Screenshot: MCP: List Servers, powerbi-modeling-mcp started -->
+### Install Skills for Fabric in VS Code
 
-<!-- Screenshot: Copilot agent mode, modeling tools selected -->
+Do this install before 13:30, during the lecture or the break. It downloads files and needs a VS Code reload. Do not leave it for lab time.
 
-npm config, if you are not using the VS Code extension. The package name and arguments are from the [Power BI Modeling MCP repo](https://github.com/microsoft/powerbi-modeling-mcp).
+Skills for Fabric is Microsoft's catalog of agent skills for Fabric and Power BI, at [github.com/microsoft/skills-for-fabric](https://github.com/microsoft/skills-for-fabric). It ships as two plugins from one marketplace named `fabric-collection`: `fabric-skills` for Fabric workloads, and `powerbi-authoring` for Power BI. This workshop uses `powerbi-authoring` in Lab 3 and again in Lab 4. It holds two skills, `semantic-model-authoring` and `powerbi-report-cli`, and it registers the local Power BI Modeling MCP server as `powerbi-modeling-mcp`. That server is the one you use in this lab. Lab 3 uses `semantic-model-authoring` and the server. Lab 4 uses `powerbi-report-cli`.
+
+Microsoft's docs: [Install Skills for Fabric](https://learn.microsoft.com/en-us/fabric/fundamentals/skills-for-fabric-install), [Power BI Agentic overview](https://learn.microsoft.com/en-us/power-bi/developer/agentic/power-bi-agentic-overview), and [Agent plugins in VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-plugins).
+
+1. Update VS Code and the GitHub Copilot Chat extension, and sign in to GitHub Copilot.
+2. Open **Settings**, search for `chat.plugins.enabled`, and make sure it is on.
+3. Open the Command Palette (`Ctrl+Shift+P`) and run **Chat: Install Plugin from Source**.
+4. Enter the repository URL: `https://github.com/microsoft/skills-for-fabric`
+5. If VS Code asks you to trust the source, check that it is the `microsoft` organization, then confirm.
+6. When VS Code lists the plugins in the repository, pick **powerbi-authoring** only.
+7. Wait for the install to finish, then run **Developer: Reload Window**.
+
+Another way to get to the same place: run **Chat: Open Customizations**, select **Plugins**, then the add (`+`) button next to **User**, and enter the same URL.
+
+If you already use GitHub Copilot CLI, Microsoft documents this install, and VS Code picks up plugins that Copilot CLI installed:
+
+```powershell
+copilot plugin marketplace add microsoft/skills-for-fabric
+copilot plugin install powerbi-authoring@fabric-collection
+```
+
+> **Note:**
+> Do not install `fabric-skills` for this workshop. It registers its own server, also named `powerbi-modeling-mcp`, and that one points at the hosted endpoint. Two servers with the same name and the same tools make the agent pick the wrong one. The hosted one cannot see Desktop and has no transactions.
+
+> **Note:**
+> Use the plugin's server only. If you installed the Power BI Modeling MCP VS Code extension before the workshop, or added your own `npx` entry to an `mcp.json` file, turn that one off. Open the Extensions view (`Ctrl+Shift+X`), find the Power BI Modeling MCP extension (the Marketplace may list it as **Power BI Authoring MCP**), and select **Disable**. For an `mcp.json` entry, run **MCP: List Servers**, select it, and choose **Stop Server**, or delete the entry. When you are done, **MCP: List Servers** shows one Power BI server: `powerbi-modeling-mcp` from the plugin.
+
+### Check that the skill and the server are loaded
+
+Do these checks before section 2. They take about five minutes. An agent without the server cannot reach Desktop, and an agent without the skill guesses at modeling rules.
+
+**Check 1: the plugin is installed and enabled**
+
+1. Open the Command Palette (`Ctrl+Shift+P`) and run **Chat: Open Customizations**. You can also select **Open Customizations** in the Chat view title bar.
+2. Select **Plugins**.
+3. Find `powerbi-authoring` in the list. It must be there, and its switch must be on. A disabled plugin shows dimmed.
+4. Select `powerbi-authoring` to open its details. Under **Skills** you see two skills: `semantic-model-authoring` and `powerbi-report-cli`.
+5. Select `semantic-model-authoring`. Its instructions open. The heading is **Power BI Semantic Model Authoring**.
+
+> **Note:**
+> Agent plugins are not VS Code extensions. You will not find `powerbi-authoring` in the Extensions view. Look on the **Plugins** page of **Chat: Open Customizations**. If you installed with Copilot CLI, the plugin still shows on this page. VS Code picks it up from `~/.copilot/installed-plugins/`.
+
+**Check 2: the skills show in chat**
+
+1. Open the Chat view and start a new chat. The VS Code docs say to check in a fresh chat, because an older chat may not see a plugin you just installed.
+2. In the chat input, pick **Copilot** as the session target and **Agent** in the agent picker. Older VS Code builds call this Agent mode.
+3. Type `/` in the chat input. The list shows skills and prompts. Find `semantic-model-authoring` and `powerbi-report-cli`. Do not pick one yet. Press `Esc`.
+4. For a second view, run **Chat: Configure Skills** from the Command Palette, or go to **Chat: Open Customizations** and select **Skills**. Both skills are listed there.
+
+**Check 3: the MCP server is running**
+
+The plugin starts the server with `npx -y @microsoft/powerbi-modeling-mcp@latest --start`. That is the npm package from the [Power BI Modeling MCP repo](https://github.com/microsoft/powerbi-modeling-mcp), so it needs Node.js and `npx`.
+
+1. Run **MCP: List Servers** from the Command Palette. You can also use **Chat: Open Customizations** and select **MCP Servers**.
+2. Find `powerbi-modeling-mcp`. It is the only Power BI server in the list. If it says stopped, select it and choose **Start Server**. Accept the trust prompt if VS Code shows one.
+3. Select the server again and choose **Show Output**. The log should show the server starting with no errors.
+4. Check that its tools are on for your chat. In a Copilot session, run **Chat: Open Customizations** and select **Tools**. In a Local session, select **Configure Tools** in the chat input. The `powerbi-modeling-mcp` tool group is there and checked.
+
+> **Note:**
+> A server that says running is not proof by itself. The tools must also be checked for your session. Check 4 is the real test.
+
+**Check 4: ask the agent**
+
+The checks above prove the plugin is installed. This one proves the agent can read the skill and see the tools. In the new chat from Check 2, send this prompt:
+
+```text
+/semantic-model-authoring
+Before we do any work: which Skills for Fabric skills do you have loaded in this session?
+Read the semantic-model-authoring SKILL.md and tell me:
+- which plugin it came from
+- which tool it says to use first when powerbi-modeling-mcp is registered
+- what it says about reading TMDL files while MCP is connected
+- which workflow it uses to add measures to an existing model, and which reference file that workflow always loads
+Then list the powerbi-modeling-mcp tools you can call in this chat, by name.
+Do not connect to any model. Do not call any MCP tool. Do not change, create, or delete any file.
+```
+
+**Why this prompt works**
+
+Starting with `/semantic-model-authoring` invokes the skill by name, which is the check the VS Code skills docs recommend. The bullets ask for facts that only live inside the skill file. An agent that is guessing cannot get them right. The tool list proves the server's tools reached this chat, without connecting to anything. The last line keeps this a read, so nothing touches Desktop before section 2.
+
+A good answer looks like this:
+
+- It names `semantic-model-authoring` and `powerbi-report-cli`, from the `powerbi-authoring` plugin.
+- It says to use `powerbi-modeling-mcp` first. The skill calls this Tier 1, for reads and writes.
+- It says not to read or edit the `.tmdl` files while MCP is connected. The live model is the source of truth, and the files on disk can be out of date.
+- It picks the **Modify an Existing Model** workflow, and says it always loads `modeling-guidelines.md`.
+- The tool list includes `connection_operations`, `transaction_operations`, `table_operations`, `column_operations`, `measure_operations`, `relationship_operations`, `model_operations`, and `dax_query_operations`.
+
+If the answer is vague or wrong, the agent guessed. Expand the tool activity in the chat to see what it read, then start a new chat and send the prompt again. If the skill answers are right but no Power BI tools are listed, the server is the problem. Go back to Check 3.
+
+**If a check fails**
+
+- **`powerbi-authoring` is not on the Plugins page.** Open **Settings**, search for `chat.plugins.enabled`, and make sure it is on. Then install again with **Chat: Install Plugin from Source**.
+- **The plugin is there but the skills are not in the `/` list.** Check the plugin's switch is on. Run **Developer: Reload Window**, then start a new chat. Skills from a disabled plugin do not show anywhere.
+- **The `/` list has no skills at all.** Check the chat is set to **Copilot** and **Agent**. Start a new chat after you switch.
+- **Two Power BI servers show in MCP: List Servers.** The Power BI Modeling MCP extension, an old `mcp.json` entry, or `fabric-skills` added a second one. Disable the extension, stop or delete the `mcp.json` entry, or turn off `fabric-skills` on the **Plugins** page. Keep `powerbi-modeling-mcp` from `powerbi-authoring`. Then run Check 3 again.
+- **`powerbi-modeling-mcp` will not start.** Select **Show Output** and read the error. A `command not found` or `ENOENT` error means VS Code cannot find `npx`. Check `node --version` in a new terminal, then reload the window.
+- **The server runs but every tool call is refused.** The EULA is not accepted yet. See the EULA Note below.
+- **You installed with Copilot CLI and VS Code does not show the plugin.** In a terminal, run `copilot plugin list`. `powerbi-authoring` should be listed and enabled. If it says disabled, run `copilot plugin enable powerbi-authoring`. Inside a Copilot CLI session, `/skills` lists the loaded skills. Then reload the VS Code window.
+- **Your organization blocks plugins with a policy.** Ask the instructor. The fallback has two parts. Copy the folder `plugins/powerbi-authoring/skills/semantic-model-authoring` from the repository into `.github/skills/semantic-model-authoring` at the root of this repo. Then run **MCP: Open Workspace Folder MCP Configuration** and add the server yourself with the config below. Start a new chat and run Check 2 to Check 4 again.
 
 ```json
 {
   "servers": {
-    "powerbi-authoring-local": {
+    "powerbi-modeling-mcp": {
       "type": "stdio",
       "command": "npx",
       "args": [
@@ -189,11 +293,18 @@ npm config, if you are not using the VS Code extension. The package name and arg
 ```
 
 > **Note:**
-> The npm server blocks other tools until the EULA is accepted. Read [the EULA](https://go.microsoft.com/fwlink/?LinkId=2381247) yourself. If you agree, tell the agent it may call `accept_eula` for that URL. Do not skip the page. The VS Code extension install is the path most people in the room will use.
+> Agent plugins and the menus around them change between VS Code releases. The command names above match the VS Code docs as of December 2026 (release 0.3.23 of Skills for Fabric). If you cannot find **Chat: Install Plugin from Source**, use **Chat: Open Customizations** and look for **Plugins** or **Browse**.
 
-Tools this lab relies on, by the names in that repo: `connection_operations`, `transaction_operations`, `table_operations`, `column_operations`, `measure_operations`, `relationship_operations`, `model_operations`, and `dax_query_operations`. The stretch goal for a calculation group uses `calculation_group_operations`. Ask the agent to list tools if a name in the chat does not match. Do not guess a tool name from an old blog.
+> **Note:**
+> The plugin starts the npm package, so the EULA step applies to everyone. The server blocks other tools until the EULA is accepted. Read [the EULA](https://go.microsoft.com/fwlink/?LinkId=2381247) yourself. If you agree, tell the agent it may call `accept_eula` for that URL. Do not skip the page. The server saves the answer on your machine, so you do this once.
+
+Tools this lab relies on, by the names in the [Power BI Modeling MCP repo](https://github.com/microsoft/powerbi-modeling-mcp): `connection_operations`, `transaction_operations`, `table_operations`, `column_operations`, `measure_operations`, `relationship_operations`, `model_operations`, and `dax_query_operations`. The stretch goal for a calculation group uses `calculation_group_operations`. Ask the agent to list tools if a name in the chat does not match. Do not guess a tool name from an old blog.
 
 If VS Code asks you to approve a tool call, allow the Power BI modeling tools for this session. Do not paste a token, password, or key into the chat.
+
+<!-- Screenshot: MCP: List Servers, powerbi-modeling-mcp started -->
+
+<!-- Screenshot: Copilot agent mode, modeling tools selected -->
 
 ## 2. Open the PBIP and point DataFolder
 
@@ -581,11 +692,13 @@ It names the two columns and the values in the file, so the agent does not retyp
 
 ## If something fails
 
-- **`powerbi-modeling-mcp` is not in the tool list.** You are in Ask mode rather than Agent mode, the extension or npx server is not started, or **MCP servers in Copilot** is off on GitHub.com. Enterprise accounts need an admin to enable that policy. Command Palette: **MCP: List Servers**, select the Power BI server, **Restart Server**, then **Show Output**.
+- **`powerbi-modeling-mcp` is not in the tool list.** You are in Ask mode rather than Agent mode, the `powerbi-authoring` plugin is disabled, the server is not started, or **MCP servers in Copilot** is off on GitHub.com. Enterprise accounts need an admin to enable that policy. Command Palette: **MCP: List Servers**, select `powerbi-modeling-mcp`, **Restart Server**, then **Show Output**. Then run the checks in section 1 again.
+- **Two Power BI servers are in MCP: List Servers.** The Power BI Modeling MCP extension, an old `mcp.json` entry, or the `fabric-skills` plugin added a second one. Keep `powerbi-modeling-mcp` from `powerbi-authoring` and turn the other one off. See **If a check fails** in section 1.
+- **Every tool call is refused.** The server is waiting for the EULA. See the EULA Note in section 1.
 - **The agent cannot see the Desktop model.** `Contoso 1M.pbip` must be open in Desktop, and the file name must match. Save the file, then send the section 3 prompt again. The local server finds the Desktop Analysis Services instance by that file name. There is no fixed port to type. If it still fails, restart the MCP server, then restart Desktop.
 - **The agent edited a `.tmdl` file instead of calling MCP.** Tell it to revert that file edit and use the modeling tools. Send the section 3 prompt again, including the line that forbids TMDL edits.
 - **The agent connected to a Fabric model and every edit fails.** That is Build without Write, or XMLA is Read only on the capacity. This lab uses the local PBIP. Tell the agent to disconnect from the service model and connect to `Contoso 1M` in Desktop.
-- **The agent says it has no transaction support.** The hosted server is selected. Disable it for this chat and use the local server. Hosted also cannot see Desktop.
+- **The agent says it has no transaction support.** The hosted server is selected. That happens if `fabric-skills` is installed, because its `powerbi-modeling-mcp` points at the hosted endpoint. Disable it for this chat and use the local server from `powerbi-authoring`. Hosted also cannot see Desktop.
 - **Refresh cannot find the CSV.** `DataFolder` must be the folder that contains `sales.csv`, not the file itself, and not the `lab3/model` folder. Quote characters around the whole path are stripped by the query. A wrong folder name is not. Placeholders from OneDrive that are online-only will fail the file read. Download the folder, then refresh.
 - **`date[YearMonth]` shows errors.** The query types that column as date. The CSV value is text such as `January 2016`. Leave it until the stretch prompt, or keep going. Sales still loads.
 - **The agent invented columns such as `Net Price` or a table named `orderrows`.** The table is `order rows`, with a space. The columns are `NetPrice`, `UnitPrice`, `UnitCost`, and `ExchangeRate`. Send: `Use the table names and column names on the model. order rows and currency exchange contain a space. sales[NetPrice] has no space.`
