@@ -2,7 +2,7 @@
 
 Your agent builds a Schedule Builder.
 
-This lab is Block 3 of the Wednesday 2 December 2026 workshop. It runs from 10:15 to 10:45 (30 minutes). The app you build covers both conference days: Wednesday 2 December (precons) and Thursday 3 December (conference sessions).
+This lab is the hands-on part of Block 2 (9:30 to 10:45) on Wednesday 2 December 2026. Lab time is 10:15 to 10:45 (30 minutes). The app you build covers both conference days: Wednesday 2 December (precons) and Thursday 3 December (conference sessions).
 
 Suggested pace:
 
@@ -24,7 +24,7 @@ The [public session page](https://www.powerconference.cz/power-conference-2026-e
 
 **Goal:** Use the agent inside Power BI Desktop for Apps to build a working Power Conference 2026 Schedule Builder from the conference session data.
 
-The fast, reliable path is the dataset already in `lab1/data/`. Use it. Optionally, after the app works, you can ask the agent to scrape and dedupe `https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026/` across all 6 track buttons. Do not start there. A scrape can use the whole half hour and still disagree with the cleaned files.
+Build the Schedule Builder from the files in `lab1/data/` only.
 
 When the lab is done, an attendee can:
 
@@ -91,7 +91,7 @@ You can also open the experience later from an installed **Power BI Desktop for 
 
 ### What you are looking at
 
-The live page is [Speakers and sessions 2026](https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026/). It has 6 track buttons:
+These files were prepared from the [Speakers and sessions 2026](https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026/) page. That page has 6 track buttons:
 
 - Power Automate
 - Power Apps
@@ -152,7 +152,7 @@ Other columns: `session_id`, `title`, `day`, `date`, `start_time`, `end_time`, `
 > **Note:**
 > `lab1/data/sessions.json` is reused in Lab 2, the Session Takeaway Card Maker. Do not edit it during this lab.
 
-### Fast path: use the cleaned files
+### Check the provided files
 
 1. Open `lab1/data/sessions.csv` in Excel or in the Power BI Desktop CSV preview. Confirm 34 data rows.
 2. Find the title `Stává se z Fabricu nová platforma pro aplikace?`. The `á` in `Stává` and in `nová` must look right. If those letters are scrambled, the file was opened with the wrong encoding. In Power Query set **File Origin** to `65001: Unicode (UTF-8)`. The file already includes a UTF-8 byte order mark so Desktop and Excel can detect it.
@@ -195,20 +195,6 @@ You can also load the files directly into the project. Copy `lab1/data` into the
 
 <!-- Screenshot: Get data dialog with the Power Conference 2026 sessions model selected -->
 
-### Optional: ask the agent to scrape
-
-Skip this during the timed lab unless the instructor asks for it, or you have already finished section 7.
-
-The page to scrape is `https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026/`.
-
-Paste this only as a side task:
-
-```text
-Scrape https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026/ once for each of these track buttons: Power Automate, Power Apps, Power BI, Microsoft Copilot Studio, Power Pages, and Microsoft Fabric. The same session is listed under every track it belongs to. Dedupe on session_id. Keep every track in a tracks list. Expect about 54 raw listings and 34 unique sessions. Compare your result to lab1/data/sessions.json. If the session_id sets differ, stop and use the file in the repo.
-```
-
-If the agent cannot open the page, stop. Use `lab1/data/`. The rest of the lab tests the app built from those cleaned files.
-
 ## 4. Write a short spec, then send the starter prompt
 
 Write the spec first, then send the build prompt. Paste the spec into a local note, or paste it as the first chat message and wait. Then paste the starter prompt as the next message.
@@ -228,41 +214,60 @@ Personal schedule: held in the app only. Do not write back to the semantic model
 Out of scope: keynote, lunch, registration, export, and publishing.
 ```
 
+**Why this spec works**
+
+The first lines name the app and the attendee, so the agent builds a planner for one person. The data line fixes identity as `session_id` and the row count at 34, which stops a build that shows the same session once per track. The out-of-scope line keeps keynote, lunch, export, and publishing out of the first pass. Change that last line if you want a different boundary, then leave the rest.
+
 > **Note:**
 > The out-of-scope line is doing real work. Keynote and lunch live in `schedule-extras.json`, not in the 34 sessions. Leave them out of the first build. You can add them as a stretch goal after the session grid is trustworthy.
 
 When the spec is written and **Data** shows the right model, paste this starter prompt.
 
 ```text
-Build a Power Conference 2026 Schedule Builder for an attendee in Prague.
+Build a Power Conference 2026 Schedule Builder.
 
-Use only the semantic model attached to this project. One row is one session. There are 34 sessions. Identity is session_id. Do not invent sessions, speakers, rooms, or times. Do not duplicate a session that has more than one track.
+Outcome: an attendee can plan Wednesday 2 December 2026 and Thursday 3 December 2026 in Prague. They browse the program, filter it, search it, save a personal schedule, and see when two saved sessions overlap.
 
-Columns to use: session_id, title, speakers, speaker_taglines, day, date, start_time, end_time, duration_minutes, room, tracks, topics, levels, session_format, language, description. If a column name in the model differs slightly, use the closest match and say what you mapped.
+Users: one conference attendee on their own laptop. This is a planning app, not an admin tool and not a registration system.
 
-speakers, speaker_taglines, tracks, topics, and levels are multi-value text. The separator is a semicolon followed by a space. Do not split on commas. Commas occur inside names, taglines, and titles.
+Data: use only the semantic model attached to this project. It was loaded from lab1/data/sessions.csv. That file is the same 34 sessions as lab1/data/sessions.json. One row is one session. Identity is session_id. There are 34 rows. Do not invent sessions, speakers, rooms, times, or tracks. Do not duplicate a session that belongs to more than one track.
 
-Show two days.
+Fields, and only these meanings:
+- session_id: stable id, one per session
+- title: session title
+- speakers: speaker names. Several names are separated by a semicolon and a space. Do not split on commas.
+- speaker_taglines: taglines in the same order as speakers, same separator
+- day: Wednesday or Thursday
+- date: 2026-12-02 or 2026-12-03
+- start_time and end_time: local Europe/Prague, HH:MM
+- duration_minutes: length
+- room: Blue, Green, Magenta, Orange, Purple, or Yellow
+- tracks: one or more of Power Automate, Power Apps, Power BI, Microsoft Copilot Studio, Power Pages, Microsoft Fabric. Separator is a semicolon and a space.
+- topics: same separator. In this file it matches tracks.
+- levels: audience level, same separator. Values include 100 - Overview/Introductory, 200 - Intermediate, 300 - Experienced, 400 - Advanced, and Business.
+- session_format: Precon workshop or Conference session
+- language: English or Czech
+- description: full description, which can contain line breaks
+If a column name in the model differs slightly, map it and tell me the mapping before you build.
 
-Wednesday 2026-12-02 is six precon workshops, all 09:00 to 17:00, in Blue, Green, Magenta, Orange, Purple, and Yellow. They overlap. The layout can be one row of room columns.
+First pass, keep it simple. One schedule view and one My Schedule view. Do not add keynote, lunch, registration, export, or publishing. Those stay out of scope until I ask.
 
-Thursday 2026-12-03 is a grid. Rows are these time blocks: 10:15 to 11:05, 11:15 to 12:05, 13:00 to 13:50, 14:00 to 14:50, 15:00 to 15:50, 16:00 to 16:50. Columns are Blue, Green, Orange, Purple, and Yellow. The 15:00 and 16:00 blocks have no Blue session. Leave those cells empty.
+Features, as a checklist you can verify:
+- Browse by day. Wednesday is six full-day precon workshops, all 09:00 to 17:00, rooms Blue, Green, Magenta, Orange, Purple, and Yellow. Thursday is 28 sessions. Time blocks: 10:15 to 11:05, 11:15 to 12:05, 13:00 to 13:50, 14:00 to 14:50, 15:00 to 15:50, 16:00 to 16:50. Thursday rooms are Blue, Green, Orange, Purple, and Yellow. Blue is empty at 15:00 and at 16:00. Leave empty cells empty.
+- Filter by track, room, level, and language. A multi-value session appears once when any selected value matches. Clearing a filter shows all sessions.
+- Search title and speaker name. No matches shows an empty state, not an error.
+- Add a session to My Schedule and remove it. My Schedule is in-app state only. Do not write back to the semantic model.
+- Detect and flag time conflicts. Two bookmarked items conflict when they share a date and each starts before the other ends. Sharing an endpoint is not a conflict: a session that ends at 11:05 does not conflict with one that starts at 11:15. All six Wednesday workshops conflict with each other. Show the conflict on the session and on My Schedule, and name the other session.
+- Personal itinerary: My Schedule lists bookmarks in date and start time order, grouped by day, with room and any conflict note. If nothing is bookmarked, say so.
 
-Each session cell shows the title, speaker names, tracks, language, and room. Selecting a cell shows the description, taglines, levels, session_format, and start and end times.
+Layout: a day switch for Wednesday, Thursday, and My Schedule. Thursday is a grid, time blocks as rows and rooms as columns. Wednesday can be one row of room columns. A cell shows title, speakers, tracks, language, and room. Selecting a cell shows description, taglines, levels, session_format, and the times. Use dark text on a light background, or light text on a dark background, readable on a projector. Buttons have visible text, not icons alone, so the app works from the keyboard.
 
-Include:
-
-- A day switch for Wednesday, Thursday, and My Schedule.
-- Filters for track, room, speaker, and language. A multi-track session appears once when any of its tracks is selected. Clearing a filter shows all sessions again.
-- Search across title and speaker name. No matches shows a clear empty state.
-- Add to My Schedule and Remove from My Schedule. My Schedule is in-app state only. Do not write to the semantic model.
-- Conflict detection. Two bookmarked items conflict when they share a date and the ranges overlap. Overlap means each starts before the other ends. Sharing an endpoint is not a conflict: a session that ends at 11:05 does not conflict with one that starts at 11:15. All six Wednesday workshops conflict with each other. Show the conflict on the session and on My Schedule, and name the other session.
-- My Schedule lists the bookmarked sessions in date and start time order, grouped by day, with room and a conflict note. Empty My Schedule says that nothing is bookmarked yet.
-
-Use dark text on a light background, or light text on a dark background, with contrast that is readable on a projector. Use visible text on buttons, not icon-only controls, so the app works from the keyboard.
-
-When you finish, tell me the model and table you used, the row count, and how you split multi-value tracks.
+Before you write the app, tell me your plan in a few lines: which table you will use, the row count you see, how you will split tracks and levels, and any assumption you are making. Then build the first pass.
 ```
+
+**Why this prompt works**
+
+It states the outcome and the user first, so the agent builds a planner for an attendee. It names `lab1/data/sessions.csv` and `lab1/data/sessions.json` and the exact fields, so the agent does not guess column names or invent rows. The separator rule stops it from splitting taglines on commas. The feature list is a checklist it can verify, including the conflict rule and a concrete endpoint example. "First pass, keep it simple" plus an explicit out-of-scope list keeps keynote, lunch, and export out of this turn. The layout lines set UI expectations without a visual design spec. The last paragraph asks the agent to explain its plan and confirm assumptions before it builds.
 
 <!-- Screenshot: starter prompt in the chat bar, Data control showing the sessions model -->
 
@@ -285,12 +290,13 @@ Run this test. Fix misses with a short follow-up rather than rebuilding from scr
 4. Filter track to Power Pages. You should see one session: `Low-Code CI/CD: Tooling, Event Hooks, and Fusion Development`, Thursday 14:00, Yellow. Clear the filter and filter to Power Automate. That same session appears once, not once per track.
 5. Search for `Liquid Clustering`. You should land on Bas Land, Thursday 11:15, Green: `Delta Table Optimisation - Improving Queries using Delta Partitioning and Liquid Clustering`.
 6. Filter language to Czech. You should see 4 sessions. Switch back to all languages.
-7. Bookmark the Wednesday Blue workshop and the Wednesday Magenta workshop. Open My Schedule. Both are listed, and both show a conflict, because both run 09:00 to 17:00.
-8. Remove the Magenta bookmark. The conflict note goes away. One session remains.
-9. Bookmark Thursday 10:15 Blue and Thursday 11:15 Green. My Schedule shows both, in time order, with no conflict. They do not overlap.
-10. Also bookmark Thursday 10:15 Green. My Schedule now flags a conflict between the two 10:15 sessions, and it does not flag the 11:15 session.
-11. Search for `zzzz-not-a-session`. You should see an empty state, not a broken page.
-12. Put focus in the search box with the keyboard and reach an Add to My Schedule control without the mouse.
+7. Filter level to `400 - Advanced`. You should see one session: `Two Ways to Automate: Agent Flows and Computer Use in Copilot Studio`. That session also lists `300 - Experienced`, and it still appears once. Clear the filter.
+8. Bookmark the Wednesday Blue workshop and the Wednesday Magenta workshop. Open My Schedule. Both are listed, and both show a conflict, because both run 09:00 to 17:00.
+9. Remove the Magenta bookmark. The conflict note goes away. One session remains.
+10. Bookmark Thursday 10:15 Blue and Thursday 11:15 Green. My Schedule shows both, in time order, with no conflict. They do not overlap.
+11. Also bookmark Thursday 10:15 Green. My Schedule now flags a conflict between the two 10:15 sessions, and it does not flag the 11:15 session.
+12. Search for `zzzz-not-a-session`. You should see an empty state, not a broken page.
+13. Put focus in the search box with the keyboard and reach an Add to My Schedule control without the mouse.
 
 > **Note:**
 > My Schedule has to live in the app. Local preview can read a Power BI semantic model in the service. It cannot write back to that model, and it cannot use a database connection as the preview data source. If the agent starts designing a write-back table, tell it to keep bookmarks in app state.
@@ -301,33 +307,66 @@ If the grid is empty or the numbers are wrong, check attachment before you rewri
 The schedule is empty or the sessions are wrong. Confirm the attached semantic model, use that table only, and show one card per session_id (34 sessions). Then rebuild the Wednesday and Thursday views.
 ```
 
+**Why this prompt works**
+
+It does not ask for a new design. It names the failure, points back at the attached model, and restates one card per `session_id`. Run that check before you rewrite the starter prompt.
+
 ## 6. Iterate with two follow-up prompts
 
 Send these one at a time. Wait for each turn to finish, then retest the part that should have changed. Keep the rest of the schedule working: still 34 sessions, still one card per `session_id`, My Schedule still only in app state.
 
 If the first build already did the thing a follow-up asks for, skip that prompt and use the spare one at the end of this section. Do not ask the agent to build the same feature twice.
 
-Follow-up A, conflict badge:
+Follow-up A, conflict badge and alternatives:
 
 ```text
-Add a conflict warning badge labeled Conflict. When a session overlaps one already on My Schedule, show the badge on its cell in the day grid and on My Schedule, and name the other session in the badge text. Keep the same overlap rule: ranges overlap only when each starts before the other ends. A session that ends at 11:05 does not conflict with a session that starts at 11:15. Do not change unrelated layout.
+Add a conflict warning to the schedule you already built. Do not rebuild the app.
+
+When a session overlaps one already on My Schedule, show a badge labeled Conflict on that session in the day view and on My Schedule. Name the session it overlaps.
+
+With that badge, suggest the other sessions in the same time slot as alternatives the attendee could switch to. Same time slot means the same date and the same start_time and end_time, in other rooms. List each alternative with title, room, and speakers. Choosing an alternative removes the bookmarked session it would conflict with and adds the alternative, so My Schedule holds one session for that slot.
+
+Keep the overlap rule: ranges conflict only when each starts before the other ends. A session that ends at 11:05 does not conflict with one that starts at 11:15. Do not change search, filters, or the 34 session cards.
 ```
 
-Retest steps 7, 9, and 10 from section 5. The two Wednesday workshops show Conflict. The two Thursday 10:15 sessions show Conflict. The Thursday 11:15 session does not.
+**Why this prompt works**
 
-Follow-up B, track filter and speaker drawer. Send this even if a track filter already exists. The drawer is the new part. If the filter already exists, the agent should leave it and add the drawer.
+It tells the agent to edit the app it already built, so this turn is a small change. The badge text and where it appears are specific. Alternatives in the same time slot are defined as the other rooms at that same start and end, and choosing one swaps the bookmark instead of adding a second overlap. The overlap rule is repeated so the agent does not invent a new definition. The last sentence protects search, filters, and the session count.
+
+Retest steps 8 and 11 from section 5. The two Wednesday workshops show Conflict. Bookmark Thursday 10:15 Blue, then open Thursday 10:15 Green. It shows Conflict and lists the other 10:15 sessions as alternatives. Choose the Green alternative. My Schedule now has Green for that slot instead of Blue, and the 11:15 session is unchanged.
+
+Follow-up B, speaker detail panel:
 
 ```text
-Add a speaker detail drawer. Selecting a speaker name opens a panel with that speaker's name and tagline from the session row. If speaker bios and photo URLs are available from speakers.json or a Speakers table, show the photo and the bio. If the bio is empty, show the tagline and the words "No bio was published." Do not invent a bio or a photo. Also keep a track filter for Power Automate, Power Apps, Power BI, Microsoft Copilot Studio, Power Pages, and Microsoft Fabric. A session with several tracks still appears once. Do not change conflict detection.
+Add a speaker detail panel. Do not rebuild the schedule.
+
+Session rows have speaker names and taglines only. Bios and photos are in lab1/data/speakers.json. Upload that file if it is not already in the chat. Each speaker object has speaker_id, name, tagline, bio, photo_url, and session_ids.
+
+When I select a speaker name, open a panel for that speaker:
+- name and tagline
+- photo from photo_url when the URL is present
+- bio when bio is a non-empty string
+- when bio is empty, show the tagline and the words "No bio was published."
+- the titles of the sessions in session_ids, matched to session_id on the session data
+
+Match speakers to the names in the session speakers field. Do not invent a bio, a photo, or a session. If speakers.json is not available, show name and tagline from the session row and say the bio file is not attached. Leave conflict detection and My Schedule as they are.
 ```
 
-Retest: open Mike Carlo from the Wednesday Blue session and read the tagline. Open a Czech session speaker and confirm the name is intact. Filter to Power Pages and confirm the single Low-Code CI/CD session.
+**Why this prompt works**
+
+It points at `lab1/data/speakers.json` and names every field, so the agent does not invent bios or photos. Empty bio is called out because some speakers have an empty string. Session titles come from `session_ids` matched to `session_id`, which keeps the panel tied to the real program. The fallback covers a missing file. The last sentence keeps conflict detection and My Schedule unchanged.
+
+Retest: open Mike Carlo from the Wednesday Blue session and read the tagline and bio from `speakers.json`. Open Adam Poslední from the Thursday 10:15 Green session. The panel shows the name and tagline, and it says no bio was published. Do not accept a bio the file does not contain.
 
 Spare follow-up, only if A or B was already fully done:
 
 ```text
 On My Schedule, add a one-line day header for Wednesday 2 December and Thursday 3 December that counts the bookmarked sessions and the number of conflicts that day. Do not change the grid.
 ```
+
+**Why this prompt works**
+
+It asks for one line of summary on My Schedule and tells the agent not to touch the grid. A narrow change is easier to check than a second full build.
 
 <!-- Screenshot: session cell with a Conflict badge, speaker drawer open -->
 
@@ -364,7 +403,7 @@ You are done when every line below is true. Stretch goals are not required.
 - [ ] **Data** shows the 34-session semantic model, and the app is bound to it.
 - [ ] Wednesday shows 6 full-day workshops. Thursday shows 28 sessions in the six time blocks, with Blue empty at 15:00 and 16:00.
 - [ ] Czech titles render correctly.
-- [ ] You can browse or filter by day, track, room, speaker, and language, and a multi-track session appears once.
+- [ ] You can browse or filter by day, track, room, speaker, level, and language, and a multi-value session appears once.
 - [ ] Search finds `Liquid Clustering`, and a nonsense query shows an empty state.
 - [ ] My Schedule can add and remove bookmarks and lists them in time order.
 - [ ] Overlapping bookmarks show a conflict. Bookmarks that only meet at an endpoint do not.
@@ -396,6 +435,10 @@ Add the eight general blocks from schedule-extras.json to the day view as blocks
 A plenary block conflicts with any other bookmark that overlaps it. The NETWORG block conflicts with other bookmarks in that same 15:00 to 15:50 range. Do not give these blocks a track, and do not add them to the 34 session rows.
 ```
 
+**Why this prompt works**
+
+It names `schedule-extras.json` and lists every block with day, time, room, and whether it is plenary, so the agent does not treat lunch as a track session or invent times. It says these blocks are not part of the 34 session rows. The conflict rules are spelled out: a plenary block conflicts with any overlapping bookmark, and the NETWORG block conflicts only inside its own time range.
+
 Breakfast (08:00 to 08:50) and the opening word (08:45 to 09:00) overlap on Thursday. If both can be bookmarked, they conflict. Lunch (12:00 to 13:00) overlaps the 11:15 to 12:05 sessions by five minutes, so a bookmarked lunch conflicts with a bookmarked 11:15 session. Lunch and the 13:00 to 13:50 sessions only meet at 13:00, so they do not conflict. The keynote ends at 10:00, stage set up runs 10:00 to 10:15, and the first Thursday sessions start at 10:15. Those three only meet at endpoints, so they do not conflict with each other.
 
 ### Export My Schedule
@@ -403,6 +446,10 @@ Breakfast (08:00 to 08:50) and the opening word (08:45 to 09:00) overlap on Thur
 ```text
 On My Schedule, add Export JSON and Export ICS. Export only the current bookmarks, not the full catalog. JSON includes session_id, title, date, start_time, end_time, room, and tracks. ICS uses the start_utc and end_utc values, with a summary of the title and a location of the room, calendar timezone Europe/Prague. Do not write the file back to the semantic model. Trigger a download from the app.
 ```
+
+**Why this prompt works**
+
+It limits the export to the current bookmarks, not the full catalog. The JSON field names and the ICS times (`start_utc`, `end_utc`, Europe/Prague) are explicit. It forbids writing the file back to the semantic model, so the agent builds a download instead of a new table.
 
 ### Publish to the workshop workspace
 
@@ -412,6 +459,29 @@ After it opens in the workspace, repeat one conflict check: bookmark two session
 
 > **Note:**
 > App permissions and semantic model permissions are separate. Someone who can open the published app still needs Read on the sessions model, or the grid will be empty for them. Publishing to Pro workspaces is not available in this preview. Use the Fabric capacity workspace the instructor named.
+
+### Scrape the session page and compare
+
+Do this only after the Schedule Builder works. It does not replace the files in `lab1/data/` for the app.
+
+```text
+Scrape https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026/ and compare the result to lab1/data/sessions.json. Do not change the Schedule Builder while you do this.
+
+Open the page and select each track button, one at a time: Power Automate, Power Apps, Power BI, Microsoft Copilot Studio, Power Pages, and Microsoft Fabric. Collect every session listing under each button.
+
+The same session appears under every track it belongs to. Dedupe on session_id so each session is kept once. On the kept session, store every track you saw it under. Do not drop a track just because you already stored the session.
+
+Then compare your deduped set to lab1/data/sessions.json:
+- Report the raw listing count and the unique session_id count. The file in the repo is 34 unique sessions from 54 raw listings.
+- List any session_id present in your scrape but missing from the file, and any session_id in the file but missing from your scrape.
+- For ids in both, note any title, room, start_time, or track-list difference.
+
+If you cannot open the page, stop and say so. Do not invent sessions to fill the gap. The app keeps using lab1/data/.
+```
+
+**Why this prompt works**
+
+The outcome comes first: compare, and do not change the app. Every track button is named, so the agent does not stop after one button. The dedupe rule keeps all tracks on one session, which is why 54 listings become 34 sessions. The comparison asks for counts and id differences against `lab1/data/sessions.json`, so a bad scrape is visible. If the page will not open, the agent stops instead of inventing rows.
 
 ## If something fails
 
