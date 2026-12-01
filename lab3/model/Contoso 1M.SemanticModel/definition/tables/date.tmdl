@@ -1,18 +1,27 @@
-table 'date'
-	lineageTag: 11c3ed6f-8dc4-52d0-b874-c6514871d9ae
+table date
+	lineageTag: ee0ae472-d250-4687-bc19-bc3d6503012a
 
 	column Date
-		isKey
 		dataType: dateTime
-		formatString: Short Date
-		lineageTag: 1fa71005-40be-589b-8f6a-8bac054989d1
+		formatString: Long Date
+		lineageTag: 67b8d05e-f103-4637-b859-90ef264652c1
+		summarizeBy: none
 		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 6c201b83-d4d3-41f7-8ac2-7b444c413155
+			defaultHierarchy: LocalDateTable_553252fe-f678-4a5b-a6b0-47b046b9a2de.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column DateKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 2c3ead25-5cfa-577f-b1d9-b5f08bafad24
-		summarizeBy: sum
+		lineageTag: 0da1c526-f0bc-4bf3-8227-fc3efccc6891
+		summarizeBy: count
 		sourceColumn: DateKey
 
 		annotation SummarizationSetBy = Automatic
@@ -20,7 +29,7 @@ table 'date'
 	column Year
 		dataType: int64
 		formatString: 0
-		lineageTag: efe1fa05-9fb6-582d-8074-4226e998670b
+		lineageTag: 993e136b-3c06-4b4a-817b-4145b1c01a81
 		summarizeBy: sum
 		sourceColumn: Year
 
@@ -28,13 +37,16 @@ table 'date'
 
 	column YearQuarter
 		dataType: string
-		lineageTag: e9319c3d-e6ed-503b-b1d0-5eac867d1f1e
+		lineageTag: ef452def-5c95-4660-98a2-8e2189f0e438
+		summarizeBy: none
 		sourceColumn: YearQuarter
+
+		annotation SummarizationSetBy = Automatic
 
 	column YearQuarterNumber
 		dataType: int64
 		formatString: 0
-		lineageTag: 7a3c1948-845f-5f0c-8d94-06ac8a89bc51
+		lineageTag: 2cfa3fb3-79b0-420b-a268-f6cc6ff2aa6c
 		summarizeBy: sum
 		sourceColumn: YearQuarterNumber
 
@@ -42,23 +54,48 @@ table 'date'
 
 	column Quarter
 		dataType: string
-		lineageTag: 64520c13-717e-5c53-b1f5-c2e26111e95c
+		lineageTag: df922801-98d1-4b7f-8f6e-6adb74a84d7b
+		summarizeBy: none
 		sourceColumn: Quarter
 
+		annotation SummarizationSetBy = Automatic
+
 	column YearMonth
-		dataType: string
-		lineageTag: 353c2503-b273-52c1-aaa7-a08bca2fde97
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e4476acb-b04e-41ee-a13e-2d44cfd0f470
+		summarizeBy: none
 		sourceColumn: YearMonth
 
+		variation Variation
+			isDefault
+			relationship: c93eb878-5b59-47ce-afbc-e2e2320dd549
+			defaultHierarchy: LocalDateTable_6c7055c8-728e-44cc-bd38-449f69658b1b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
 	column YearMonthShort
-		dataType: string
-		lineageTag: c0b77b77-7ee9-58d9-ba0c-99f7be30e2f3
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 371f1d39-845d-472c-9312-88b7a6c5061d
+		summarizeBy: none
 		sourceColumn: YearMonthShort
+
+		variation Variation
+			isDefault
+			relationship: 37a944c1-077a-4931-a5d9-5ee8a4edb789
+			defaultHierarchy: LocalDateTable_63cc90bd-4166-4171-bdd1-c9470c71afb1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column YearMonthNumber
 		dataType: int64
 		formatString: 0
-		lineageTag: 021a07aa-3179-522f-8c86-1baff254f70e
+		lineageTag: 09c62c7c-419c-4552-91f8-cd4cd2be0cb2
 		summarizeBy: sum
 		sourceColumn: YearMonthNumber
 
@@ -66,18 +103,24 @@ table 'date'
 
 	column Month
 		dataType: string
-		lineageTag: bc04eb10-b696-518f-b0a8-aac37dcaa82c
+		lineageTag: 0cd3669d-e28d-4434-814e-06fba8948a85
+		summarizeBy: none
 		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
 
 	column MonthShort
 		dataType: string
-		lineageTag: 11849d4a-a5ca-545d-bc55-8a42f2eb2cb1
+		lineageTag: 3ec48e58-8372-4536-a7e8-0833e57d18ae
+		summarizeBy: none
 		sourceColumn: MonthShort
+
+		annotation SummarizationSetBy = Automatic
 
 	column MonthNumber
 		dataType: int64
 		formatString: 0
-		lineageTag: a9c759b9-7588-57ce-b15a-dd6a4d043469
+		lineageTag: eb679b52-3468-470c-9d91-f2dd5465db32
 		summarizeBy: sum
 		sourceColumn: MonthNumber
 
@@ -85,18 +128,24 @@ table 'date'
 
 	column DayofWeek
 		dataType: string
-		lineageTag: 188bed43-e58f-5625-b2c6-0709d4c3fe20
+		lineageTag: 1f68b7b8-c256-43cf-a9a7-da60508c6095
+		summarizeBy: none
 		sourceColumn: DayofWeek
+
+		annotation SummarizationSetBy = Automatic
 
 	column DayofWeekShort
 		dataType: string
-		lineageTag: 4f23151f-dfb4-5ff5-b821-9cf41524f3db
+		lineageTag: 687ccd5f-90d6-4545-bafb-3e5b5e410e30
+		summarizeBy: none
 		sourceColumn: DayofWeekShort
+
+		annotation SummarizationSetBy = Automatic
 
 	column DayofWeekNumber
 		dataType: int64
 		formatString: 0
-		lineageTag: 49f14380-b9b4-5cc4-9a0d-915bb3dd6efd
+		lineageTag: ba90ce1c-76d5-433d-ba5e-d6917caf4e96
 		summarizeBy: sum
 		sourceColumn: DayofWeekNumber
 
@@ -105,7 +154,7 @@ table 'date'
 	column WorkingDay
 		dataType: int64
 		formatString: 0
-		lineageTag: e8162ed6-f09c-5c79-b1aa-b5e218d6dc89
+		lineageTag: af2d4855-9742-40da-a858-41b58c68d350
 		summarizeBy: sum
 		sourceColumn: WorkingDay
 
@@ -114,22 +163,26 @@ table 'date'
 	column WorkingDayNumber
 		dataType: int64
 		formatString: 0
-		lineageTag: 547bc874-b3d9-5e0d-9b9c-5a5ce3e6c81c
+		lineageTag: 631c244f-689a-41d0-99a0-ebfceb4741c1
 		summarizeBy: sum
 		sourceColumn: WorkingDayNumber
 
 		annotation SummarizationSetBy = Automatic
 
-	partition 'date' = m
+	partition date = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "/date.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"Date", type date}, {"DateKey", Int64.Type}, {"Year", Int64.Type}, {"YearQuarter", type text}, {"YearQuarterNumber", Int64.Type}, {"Quarter", type text}, {"YearMonth", type text}, {"YearMonthShort", type text}, {"YearMonthNumber", Int64.Type}, {"Month", type text}, {"MonthShort", type text}, {"MonthNumber", Int64.Type}, {"DayofWeek", type text}, {"DayofWeekShort", type text}, {"DayofWeekNumber", Int64.Type}, {"WorkingDay", Int64.Type}, {"WorkingDayNumber", Int64.Type}})
+				    Source = FolderLoad,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "date")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "LoadCSV", each Table.PromoteHeaders( Csv.Document([Content]) )),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"LoadCSV"}),
+				    #"Expanded LoadCSV" = Table.ExpandTableColumn(#"Removed Other Columns", "LoadCSV", {"Date", "DateKey", "Year", "YearQuarter", "YearQuarterNumber", "Quarter", "YearMonth", "YearMonthShort", "YearMonthNumber", "Month", "MonthShort", "MonthNumber", "DayofWeek", "DayofWeekShort", "DayofWeekNumber", "WorkingDay", "WorkingDayNumber"}, {"Date", "DateKey", "Year", "YearQuarter", "YearQuarterNumber", "Quarter", "YearMonth", "YearMonthShort", "YearMonthNumber", "Month", "MonthShort", "MonthNumber", "DayofWeek", "DayofWeekShort", "DayofWeekNumber", "WorkingDay", "WorkingDayNumber"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded LoadCSV",{{"Date", type date}, {"DateKey", Int64.Type}, {"Year", Int64.Type}, {"YearQuarter", type text}, {"YearQuarterNumber", Int64.Type}, {"Quarter", type text}, {"YearMonth", type date}, {"YearMonthShort", type date}, {"YearMonthNumber", Int64.Type}, {"Month", type text}, {"MonthShort", type text}, {"MonthNumber", Int64.Type}, {"DayofWeek", type text}, {"DayofWeekShort", type text}, {"DayofWeekNumber", Int64.Type}, {"WorkingDay", Int64.Type}, {"WorkingDayNumber", Int64.Type}})
 				in
 				    #"Changed Type"
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

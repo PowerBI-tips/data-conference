@@ -1,12 +1,11 @@
 table customer
-	lineageTag: 2010ccae-8993-5c18-8f79-bfdde679783b
+	lineageTag: ac49c0db-350f-4577-855b-b4c28e69f369
 
 	column CustomerKey
-		isKey
 		dataType: int64
 		formatString: 0
-		lineageTag: a15522d4-96e0-58b9-a76a-825f2af0cf4f
-		summarizeBy: sum
+		lineageTag: 4787f1c0-1749-40db-a6e7-4cfaddff38d8
+		summarizeBy: none
 		sourceColumn: CustomerKey
 
 		annotation SummarizationSetBy = Automatic
@@ -14,99 +13,168 @@ table customer
 	column GeoAreaKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 146e8a2f-7af5-59a6-a5ae-ce7929b23437
-		summarizeBy: sum
+		lineageTag: 65ee7e29-d2cc-4d78-b958-c8c1aa62dd43
+		summarizeBy: count
 		sourceColumn: GeoAreaKey
 
 		annotation SummarizationSetBy = Automatic
 
 	column StartDT
 		dataType: dateTime
-		formatString: Short Date
-		lineageTag: b01e85a7-c9a2-56f1-b3ad-9c14dd140740
+		formatString: Long Date
+		lineageTag: 875d0f27-3ac6-48ab-8ff2-0a8265e409fa
+		summarizeBy: none
 		sourceColumn: StartDT
+
+		variation Variation
+			isDefault
+			relationship: d64b9d04-35e7-4f94-b82f-15c0268add43
+			defaultHierarchy: LocalDateTable_1e5812e0-ae14-4f36-948b-d331439ee3d8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column EndDT
 		dataType: dateTime
-		formatString: Short Date
-		lineageTag: 3c7fed80-8280-5008-9cd8-5a5bb22ead83
+		formatString: Long Date
+		lineageTag: 1340ddf9-55f7-415c-bce4-c5aa4754deb5
+		summarizeBy: none
 		sourceColumn: EndDT
+
+		variation Variation
+			isDefault
+			relationship: d609c6a9-dc0a-4724-900d-2429f125efbb
+			defaultHierarchy: LocalDateTable_8d1d751b-a9d0-4a4e-8600-3b885fa17e58.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Continent
 		dataType: string
-		lineageTag: 0781538a-cc33-5010-ad59-a40100088da1
+		lineageTag: 109ac9bb-adb1-4fe6-97b3-0226ea3edf2f
+		summarizeBy: none
 		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
 
 	column Gender
 		dataType: string
-		lineageTag: 6fbb8fa9-5692-5e32-80d5-4ca859a5f1c9
+		lineageTag: a933a9c3-766d-48fc-9089-e5b7a9bf1118
+		summarizeBy: none
 		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
 
 	column Title
 		dataType: string
-		lineageTag: 226ff773-7e30-58f5-9fd9-6b5ce0837bd2
+		lineageTag: 9f8ae24e-c9d8-4050-9704-8ebf3126fd7f
+		summarizeBy: none
 		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
 
 	column GivenName
 		dataType: string
-		lineageTag: 2e334b84-fc89-5cb7-9dae-f9c76d857eed
+		lineageTag: 86436061-491e-4b4b-9d02-702beaeb054e
+		summarizeBy: none
 		sourceColumn: GivenName
+
+		annotation SummarizationSetBy = Automatic
 
 	column MiddleInitial
 		dataType: string
-		lineageTag: cc54e751-a5ed-5c4b-8cf4-add555f351d9
+		lineageTag: fb9356af-5f38-43bb-96dd-af4a5e04638b
+		summarizeBy: none
 		sourceColumn: MiddleInitial
+
+		annotation SummarizationSetBy = Automatic
 
 	column Surname
 		dataType: string
-		lineageTag: 4a5b3b3b-d097-50d6-b04d-356ec9422a3a
+		lineageTag: eb71c826-bba4-4dc3-b2d0-b3cbee75af2a
+		summarizeBy: none
 		sourceColumn: Surname
+
+		annotation SummarizationSetBy = Automatic
 
 	column StreetAddress
 		dataType: string
-		lineageTag: 45a93059-d8ae-5ae3-b682-13323e7f6015
+		lineageTag: aacb5ca8-6fec-41ce-a56c-ecee7a609df5
+		summarizeBy: none
 		sourceColumn: StreetAddress
+
+		annotation SummarizationSetBy = Automatic
 
 	column City
 		dataType: string
-		lineageTag: 2131ade0-2109-546b-a5bd-ad1b9dbd9ad2
+		lineageTag: c0240280-39c2-40a2-8130-b8d861f2e3aa
+		summarizeBy: none
 		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
 
 	column State
 		dataType: string
-		lineageTag: 2c5fcb6f-de53-5399-b2bc-7536c0be91cf
+		lineageTag: 441d9fcd-f6c4-4f61-8dfa-05c290788981
+		summarizeBy: none
 		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
 
 	column StateFull
 		dataType: string
-		lineageTag: 179ad2bd-203c-5271-a72d-a0687242848a
+		lineageTag: f8540bd2-2355-487d-ae28-d963e6dd186f
+		summarizeBy: none
 		sourceColumn: StateFull
+
+		annotation SummarizationSetBy = Automatic
 
 	column ZipCode
 		dataType: string
-		lineageTag: decc3e2f-73b9-5912-9400-25ed33ca323d
+		lineageTag: 13749b0a-4497-43c5-bb28-565d5a3c0cb8
+		summarizeBy: none
 		sourceColumn: ZipCode
+
+		annotation SummarizationSetBy = Automatic
 
 	column Country
 		dataType: string
-		lineageTag: 5e070368-edfd-5810-a518-7adcd03e7583
+		lineageTag: 6631f441-428f-4d84-8fc2-6883eec9877f
+		summarizeBy: none
 		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
 
 	column CountryFull
 		dataType: string
-		lineageTag: b7fc5453-8856-5f92-bdf7-6ea894fbe8cd
+		lineageTag: 75f669f5-4b6b-4c2f-9e22-706fc4678eed
+		summarizeBy: none
 		sourceColumn: CountryFull
+
+		annotation SummarizationSetBy = Automatic
 
 	column Birthday
 		dataType: dateTime
-		formatString: Short Date
-		lineageTag: c20f125b-a2f6-50c5-9276-8c6ced1bc0ee
+		formatString: Long Date
+		lineageTag: 28203063-d5dc-48f9-ba90-e79656f338ea
+		summarizeBy: none
 		sourceColumn: Birthday
+
+		variation Variation
+			isDefault
+			relationship: 3f3176d3-755b-413f-ac70-0f77371d3129
+			defaultHierarchy: LocalDateTable_df4216d0-3e35-4b79-98d0-a75afba31888.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Age
 		dataType: int64
 		formatString: 0
-		lineageTag: 3a0a6461-7a12-5b13-a681-a669679bf5e0
+		lineageTag: 6ded4ee5-444c-4729-8e96-06071a0a5905
 		summarizeBy: sum
 		sourceColumn: Age
 
@@ -114,47 +182,62 @@ table customer
 
 	column Occupation
 		dataType: string
-		lineageTag: 3112706d-628c-516d-834e-be4de8976685
+		lineageTag: 49ea9aff-34b0-4331-bcd2-c0ade823d78b
+		summarizeBy: none
 		sourceColumn: Occupation
+
+		annotation SummarizationSetBy = Automatic
 
 	column Company
 		dataType: string
-		lineageTag: 7210c56d-6684-55a1-827c-eba32188e5a6
+		lineageTag: ec30b16f-e32b-4a84-a237-d385208eee85
+		summarizeBy: none
 		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
 
 	column Vehicle
 		dataType: string
-		lineageTag: d0dc90e0-30ab-58d0-b512-d723c3acae08
+		lineageTag: 20851e1d-4799-4216-9142-2f99254f51b1
+		summarizeBy: none
 		sourceColumn: Vehicle
+
+		annotation SummarizationSetBy = Automatic
 
 	column Latitude
 		dataType: double
-		formatString: 0.000000
-		lineageTag: 004ded77-6e2f-5b0b-bb6f-8f4c5089cd21
+		lineageTag: 5997821b-47c3-447e-a77c-cee1dbce9f9f
 		summarizeBy: sum
 		sourceColumn: Latitude
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Longitude
 		dataType: double
-		formatString: 0.000000
-		lineageTag: 33881079-a27f-565d-8a37-a664de24b061
+		lineageTag: 3e512db2-923c-428c-bbd5-3721a512096d
 		summarizeBy: sum
 		sourceColumn: Longitude
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition customer = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "/customer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"CustomerKey", Int64.Type}, {"GeoAreaKey", Int64.Type}, {"StartDT", type date}, {"EndDT", type date}, {"Continent", type text}, {"Gender", type text}, {"Title", type text}, {"GivenName", type text}, {"MiddleInitial", type text}, {"Surname", type text}, {"StreetAddress", type text}, {"City", type text}, {"State", type text}, {"StateFull", type text}, {"ZipCode", type text}, {"Country", type text}, {"CountryFull", type text}, {"Birthday", type date}, {"Age", Int64.Type}, {"Occupation", type text}, {"Company", type text}, {"Vehicle", type text}, {"Latitude", type number}, {"Longitude", type number}})
+				    Source = FolderLoad,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "customer")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "LoadCSV", each Table.PromoteHeaders( Csv.Document([Content]) )),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"LoadCSV"}),
+				    #"Expanded LoadCSV" = Table.ExpandTableColumn(#"Removed Other Columns", "LoadCSV", {"CustomerKey", "GeoAreaKey", "StartDT", "EndDT", "Continent", "Gender", "Title", "GivenName", "MiddleInitial", "Surname", "StreetAddress", "City", "State", "StateFull", "ZipCode", "Country", "CountryFull", "Birthday", "Age", "Occupation", "Company", "Vehicle", "Latitude", "Longitude"}, {"CustomerKey", "GeoAreaKey", "StartDT", "EndDT", "Continent", "Gender", "Title", "GivenName", "MiddleInitial", "Surname", "StreetAddress", "City", "State", "StateFull", "ZipCode", "Country", "CountryFull", "Birthday", "Age", "Occupation", "Company", "Vehicle", "Latitude", "Longitude"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded LoadCSV",{{"CustomerKey", Int64.Type}, {"GeoAreaKey", Int64.Type}, {"StartDT", type date}, {"EndDT", type date}, {"Continent", type text}, {"Gender", type text}, {"Title", type text}, {"GivenName", type text}, {"MiddleInitial", type text}, {"Surname", type text}, {"StreetAddress", type text}, {"City", type text}, {"State", type text}, {"StateFull", type text}, {"ZipCode", type text}, {"Country", type text}, {"CountryFull", type text}, {"Birthday", type date}, {"Age", Int64.Type}, {"Occupation", type text}, {"Company", type text}, {"Vehicle", type text}, {"Latitude", type number}, {"Longitude", type number}})
 				in
 				    #"Changed Type"
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

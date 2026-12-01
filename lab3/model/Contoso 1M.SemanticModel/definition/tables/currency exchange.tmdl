@@ -1,0 +1,57 @@
+table 'currency exchange'
+	lineageTag: 45ff8611-5c3a-48e7-9758-338a5aad2ed4
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 455d4947-e171-47c5-bda9-1bb352f8afa9
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FromCurrency
+		dataType: string
+		lineageTag: c0641a69-cb8f-4bfb-90ee-e21803cc82f8
+		summarizeBy: none
+		sourceColumn: FromCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column ToCurrency
+		dataType: string
+		lineageTag: 4a63756f-cce4-409b-b270-56861b282364
+		summarizeBy: none
+		sourceColumn: ToCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column Exchange
+		dataType: double
+		lineageTag: 664647d6-c8e9-49af-9dde-319d7c000007
+		summarizeBy: sum
+		sourceColumn: Exchange
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'currency exchange' = m
+		mode: import
+		source =
+				let
+				    Source = FolderLoad,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "currency")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "LoadCSV", each Table.PromoteHeaders( Csv.Document([Content]) )),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"LoadCSV"}),
+				    #"Expanded LoadCSV" = Table.ExpandTableColumn(#"Removed Other Columns", "LoadCSV", {"Date", "FromCurrency", "ToCurrency", "Exchange"}, {"Date", "FromCurrency", "ToCurrency", "Exchange"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded LoadCSV",{{"Date", type date}, {"FromCurrency", type text}, {"ToCurrency", type text}, {"Exchange", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,86 @@
+table 'order rows'
+	lineageTag: 888fac6a-bcdf-4c94-b119-aa6db3202370
+
+	column OrderKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 83b9271d-1f19-4715-9444-b4c8de467e54
+		summarizeBy: none
+		sourceColumn: OrderKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: ce95260c-e999-4aa7-aa72-83ff306ea91a
+		summarizeBy: sum
+		sourceColumn: LineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 74be4c67-99d2-412b-b222-49114770d297
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f887f253-1b66-4404-ab3f-d68f1fae9d5b
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 46ce51e8-ed83-499f-af25-c3a0b76e376c
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetPrice
+		dataType: double
+		lineageTag: ed19a71a-1f73-4118-8a8a-c397de98a2ae
+		summarizeBy: sum
+		sourceColumn: NetPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		lineageTag: 53dc709b-4fe2-4eaa-a766-50451e3db984
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'order rows' = m
+		mode: import
+		source =
+				let
+				    Source = FolderLoad,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "orderrows")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "LoadCSV", each Table.PromoteHeaders( Csv.Document([Content]) )),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"LoadCSV"}),
+				    #"Expanded LoadCSV" = Table.ExpandTableColumn(#"Removed Other Columns", "LoadCSV", {"OrderKey", "LineNumber", "ProductKey", "Quantity", "UnitPrice", "NetPrice", "UnitCost"}, {"OrderKey", "LineNumber", "ProductKey", "Quantity", "UnitPrice", "NetPrice", "UnitCost"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded LoadCSV",{{"OrderKey", Int64.Type}, {"LineNumber", Int64.Type}, {"ProductKey", Int64.Type}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"NetPrice", type number}, {"UnitCost", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

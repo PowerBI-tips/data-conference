@@ -6,19 +6,31 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_ProTooling = ["DevMode"]
-
-annotation PBI_QueryOrder = ["DataFolder", "currencyexchange", "customer", "date", "orderrows", "orders", "product", "sales", "store"]
-
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-ref table currencyexchange
+annotation PBI_QueryOrder = ["DataFolder","FolderLoad","currency exchange","customer","date","order rows","orders","product","sales","store"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'currency exchange'
+ref table DateTableTemplate_86cbd65a-b1ff-4e4c-b9f1-135a26f25e20
 ref table customer
-ref table 'date'
-ref table orderrows
+ref table LocalDateTable_1e5812e0-ae14-4f36-948b-d331439ee3d8
+ref table LocalDateTable_8d1d751b-a9d0-4a4e-8600-3b885fa17e58
+ref table LocalDateTable_df4216d0-3e35-4b79-98d0-a75afba31888
+ref table date
+ref table LocalDateTable_553252fe-f678-4a5b-a6b0-47b046b9a2de
+ref table LocalDateTable_6c7055c8-728e-44cc-bd38-449f69658b1b
+ref table LocalDateTable_63cc90bd-4166-4171-bdd1-c9470c71afb1
+ref table 'order rows'
 ref table orders
+ref table LocalDateTable_c61f14f9-e246-475b-905c-442987e2f92f
+ref table LocalDateTable_e0d1f77c-7f27-494a-a7db-4d978721ae9c
 ref table product
 ref table sales
 ref table store
+ref table LocalDateTable_2622600c-7865-4a3f-ad5b-4c2b2a6fded3
+ref table LocalDateTable_937d4199-dee6-475c-8044-d5ec74914636
 
 ref cultureInfo en-US
+

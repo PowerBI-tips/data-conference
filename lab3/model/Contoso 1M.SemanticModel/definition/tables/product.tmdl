@@ -1,111 +1,142 @@
 table product
-	lineageTag: c557c283-d395-5317-b908-68b26f3ed704
+	lineageTag: 83a08ea6-4b50-4ad8-b245-195a0d3c1799
 
 	column ProductKey
-		isKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 8f42fdbc-7b90-5227-9deb-d46781511d71
-		summarizeBy: sum
+		lineageTag: 14b9e9f3-a548-4b21-99c8-4fa33b953684
+		summarizeBy: none
 		sourceColumn: ProductKey
 
 		annotation SummarizationSetBy = Automatic
 
 	column ProductCode
-		dataType: string
-		lineageTag: b3e82f5d-5f47-5204-9ed5-43d2a2f28433
+		dataType: int64
+		formatString: 0
+		lineageTag: c3fc09a5-6925-47da-9d6e-c7611f0a07a9
+		summarizeBy: count
 		sourceColumn: ProductCode
+
+		annotation SummarizationSetBy = Automatic
 
 	column ProductName
 		dataType: string
-		lineageTag: 15031d16-c0f2-5223-841f-10a7ba3f7196
+		lineageTag: ce7d7d14-e228-4bdc-9273-dc54af61be4e
+		summarizeBy: none
 		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
 
 	column Manufacturer
 		dataType: string
-		lineageTag: f1942cf8-a3bc-5a32-86e2-1ba1d651a6da
+		lineageTag: 2df27887-955b-4d60-9fd1-a39db0b4fc75
+		summarizeBy: none
 		sourceColumn: Manufacturer
+
+		annotation SummarizationSetBy = Automatic
 
 	column Brand
 		dataType: string
-		lineageTag: e5a22c94-775c-56b1-8f93-b23f7e0dc680
+		lineageTag: d2084295-6f55-4d38-b575-a8762c5e14a1
+		summarizeBy: none
 		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
 
 	column Color
 		dataType: string
-		lineageTag: 4b0ae01b-26fd-550e-a20c-96bc76bfa7fc
+		lineageTag: 95bac2ec-a043-4c2d-9142-13fa90cf3994
+		summarizeBy: none
 		sourceColumn: Color
+
+		annotation SummarizationSetBy = Automatic
 
 	column WeightUnit
 		dataType: string
-		lineageTag: 43abc0f1-156d-5136-8781-465b065c5df2
+		lineageTag: 7496ac43-209a-445a-82ca-1a674cb8fbf7
+		summarizeBy: none
 		sourceColumn: WeightUnit
+
+		annotation SummarizationSetBy = Automatic
 
 	column Weight
 		dataType: double
-		formatString: #,0.00
-		lineageTag: 310d031b-2a6f-5b74-8c44-f5be83b676da
+		lineageTag: 301876a0-c53d-43c0-b25a-e9e5eadc4c19
 		summarizeBy: sum
 		sourceColumn: Weight
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Cost
 		dataType: double
-		formatString: #,0.00
-		lineageTag: ca388faa-0fc1-5e17-b37a-3d505d3dfada
+		lineageTag: 8fbf13be-bd37-4a8f-a9b2-b89189a6bdd8
 		summarizeBy: sum
 		sourceColumn: Cost
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Price
 		dataType: double
-		formatString: #,0.00
-		lineageTag: 5274639f-3387-55fb-b64e-27b699b5561b
+		lineageTag: a546ddd9-7f52-4874-ab98-6e1db975bd2d
 		summarizeBy: sum
 		sourceColumn: Price
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column CategoryKey
 		dataType: int64
 		formatString: 0
-		lineageTag: de6f443a-4a8f-5ab7-923c-5c34bae0d072
-		summarizeBy: sum
+		lineageTag: 5c900fa4-8c58-4934-94ec-f69b55903664
+		summarizeBy: count
 		sourceColumn: CategoryKey
 
 		annotation SummarizationSetBy = Automatic
 
 	column CategoryName
 		dataType: string
-		lineageTag: 701684b3-53ac-518e-902d-1de0c1630dc1
+		lineageTag: 7f83d2f8-4f15-4947-861e-3975a044b348
+		summarizeBy: none
 		sourceColumn: CategoryName
+
+		annotation SummarizationSetBy = Automatic
 
 	column SubCategoryKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 47805b62-c2ff-5f98-8170-05987724042c
-		summarizeBy: sum
+		lineageTag: 2053ac7c-0fe4-4f33-970d-5032cee73dcc
+		summarizeBy: count
 		sourceColumn: SubCategoryKey
 
 		annotation SummarizationSetBy = Automatic
 
 	column SubCategoryName
 		dataType: string
-		lineageTag: 09fcae86-dd2b-578b-a24e-25eba6db2c14
+		lineageTag: 874ecfea-d49d-4e2d-bb31-bf0f474b226b
+		summarizeBy: none
 		sourceColumn: SubCategoryName
+
+		annotation SummarizationSetBy = Automatic
 
 	partition product = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "/product.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"ProductKey", Int64.Type}, {"ProductCode", type text}, {"ProductName", type text}, {"Manufacturer", type text}, {"Brand", type text}, {"Color", type text}, {"WeightUnit", type text}, {"Weight", type number}, {"Cost", type number}, {"Price", type number}, {"CategoryKey", Int64.Type}, {"CategoryName", type text}, {"SubCategoryKey", Int64.Type}, {"SubCategoryName", type text}})
+				    Source = FolderLoad,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "product")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "LoadCSV", each Table.PromoteHeaders( Csv.Document([Content]) )),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"LoadCSV"}),
+				    #"Expanded LoadCSV" = Table.ExpandTableColumn(#"Removed Other Columns", "LoadCSV", {"ProductKey", "ProductCode", "ProductName", "Manufacturer", "Brand", "Color", "WeightUnit", "Weight", "Cost", "Price", "CategoryKey", "CategoryName", "SubCategoryKey", "SubCategoryName"}, {"ProductKey", "ProductCode", "ProductName", "Manufacturer", "Brand", "Color", "WeightUnit", "Weight", "Cost", "Price", "CategoryKey", "CategoryName", "SubCategoryKey", "SubCategoryName"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded LoadCSV",{{"ProductKey", Int64.Type}, {"ProductCode", Int64.Type}, {"ProductName", type text}, {"Manufacturer", type text}, {"Brand", type text}, {"Color", type text}, {"WeightUnit", type text}, {"Weight", type number}, {"Cost", type number}, {"Price", type number}, {"CategoryKey", Int64.Type}, {"CategoryName", type text}, {"SubCategoryKey", Int64.Type}, {"SubCategoryName", type text}})
 				in
 				    #"Changed Type"
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

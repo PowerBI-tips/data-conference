@@ -1,37 +1,91 @@
-relationship 10de94a7-d04f-594e-b07f-1f926534f3cc
-	fromColumn: sales.CustomerKey
-	toColumn: customer.CustomerKey
-
-relationship aa237201-c40e-5322-a4ed-e6c43fce321e
-	fromColumn: sales.ProductKey
-	toColumn: product.ProductKey
-
-relationship fe5fd8db-e4df-55dc-9ec9-223d687be381
-	fromColumn: sales.StoreKey
-	toColumn: store.StoreKey
-
-relationship a7760c81-755a-5da2-98fa-0ccbccafcf6f
+relationship d64b9d04-35e7-4f94-b82f-15c0268add43
 	joinOnDateBehavior: datePartOnly
-	fromColumn: sales.OrderDate
-	toColumn: 'date'.Date
+	fromColumn: customer.StartDT
+	toColumn: LocalDateTable_1e5812e0-ae14-4f36-948b-d331439ee3d8.Date
 
-relationship 4927ff3a-45fc-5ecb-9e67-39b165adf78b
+relationship d609c6a9-dc0a-4724-900d-2429f125efbb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customer.EndDT
+	toColumn: LocalDateTable_8d1d751b-a9d0-4a4e-8600-3b885fa17e58.Date
+
+relationship 3f3176d3-755b-413f-ac70-0f77371d3129
+	joinOnDateBehavior: datePartOnly
+	fromColumn: customer.Birthday
+	toColumn: LocalDateTable_df4216d0-3e35-4b79-98d0-a75afba31888.Date
+
+relationship 6c201b83-d4d3-41f7-8ac2-7b444c413155
+	joinOnDateBehavior: datePartOnly
+	fromColumn: date.Date
+	toColumn: LocalDateTable_553252fe-f678-4a5b-a6b0-47b046b9a2de.Date
+
+relationship c93eb878-5b59-47ce-afbc-e2e2320dd549
+	joinOnDateBehavior: datePartOnly
+	fromColumn: date.YearMonth
+	toColumn: LocalDateTable_6c7055c8-728e-44cc-bd38-449f69658b1b.Date
+
+relationship 37a944c1-077a-4931-a5d9-5ee8a4edb789
+	joinOnDateBehavior: datePartOnly
+	fromColumn: date.YearMonthShort
+	toColumn: LocalDateTable_63cc90bd-4166-4171-bdd1-c9470c71afb1.Date
+
+relationship 825efad7-32b4-4bb6-aab7-a3c5b0c94c16
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.OrderDate
+	toColumn: LocalDateTable_c61f14f9-e246-475b-905c-442987e2f92f.Date
+
+relationship 15312eea-7988-48d0-bc12-22d540a68ed7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.DeliveryDate
+	toColumn: LocalDateTable_e0d1f77c-7f27-494a-a7db-4d978721ae9c.Date
+
+relationship 8d5a0c8f-f623-42cf-9d9a-bc0c941d01bc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: store.OpenDate
+	toColumn: LocalDateTable_2622600c-7865-4a3f-ad5b-4c2b2a6fded3.Date
+
+relationship c809c8c0-f68f-4738-b7ca-d3513caea873
+	joinOnDateBehavior: datePartOnly
+	fromColumn: store.CloseDate
+	toColumn: LocalDateTable_937d4199-dee6-475c-8044-d5ec74914636.Date
+
+relationship AutoDetected_45f421d7-8ea3-4930-9e89-edea0cdadf39
 	fromColumn: orders.CustomerKey
 	toColumn: customer.CustomerKey
 
-relationship 7c41a11f-2882-591a-be67-6b374e9590cd
+relationship AutoDetected_bbdbd6b8-e7bf-45b9-85dd-fa14d7c51afd
+	fromColumn: sales.CustomerKey
+	toColumn: customer.CustomerKey
+
+relationship AutoDetected_b207ff21-9447-4b24-b72c-c6c129dd671b
+	fromColumn: 'order rows'.OrderKey
+	toColumn: orders.OrderKey
+
+relationship AutoDetected_5d4f5bc1-c6f4-4bc4-b479-d4cb54c1d666
+	fromColumn: 'order rows'.ProductKey
+	toColumn: product.ProductKey
+
+relationship AutoDetected_4260a183-8a3c-4776-9e20-3ed23cdeb6d2
+	fromColumn: sales.ProductKey
+	toColumn: product.ProductKey
+
+relationship AutoDetected_86460136-ed6c-4fc6-bf4e-c94c6f2ff551
 	fromColumn: orders.StoreKey
 	toColumn: store.StoreKey
 
-relationship 854ae3b6-9854-5a72-86fb-027fd23b5bd6
-	joinOnDateBehavior: datePartOnly
-	fromColumn: orders.OrderDate
-	toColumn: 'date'.Date
+relationship AutoDetected_2ba5621c-dae8-48e6-9ee8-3dc23b27431f
+	fromColumn: sales.StoreKey
+	toColumn: store.StoreKey
 
-relationship 52cf274c-77d7-5e75-95ed-7be3d36c65ad
-	fromColumn: orderrows.OrderKey
-	toColumn: orders.OrderKey
+relationship cc56fd73-a98b-3787-0cc5-3b763525209c
+	fromColumn: 'currency exchange'.Date
+	toColumn: date.Date
 
-relationship 01bb2fa9-517b-592e-9739-f1923f3b5280
-	fromColumn: orderrows.ProductKey
-	toColumn: product.ProductKey
+relationship 5a17eb32-4159-14a5-98ef-b614b97bafd7
+	fromColumn: sales.OrderDate
+	toColumn: date.Date
+
+relationship dd994dca-2f16-4ed5-8893-37d40432c679
+	isActive: false
+	fromColumn: sales.DeliveryDate
+	toColumn: date.Date
+

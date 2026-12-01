@@ -1,12 +1,11 @@
 table orders
-	lineageTag: 167202f0-5916-553d-a0bc-edf4faf67ce4
+	lineageTag: 863fd1dc-d772-43d3-81ca-c7e88ba5d761
 
 	column OrderKey
-		isKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 2fe50308-1d9b-5a17-a874-fd5cdd7fbdbf
-		summarizeBy: sum
+		lineageTag: 02586b58-517a-4d6f-aa74-e900fa4dc23c
+		summarizeBy: none
 		sourceColumn: OrderKey
 
 		annotation SummarizationSetBy = Automatic
@@ -14,8 +13,8 @@ table orders
 	column CustomerKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 40988513-fc04-5f28-8c6b-b514c996bf51
-		summarizeBy: sum
+		lineageTag: dec857dc-ffbf-4683-91a7-5d3d4c9e2e5e
+		summarizeBy: none
 		sourceColumn: CustomerKey
 
 		annotation SummarizationSetBy = Automatic
@@ -23,39 +22,66 @@ table orders
 	column StoreKey
 		dataType: int64
 		formatString: 0
-		lineageTag: 06d5ec31-ad5c-579f-bce7-ee0bebf8a0a1
-		summarizeBy: sum
+		lineageTag: 88254d8e-2976-4c6c-8d82-ad565632ccd5
+		summarizeBy: none
 		sourceColumn: StoreKey
 
 		annotation SummarizationSetBy = Automatic
 
 	column OrderDate
 		dataType: dateTime
-		formatString: Short Date
-		lineageTag: a5817eba-fe8d-5758-ab44-4daa2d5e1913
+		formatString: Long Date
+		lineageTag: 602467d7-7cb4-42c3-becb-ca7394647af7
+		summarizeBy: none
 		sourceColumn: OrderDate
+
+		variation Variation
+			isDefault
+			relationship: 825efad7-32b4-4bb6-aab7-a3c5b0c94c16
+			defaultHierarchy: LocalDateTable_c61f14f9-e246-475b-905c-442987e2f92f.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column DeliveryDate
 		dataType: dateTime
-		formatString: Short Date
-		lineageTag: f8c10722-570b-5d45-9096-d00daac51b89
+		formatString: Long Date
+		lineageTag: 90babda7-f6e8-45e7-a935-78cc863d33e0
+		summarizeBy: none
 		sourceColumn: DeliveryDate
+
+		variation Variation
+			isDefault
+			relationship: 15312eea-7988-48d0-bc12-22d540a68ed7
+			defaultHierarchy: LocalDateTable_e0d1f77c-7f27-494a-a7db-4d978721ae9c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column CurrencyCode
 		dataType: string
-		lineageTag: 94bc2344-3efa-5b22-9683-5602098ee231
+		lineageTag: 68bf95b8-1070-40c9-82b2-6cc927e13a4f
+		summarizeBy: none
 		sourceColumn: CurrencyCode
+
+		annotation SummarizationSetBy = Automatic
 
 	partition orders = m
 		mode: import
 		source =
 				let
-				    Source = Csv.Document(File.Contents(DataFolder & "/orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
-				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
-				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"OrderKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"StoreKey", Int64.Type}, {"OrderDate", type date}, {"DeliveryDate", type date}, {"CurrencyCode", type text}})
+				    Source = FolderLoad,
+				    #"Filtered Rows" = Table.SelectRows(Source, each Text.Contains([Name], "orders")),
+				    #"Added Custom" = Table.AddColumn(#"Filtered Rows", "LoadCSV", each Table.PromoteHeaders( Csv.Document([Content]) )),
+				    #"Removed Other Columns" = Table.SelectColumns(#"Added Custom",{"LoadCSV"}),
+				    #"Expanded LoadCSV" = Table.ExpandTableColumn(#"Removed Other Columns", "LoadCSV", {"OrderKey", "CustomerKey", "StoreKey", "OrderDate", "DeliveryDate", "CurrencyCode"}, {"OrderKey", "CustomerKey", "StoreKey", "OrderDate", "DeliveryDate", "CurrencyCode"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Expanded LoadCSV",{{"OrderKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"StoreKey", Int64.Type}, {"OrderDate", type date}, {"DeliveryDate", type date}, {"CurrencyCode", type text}})
 				in
 				    #"Changed Type"
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+

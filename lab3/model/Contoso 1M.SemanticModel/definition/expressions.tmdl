@@ -1,4 +1,19 @@
-expression DataFolder = "C:\\repos\\data-conference\\lab3\\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
-	lineageTag: a4d2776e-835e-518e-adb9-1b699523d3cb
+/// Location fo the data files in csv format for all tables in the model
+expression DataFolder = """C:\repos\data-conference\lab3\data""" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f2380a4d-1b5f-4e5c-a3af-67df3383e5d6
+
+	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Text
+
+expression FolderLoad =
+		let
+		    Source = Folder.Files( Replacer.ReplaceText( DataFolder, Character.FromNumber(34),"") )
+		in
+		    Source
+	lineageTag: 9d13c8be-1a3a-4b10-963a-9f83c78f40b2
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
