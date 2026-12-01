@@ -14,13 +14,13 @@ Suggested pace:
 
 ## Goal
 
-Slide 29 title: Lab 1: Building an App in Power BI Desktop.
+Lab 1: Building an App in Power BI Desktop.
 
-Slide 29 subtitle: Your agent builds a Schedule Builder.
+Task: You and your agent builds a Schedule Builder.
 
 Flow: Conference site -> Scrape sessions -> Schedule Builder.
 
-The public session page lists every session under each track button it belongs to. Scraping all 6 buttons produces 54 raw listings. Those listings collapse to 34 unique sessions. This lab starts from that cleaned result and ends with a working app.
+The [public session page](https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026) lists every session under each track button it belongs to. Scraping all 6 buttons produces 54 raw listings. Those listings collapse to 34 unique sessions. This lab starts from that cleaned result and ends with a working app.
 
 **Goal:** Use the agent inside Power BI Desktop for Apps to build a working Power Conference 2026 Schedule Builder from the conference session data.
 
@@ -34,10 +34,10 @@ When the lab is done, an attendee can:
 - See a warning when two bookmarked sessions overlap.
 - Read a personal itinerary for Wednesday and Thursday.
 
-> [!NOTE]
+> **Note:**
 > Write a short spec before the first build prompt. The spec is the contract: who the app is for, what it must do, and what is out of scope. Section 4 has a spec you can copy. Change one line so the scope is a choice you made.
 
-> [!NOTE]
+> **Note:**
 > Save the app project in a local folder that OneDrive does not sync. Power BI Desktop for Apps does not support OneDrive locations for app projects. A path such as `C:\Labs\pc2026-schedule-builder` is a safe pattern. If your Documents folder is backed by OneDrive, pick a folder outside it.
 
 ## Files in this folder
@@ -65,7 +65,7 @@ Work through this list before you create the project. Fix a gap now. It is much 
 - [ ] This repo cloned or downloaded, so you can reach `lab1/data/`.
 - [ ] Build permission on the workshop semantic model, if the instructor already published one. If they have not, you need a workspace on Fabric capacity where you can publish a model. Publishing to a Pro workspace is not available for these apps yet.
 
-> [!NOTE]
+> **Note:**
 > If **Report app** is missing on the start page, check three things in order: the Desktop build is November 2026 or later, the preview feature is on, and you are signed in to Power BI. The entry points stay disabled while you are signed out.
 
 <!-- Screenshot: Options, Preview features, Power BI Desktop for Apps enabled -->
@@ -146,10 +146,10 @@ Other columns: `session_id`, `title`, `day`, `date`, `start_time`, `end_time`, `
 - NETWORG | business session, Thursday 15:00 to 15:50, Blue
 - Panel discussions, Thursday 17:00 to 17:50, Blue
 
-> [!NOTE]
+> **Note:**
 > Model quality and data quality drive app quality. If the model has 54 rows, the app will show duplicate sessions. If `tracks` is left as one combined string and the app never splits on `; `, the track filter will show values like `Power BI; Microsoft Fabric` instead of two tracks. If Czech text is garbled in the preview, the app will garble it too. Check the data before you ask for the app.
 
-> [!NOTE]
+> **Note:**
 > `lab1/data/sessions.json` is reused in Lab 2, the Session Takeaway Card Maker. Do not edit it during this lab.
 
 ### Fast path: use the cleaned files
@@ -190,7 +190,7 @@ If Desktop for Apps was already running when you published, it will not pick up 
 
 You can also load the files directly into the project. Copy `lab1/data` into the project folder from section 2, then use the upload button on the chat bar, or drag `sessions.json` and `speakers.json` into the chat bar. That lets the agent read the nested shape, photos, and bios. Copying and uploading do not replace **Get data**. The live session list in the preview comes from the semantic model.
 
-> [!NOTE]
+> **Note:**
 > Verify the right model is attached before the first prompt. Check the **Data** control and confirm the name. If the wrong model is attached, the agent will confidently build a schedule from the wrong tables. Fix the attachment first. Do not try to prompt your way around it.
 
 <!-- Screenshot: Get data dialog with the Power Conference 2026 sessions model selected -->
@@ -228,7 +228,7 @@ Personal schedule: held in the app only. Do not write back to the semantic model
 Out of scope: keynote, lunch, registration, export, and publishing.
 ```
 
-> [!NOTE]
+> **Note:**
 > The out-of-scope line is doing real work. Keynote and lunch live in `schedule-extras.json`, not in the 34 sessions. Leave them out of the first build. You can add them as a stretch goal after the session grid is trustworthy.
 
 When the spec is written and **Data** shows the right model, paste this starter prompt.
@@ -292,7 +292,7 @@ Run this test. Fix misses with a short follow-up rather than rebuilding from scr
 11. Search for `zzzz-not-a-session`. You should see an empty state, not a broken page.
 12. Put focus in the search box with the keyboard and reach an Add to My Schedule control without the mouse.
 
-> [!NOTE]
+> **Note:**
 > My Schedule has to live in the app. Local preview can read a Power BI semantic model in the service. It cannot write back to that model, and it cannot use a database connection as the preview data source. If the agent starts designing a write-back table, tell it to keep bookmarks in app state.
 
 If the grid is empty or the numbers are wrong, check attachment before you rewrite the prompt:
@@ -351,7 +351,7 @@ Then look at the project on disk:
 2. Confirm the project files are there. This folder is the app. The `.pbix` you saved in section 3 is the semantic model. They are different artifacts.
 3. Leave the generated files as they are for the rest of the lab.
 
-> [!NOTE]
+> **Note:**
 > Close Power BI Desktop for Apps before you rename or move that project folder. Renaming the folder does not rename a published app. Reopen a moved project with the Open folder icon.
 
 <!-- Screenshot: File Explorer showing the local app project folder, outside OneDrive -->
@@ -410,7 +410,7 @@ Select **Publish** on the app pane toolbar and choose the workshop workspace on 
 
 After it opens in the workspace, repeat one conflict check: bookmark two sessions in the same time block and confirm the warning is still there.
 
-> [!NOTE]
+> **Note:**
 > App permissions and semantic model permissions are separate. Someone who can open the published app still needs Read on the sessions model, or the grid will be empty for them. Publishing to Pro workspaces is not available in this preview. Use the Fabric capacity workspace the instructor named.
 
 ## If something fails
