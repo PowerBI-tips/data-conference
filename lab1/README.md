@@ -2,23 +2,19 @@
 
 Your agent builds a Schedule Builder.
 
-This lab is the hands-on part of Block 2 (9:30 to 10:45) on Wednesday 2 December 2026. Lab time is 10:15 to 10:45 (30 minutes). The app you build covers both conference days: Wednesday 2 December (precons) and Thursday 3 December (conference sessions).
-
-Suggested pace:
-
-- Minutes 0 to 5: sections 1 and 2. Project created, no prompt sent yet.
-- Minutes 5 to 12: section 3. The session model is attached and checked.
-- Minutes 12 to 22: sections 4 and 5. First build, then test the schedule.
-- Minutes 22 to 30: sections 6 and 7. Two follow-ups, one manual edit, look at the folder.
-- If you are behind at minute 20: finish the test in section 5, do one follow-up, and skip stretch goals.
-
 ## Goal
 
 Lab 1: Building an App in Power BI Desktop.
 
-Task: You and your agent builds a Schedule Builder.
+Task: You and your agent build a Schedule Builder.
 
-Flow: Conference site -> Scrape sessions -> Schedule Builder.
+Flow: Conference site, then Scrape sessions, then Schedule Builder.
+
+**Goal:** Use the agent inside Power BI Desktop for Apps to build a working Power Conference 2026 Schedule Builder from the conference session data.
+
+**Builds on:** the Block 1 and Block 2 lectures on agents, harnesses, tools, and skills. This is the first lab, so you need nothing from an earlier lab.
+
+**New in this lab:** the loop you use all day. Write a short spec. Send a starter prompt that names the outcome, the user, and the data. Ask the agent for its plan before it builds. Then test, and change one thing at a time.
 
 The [public session page](https://www.powerconference.cz/power-conference-2026-en/speakers-and-sessions-2026) lists every session under each track button it belongs to. Scraping all 6 buttons produces 54 raw listings. Those listings collapse to 34 unique sessions. This lab starts from that cleaned result and ends with a working app.
 
@@ -33,6 +29,18 @@ When the lab is done, an attendee can:
 - Add and remove My Schedule bookmarks.
 - See a warning when two bookmarked sessions overlap.
 - Read a personal itinerary for Wednesday and Thursday.
+
+## Time and pace
+
+This lab is the hands-on part of Block 2 (9:30 to 10:45) on Wednesday 2 December 2026. Lab time is 10:15 to 10:45 (30 minutes). The app you build covers both conference days: Wednesday 2 December (precons) and Thursday 3 December (conference sessions).
+
+Suggested pace:
+
+- Minutes 0 to 5: sections 1 and 2. Project created, no prompt sent yet.
+- Minutes 5 to 12: section 3. The session model is attached and checked.
+- Minutes 12 to 22: sections 4 and 5. First build, then test the schedule.
+- Minutes 22 to 30: sections 6 and 7. Two follow-ups, one manual edit, look at the folder.
+- If you are behind at minute 20: finish the test in section 5, do one follow-up, and skip stretch goals.
 
 > **Note:**
 > Write a short spec before the first build prompt. The spec is the contract: who the app is for, what it must do, and what is out of scope. Section 4 has a spec you can copy. Change one line so the scope is a choice you made.
@@ -51,18 +59,18 @@ When the lab is done, an attendee can:
 
 Leave these files as they are in the repo. Lab 2 (Session Takeaway Card Maker) reads `lab1/data/sessions.json` again. If you want to reshape a copy, copy the file somewhere else first.
 
-## 1. Check prerequisites
+## 1. Before you start
 
 Work through this list before you create the project. Fix a gap now. It is much slower to discover it after the first prompt.
 
-- [ ] Windows 11. This lab does not run on macOS. Mac users can pair with a Windows machine for Lab 1 and continue with the Rayfin labs on their own machine.
+- [ ] Windows 11. This lab does not run on macOS. Labs 3 and 4 also need Windows, because they use Power BI Desktop. Mac users can pair with a Windows machine for Labs 1, 3, and 4, and do Labs 2, 5, and 6 on their own machine.
 - [ ] Power BI Desktop, November 2026 or later. Check **Help > About**.
 - [ ] Preview feature on: **Settings > Preview features > Power BI Desktop for Apps**.
 - [ ] You can install the Desktop for Apps companion if the first launch asks you to. Use a machine where you are allowed to install software.
 - [ ] Signed in to Power BI with an account that can open the workshop Fabric workspace.
 - [ ] GitHub Copilot Pro or Pro+. Pro+ holds up better when the agent runs for a long turn. You sign in to GitHub inside Power BI Desktop for Apps. A Microsoft 365 Copilot license does not take the place of the GitHub Copilot license.
 - [ ] A local folder that OneDrive does not sync. Create it before you start, for example `C:\Labs\pc2026-schedule-builder`.
-- [ ] This repo cloned or downloaded, so you can reach `lab1/data/`.
+- [ ] This repo cloned with Git, so you can reach `lab1/data/`. Clone it to `C:\repos\data-conference` if you can. Lab 3 expects that path, and Labs 3 and 4 use git commits as the undo. A zip download is enough for Labs 1 and 2 only.
 - [ ] Build permission on the workshop semantic model, if the instructor already published one. If they have not, you need a workspace on Fabric capacity where you can publish a model. Publishing to a Pro workspace is not available for these apps yet.
 
 > **Note:**
@@ -257,7 +265,7 @@ Features, as a checklist you can verify:
 - Filter by track, room, level, and language. A multi-value session appears once when any selected value matches. Clearing a filter shows all sessions.
 - Search title and speaker name. No matches shows an empty state, not an error.
 - Add a session to My Schedule and remove it. My Schedule is in-app state only. Do not write back to the semantic model.
-- Detect and flag time conflicts. Two bookmarked items conflict when they share a date and each starts before the other ends. Sharing an endpoint is not a conflict: a session that ends at 11:05 does not conflict with one that starts at 11:15. All six Wednesday workshops conflict with each other. Show the conflict on the session and on My Schedule, and name the other session.
+- Detect and flag time conflicts. Two bookmarked items conflict when they share a date and each starts before the other ends. Sharing an endpoint is not a conflict: an item that ends at 10:00 does not conflict with one that starts at 10:00. A session that ends at 11:05 does not conflict with one that starts at 11:15. All six Wednesday workshops conflict with each other. Show the conflict on the session and on My Schedule, and name the other session.
 - Personal itinerary: My Schedule lists bookmarks in date and start time order, grouped by day, with room and any conflict note. If nothing is bookmarked, say so.
 
 Layout: a day switch for Wednesday, Thursday, and My Schedule. Thursday is a grid, time blocks as rows and rooms as columns. Wednesday can be one row of room columns. A cell shows title, speakers, tracks, language, and room. Selecting a cell shows description, taglines, levels, session_format, and the times. Use dark text on a light background, or light text on a dark background, readable on a projector. Buttons have visible text, not icons alone, so the app works from the keyboard.
@@ -275,8 +283,18 @@ It states the outcome and the user first, so the agent builds a planner for an a
 
 1. Send the starter prompt. The first prompt creates the project and opens the local preview in **View** mode.
 2. Wait until the authoring operation finishes. If the preview looks stale, use the refresh control on the app pane toolbar.
-3. Read what the agent claims it built. Check the row count it reports. You want 34 unique sessions. If it reports 54, or it plans to add sessions that are not in the model, stop and send: `Use only the attached model. Show each session_id once. Do not add sessions.`
+3. Read what the agent claims it built. Check the row count it reports. You want 34 unique sessions. If it reports 54, or it plans to add sessions that are not in the model, stop and send the short repair prompt below.
 4. Stay in **View** for this section. **Edit** is section 7.
+
+Short repair prompt, for step 3:
+
+```text
+Use only the attached model. Show each session_id once. Do not add sessions.
+```
+
+**Why this prompt works**
+
+It restates the two rules the first build broke: the attached model is the only source, and `session_id` is the identity. It is short on purpose, so the agent fixes the count instead of redesigning the app.
 
 If a permission prompt appears, allow the tools that read the semantic model and write the app project. Do not paste a token, password, or key into the chat.
 
@@ -326,7 +344,7 @@ When a session overlaps one already on My Schedule, show a badge labeled Conflic
 
 With that badge, suggest the other sessions in the same time slot as alternatives the attendee could switch to. Same time slot means the same date and the same start_time and end_time, in other rooms. List each alternative with title, room, and speakers. Choosing an alternative removes the bookmarked session it would conflict with and adds the alternative, so My Schedule holds one session for that slot.
 
-Keep the overlap rule: ranges conflict only when each starts before the other ends. A session that ends at 11:05 does not conflict with one that starts at 11:15. Do not change search, filters, or the 34 session cards.
+Keep the overlap rule: ranges conflict only when each starts before the other ends. Ranges that only share an endpoint do not conflict. A session that ends at 11:05 does not conflict with one that starts at 11:15. Do not change search, filters, or the 34 session cards.
 ```
 
 **Why this prompt works**
@@ -406,7 +424,7 @@ You are done when every line below is true. Stretch goals are not required.
 - [ ] You can browse or filter by day, track, room, speaker, level, and language, and a multi-value session appears once.
 - [ ] Search finds `Liquid Clustering`, and a nonsense query shows an empty state.
 - [ ] My Schedule can add and remove bookmarks and lists them in time order.
-- [ ] Overlapping bookmarks show a conflict. Bookmarks that only meet at an endpoint do not.
+- [ ] Overlapping bookmarks show a conflict. Bookmarks that do not overlap, such as Thursday 10:15 and 11:15, do not.
 - [ ] Two follow-up prompts were sent (or one was skipped because the first build already did it), and the result is visible.
 - [ ] One static label was edited by hand in **Edit** mode.
 - [ ] You have opened the project folder on disk.
@@ -495,4 +513,6 @@ The outcome comes first: compare, and do not change the app. Every track button 
 - **The agent built a report page in Power BI Desktop.** That is the report editor. This lab is Power BI Desktop for Apps, opened with **New > Report app**.
 - **You want to undo a chat edit or the manual title edit.** **Undo** and **Redo** are on the top ribbon.
 
-Ask the instructor for the finished copy if you fall behind. You can still do the follow-up prompts against that copy.
+## Next lab
+
+[Lab 2: Session Takeaway Card Maker](../lab2/README.md) uses the same loop (spec, starter prompt, small first pass, one change at a time) in Rayfin Fabricator, and reuses the session data from this lab in a stretch goal.

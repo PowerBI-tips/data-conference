@@ -62,7 +62,7 @@ PBIP project format, report pages, visuals, themes, and verifying with the Deskt
 
 Scaffold from the official Rayfin template gallery ([microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin)), then build and customize in VS Code with Copilot Chat in Agent mode.
 
-**Lab 5. 15:30 to 16:00. Build from a Rayfin template in VS Code.** Steps for the Rayfin Semantic Directory template are in [lab5/README.md](lab5/README.md) (`lab5/semantic-directory-map.md`).
+**Lab 5. 15:30 to 16:00. Build from a Rayfin template in VS Code (Semantic Directory).** Steps for the Rayfin Semantic Directory template are in [lab5/README.md](lab5/README.md) (`lab5/semantic-directory-map.md`).
 
 ### Block 7. 16:00 to 17:00. Wrap Up and Final Thoughts
 
@@ -76,28 +76,31 @@ Scaffold from the official Rayfin template gallery ([microsoft/awesome-rayfin](h
 
 Bring a laptop with admin rights so you can install software. A personal laptop is recommended.
 
-- Windows 11 for the Power BI Desktop for Apps lab. Mac users can still do the Rayfin Fabricator and VS Code labs.
+- Windows 11 for Labs 1, 3, and 4, which use Power BI Desktop. Mac users can do Labs 2, 5, and 6 on their own machine.
 - GitHub Copilot Pro or Pro+. Pro+ is the better fit for heavy agent use. You can downgrade after the workshop.
 - VS Code (latest), with permission to install extensions.
 - Power BI Desktop (latest, November 2026 release or later). Turn on Settings > Preview features > Power BI Desktop for Apps.
-- Node.js 22.12 or later, and Git.
+- Node.js 22.12 or later, and Git. This is the minimum for every lab.
+- This repo cloned with Git, ideally to `C:\repos\data-conference`. Lab 3 expects that path, and Labs 3 and 4 use git commits as the undo.
 - [Rayfin Fabricator](https://spatney.github.io/rayfin-fabricator/). Rayfin Fabricator is a personal project by Sachin Patney, not an official Microsoft product.
 - Access to a Fabric capacity workspace, with Build permission on the workshop semantic model.
 
-Business and enterprise Copilot accounts need an admin to turn on the "MCP servers in Copilot" policy. Later labs also use the Power BI Authoring MCP Server extension for VS Code (`analysis-services.powerbi-modeling-mcp`), Azure CLI, and GitHub Copilot CLI.
+Business and enterprise Copilot accounts need an admin to turn on the "MCP servers in Copilot" policy. Lab 3 installs the Skills for Fabric `powerbi-authoring` plugin in VS Code. The plugin starts the local Power BI Modeling MCP server (`powerbi-modeling-mcp`), and Labs 4 and 5 reuse it. Do not also install the Power BI Modeling MCP extension for VS Code: two servers with the same tools make the agent pick the wrong one. Lab 4 adds the `powerbi-report-author` CLI with npm. GitHub Copilot CLI is optional.
 
 ## Labs
 
-1. **Lab 1: Building an App in Power BI Desktop (Schedule Builder).** Block 2, 10:15 to 10:45. Steps and data: [lab1/README.md](lab1/README.md).
-2. **Lab 2: Session Takeaway Card Maker.** Block 3, 11:30 to 12:00. Steps and assets: [lab2/README.md](lab2/README.md).
-3. **Lab 3: MCP servers to shape the model.** Block 4, 13:30 to 14:00. Steps and files: [lab3/README.md](lab3/README.md).
-4. **Lab 4: PBIP build reports.** Block 5, 14:30 to 15:00. Steps and files: [lab4/README.md](lab4/README.md).
-5. **Lab 5: Build from a Rayfin template in VS Code.** Block 6, 15:30 to 16:00. Steps for the Rayfin Semantic Directory template: [lab5/README.md](lab5/README.md).
-6. **Lab 6: IBCS Trainer game.** Block 7, 16:30 to 17:00. Steps and files: [lab6/README.md](lab6/README.md).
+Each lab builds on the one before. Labs 1 and 2 teach the basic loop: spec, starter prompt, small first pass, then one change at a time. Lab 3 adds MCP servers and skills. Lab 4 reuses them on the report. Labs 5 and 6 take the same habits into Rayfin app code in VS Code.
+
+1. **Lab 1: Building an App in Power BI Desktop (Schedule Builder).** Block 2, 10:15 to 10:45. Use the agent in Power BI Desktop for Apps to build a Schedule Builder from the scraped conference sessions. Windows. Steps and data: [lab1/README.md](lab1/README.md).
+2. **Lab 2: Session Takeaway Card Maker.** Block 3, 11:30 to 12:00. Build a static card maker in Rayfin Fabricator that exports a branded PNG for LinkedIn or X. Windows or macOS. Steps and assets: [lab2/README.md](lab2/README.md).
+3. **Lab 3: MCP servers to shape the model.** Block 4, 13:30 to 14:00. Install the Skills for Fabric `powerbi-authoring` plugin, connect the agent to the Contoso 1M model in Power BI Desktop through `powerbi-modeling-mcp`, and add measures, descriptions, hidden keys, and a marked date table. Windows. Steps and files: [lab3/README.md](lab3/README.md).
+4. **Lab 4: PBIP build reports.** Block 5, 14:30 to 15:00. Reuse the plugin's `powerbi-report-cli` skill to build an Overview page, apply a theme, and fix a layout by editing PBIR files, then check the numbers in Desktop. Windows. Steps and files: [lab4/README.md](lab4/README.md).
+5. **Lab 5: Build from a Rayfin template in VS Code (Semantic Directory).** Block 6, 15:30 to 16:00. Scaffold the Rayfin Semantic Directory template, have the agent learn the code, and add a health rule and a TMDL export with tests. Runs offline. Windows or macOS. Steps: [lab5/README.md](lab5/README.md).
+6. **Lab 6: IBCS Trainer game.** Block 7, 16:30 to 17:00. Scaffold the Rayfin IBCS Trainer game, make it run fully offline, add a new IBCS rule, and add game features with no database or API calls. Windows or macOS. Steps and files: [lab6/README.md](lab6/README.md).
 
 ## Materials
 
-Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. Lab 2 is in the repo: steps and prompts in [lab2/README.md](lab2/README.md), card backgrounds in `lab2/assets/`, and session files in `lab2/data/`. Lab 3 is in the repo: steps and prompts in [lab3/README.md](lab3/README.md), the Contoso PBIP in `lab3/model/`, and CSV files in `lab3/data/`. Lab 4 is in the repo: steps and prompts in [lab4/README.md](lab4/README.md), the theme and scrims in `lab4/assets/`, column mappings in `lab4/contoso-visual-column-mappings.md`, a finished page in `lab4/reference/`, and the measures fallback in `lab4/fallback/`. Lab 5 is in the repo: steps and prompts for the Rayfin Semantic Directory template in [lab5/README.md](lab5/README.md), and the folder map in `lab5/semantic-directory-map.md`. Lab 6 is in the repo: steps and prompts for the Rayfin IBCS Trainer game in [lab6/README.md](lab6/README.md), screenshots in `lab6/assets/`, and the local mode reference in `lab6/reference/`. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
+Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. Lab 2 is in the repo: steps and prompts in [lab2/README.md](lab2/README.md), card backgrounds in `lab2/assets/`, and session files in `lab2/data/`. Lab 3 is in the repo: steps and prompts in [lab3/README.md](lab3/README.md), the Contoso PBIP in `lab3/model/`, and CSV files in `lab3/data/`. Lab 4 is in the repo: steps and prompts in [lab4/README.md](lab4/README.md), the theme and scrims in `lab4/assets/`, column mappings in `lab4/contoso-visual-column-mappings.md`, a finished page in `lab4/reference/`, and the measures fallback in `lab4/fallback/`. Lab 5 is in the repo: steps and prompts for the Rayfin Semantic Directory template in [lab5/README.md](lab5/README.md), and the folder map in `lab5/semantic-directory-map.md`. Lab 6 is in the repo: steps and prompts for the Rayfin IBCS Trainer game in [lab6/README.md](lab6/README.md), screenshots in `lab6/assets/`, and the local mode reference in `lab6/reference/`. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Labs 4 and 6 include catch-up files if you fall behind: a finished page in `lab4/reference/` and the local mode change in `lab6/reference/local-mode/`.
 
 ## Useful links
 

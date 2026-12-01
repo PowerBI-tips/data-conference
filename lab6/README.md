@@ -2,27 +2,19 @@
 
 Your agent takes a Rayfin game template, makes it run on your laptop with no Fabric connection, teaches it a new IBCS rule, and adds game features.
 
-This is the last lab of the day. Plan on 60 to 90 minutes for the whole lab, stretch goals included. If you only have the last lab slot in the room, do sections 1 to 6 there and finish the rest at home. Everything in this lab runs in your browser. There is no Fabric workspace, no database, and no Power BI API call.
-
-Suggested pace:
-
-- Minutes 0 to 10: sections 1 and 2. Node is checked and the IBCS Trainer project is created. No prompt yet.
-- Minutes 10 to 20: section 3. You play the game file on its own and learn the rules it teaches.
-- Minutes 20 to 30: section 4. The agent explains the codebase. Nothing changed.
-- Minutes 30 to 45: section 5. The agent makes the full app run locally, and a finished run is saved in your browser.
-- Minutes 45 to 60: sections 6 and 7. A new IBCS rule as level 10, then a scoring change.
-- Minutes 60 to 90: sections 8 to 10, then stretch goals.
-- If you are behind at minute 40: copy the files from `lab6/reference/local-mode/` (see section 5), then go straight to section 6.
-
 ## Goal
 
 Lab 6: IBCS Trainer game.
 
 Task: You and your agent turn the IBCS Trainer Rayfin template into a game that runs fully offline, then make it your own.
 
-Flow: Create from template -> Play a round -> Read the code -> Run local only -> Add a rule -> Add game features.
+Flow: Create from template, then Play a round, then Read the code, then Run local only, then Add a rule, then Add game features.
 
 **Goal:** Use your agent to understand a real Rayfin template, cut it loose from Fabric so it runs on your laptop, and add a new IBCS rule and new game features without any database or API calls.
+
+**Builds on:** Lab 5 (the same `npm create` scaffold, the `AGENTS.md` and Rayfin skill files, and a read-first prompt before any edit) and Lab 2 (a PNG drawn on a canvas at an exact size, which comes back in a stretch goal).
+
+**New in this lab:** reading a template closely enough to find every place it talks to Fabric, then switching that path off with a small, testable change instead of a rewrite.
 
 The template is [IBCS Trainer](https://github.com/microsoft/awesome-rayfin/tree/main/templates/ibcs-trainer) from Microsoft's awesome-rayfin gallery. It is an HTML5 Canvas platformer. You play a data analyst. Each level teaches one IBCS chart rule: you stomp the bad chart and collect the good one. Out of the box, the React host app signs you in with Fabric and saves each run to a `GameStats` table in Fabric. In this lab, the agent swaps that for a local sign-in and a browser `localStorage` store.
 
@@ -35,6 +27,20 @@ When the lab is done, an attendee can:
 - See a finished run saved in the browser and the header show "Run saved".
 - Play a new level 10 that teaches a rule you added.
 - Show a scoring change you asked for.
+
+## Time and pace
+
+This lab is the hands-on part of Block 7 (16:00 to 17:00) on Wednesday 2 December 2026, and it is the last lab of the day. Lab time in the room is 16:30 to 17:00 (30 minutes). The whole lab, stretch goals included, takes 60 to 90 minutes. That is more than the room slot on purpose. In the room, do what fits in the 30 minutes. Everything after that is extra, for people who finish early or want to keep going at home. Everything in this lab runs in your browser. There is no Fabric workspace, no database, and no Power BI API call.
+
+Suggested pace:
+
+- Minutes 0 to 10: sections 1 and 2. Node is checked and the IBCS Trainer project is created. No prompt yet.
+- Minutes 10 to 20: section 3. You play the game file on its own and learn the rules it teaches.
+- Minutes 20 to 30: section 4. The agent explains the codebase. Nothing changed.
+- Minutes 30 to 45: section 5. The agent makes the full app run locally, and a finished run is saved in your browser.
+- Minutes 45 to 60: sections 6 and 7. A new IBCS rule as level 10, then a scoring change.
+- Minutes 60 to 90: sections 8 and 9, then stretch goals.
+- If you are behind at minute 40: copy the files from `lab6/reference/local-mode/` (see section 5), then go straight to section 6.
 
 > **Note:**
 > IBCS stands for International Business Communication Standards. It is a set of rules for clear business charts and reports: actuals are solid, plan is outlined, forecast is hatched, previous year is light grey, no pie charts, and no axis breaks. You will see all of these in the game. Read more at [ibcs.com](https://www.ibcs.com/).
@@ -77,15 +83,15 @@ Check every box before you create the project.
 
 - [ ] Windows 10 or 11, or macOS. This lab runs on both.
 - [ ] Node.js 22.12 or later and npm. Check with `node -v` and `npm -v` in a new terminal.
-- [ ] VS Code with GitHub Copilot Chat in **Agent** mode, the same setup as Labs 3 and 4. Any coding agent that can read and edit files works.
+- [ ] VS Code with GitHub Copilot Chat in **Agent** mode, the same setup as Labs 3 to 5. Any coding agent that can read and edit files works.
 - [ ] A modern browser: Edge, Chrome, or Firefox.
 - [ ] Internet for the `npm create` and `npm install` step only. After that, the lab works offline.
-- [ ] A folder you can write to, for example `C:\repos\lab6`. Do not create the project inside the `data-conference` repo folder.
+- [ ] A local folder you can write to that OneDrive does not sync, for example `C:\Labs` or `~/Labs`, the same folder you used in Lab 5. Do not create the project inside the `data-conference` repo folder.
 - [ ] You do **not** need a Fabric workspace, a Fabric sign-in, Docker, or a Power BI license for this lab.
 
 ## 2. Create the project from the template
 
-1. Open a terminal in the folder you picked, for example `C:\repos\lab6`.
+1. Open a terminal in the folder you picked, for example `C:\Labs`.
 2. Run this command. It downloads the awesome-rayfin gallery, picks the IBCS Trainer template, copies it into a new `ibcs-trainer` folder, and runs `npm install`.
 
     ```bash
@@ -117,7 +123,7 @@ Check every box before you create the project.
 > `npm run dev` in this template is `rayfin up --exclude-services staticHosting && vite`. The first half deploys to Fabric. Without a workspace it stops with "No workspace targeting context". That is expected. Section 5 adds a `dev:local` script that skips Fabric.
 
 > **Note:**
-> The project ships its own agent context: `AGENTS.md`, a `rayfin` skill in `.agents/skills/`, and a `rayfin` MCP server in `.mcp.json`. You do not need the MCP server for this lab, because nothing here deploys to Fabric. It is fine if your agent loads it.
+> The project ships its own agent context: `AGENTS.md`, a `rayfin` skill in `.agents/skills/`, and a `rayfin` MCP server in `.mcp.json`. These are the same kind of files you checked in Lab 5 section 4. You do not need the MCP server for this lab, because nothing here deploys to Fabric. It is fine if your agent loads it.
 
 **Check:** the `ibcs-trainer` folder has `public/game/ibcs_trainer.html`, `src/pages/GamePage.tsx`, `rayfin/data/GameStats.ts`, and a `node_modules` folder.
 
@@ -201,13 +207,13 @@ Keep it short: one heading per question, no more than six lines each.
 
 Check the answer against what you know:
 
-- [ ] The data path is `stats.publish()` -> `window.parent.postMessage` with type `rayfin-game-stats` -> the `message` listener in `GamePage.tsx` -> `saveRun` -> `getRayfinClient().data.GameStats.create(...)`.
+- [ ] The data path is `stats.publish()`, then `window.parent.postMessage` with type `rayfin-game-stats`, then the `message` listener in `GamePage.tsx`, then `saveRun`, then `getRayfinClient().data.GameStats.create(...)`.
 - [ ] It says `public/game/ibcs_trainer.html` makes no network calls.
 - [ ] It lists the score events: 100 for a stomped or zapped enemy, 50 for a coin, 75 for a good chart, and 500 for the boss.
 - [ ] It explains that `MockAuthService` signs in against a local backend at `http://localhost:5168`.
 - [ ] `git status` shows no changes.
 
-If the agent got the data path wrong or edited a file, run `git checkout .` and ask it to read `GamePage.tsx` and `bootstrap.ts` again.
+If the agent got the data path wrong or edited a file, run `git restore .` and ask it to read `GamePage.tsx` and `bootstrap.ts` again.
 
 ## 5. Make the full app run locally
 
@@ -308,7 +314,7 @@ Right now, collecting a good chart is worth 75 points, less than stomping an ene
 Send this prompt.
 
 ```text
-Change the scoring in public/game/ibcs_trainer.html so following the IBCS rule pays the most. All client side. No Fabric data service, no API calls, localStorage only if you need storage, and no new files.
+Change the scoring in public/game/ibcs_trainer.html so following the IBCS rule pays the most. All client side. No Fabric data service, no API calls, localStorage only if something must be remembered, and no new files.
 
 1. In updateGame(), where a chartItems item is collected, give 150 points instead of 75.
 2. Count good charts per level: how many were in the level (the chartItems that generateLevel() created) and how many the player collected.
@@ -356,22 +362,7 @@ Then open the app once more with `npm run dev:local` and check:
 > **Note:**
 > `npm run lint` shows one warning in `src/hooks/AuthContext.tsx` about fast refresh. It is in the template as shipped and is not an error.
 
-## 9. If something fails
-
-- **`npm create` fails or hangs.** Check internet and that `node -v` is 22.12 or later. On a managed PC, npm may be blocked by a proxy. Ask the instructor for a zip of the project.
-- **"No workspace targeting context".** You ran `npm run dev`. That deploys to Fabric. Use `npx vite` before section 5 and `npm run dev:local` after.
-- **The host app stays on the sign-in page.** Local only mode is not on. Check that `.env.offline` is in the project root (not in `src/` or `rayfin/`), that it says `VITE_LOCAL_ONLY=true`, and that you started with `npm run dev:local`. Restart Vite after you change an env file.
-- **"VITE_RAYFIN_PUBLISHABLE_KEY environment variable is required".** The local only check in `bootstrapAuth()` is below the publishable key check. Move it to the very first line of the function.
-- **"Could not save run" in the header.** `saveRun` still calls `getRayfinClient()` in local mode. Ask the agent to return right after `saveLocalRun`.
-- **Run saved twice, or never.** The game can publish the same run more than once. `GamePage.tsx` already guards with `lastSavedKey`. Make sure the agent kept that guard above the local only branch.
-- **The game does not react to keys.** Click inside the game first. The canvas needs focus.
-- **No sound.** Browsers block audio until you click. Click the game once.
-- **Level 10 still shows an old rule.** The browser cached the game file. Hard reload with Ctrl+Shift+R. Also check that key 10 is inside the `IBCS_RULES` object, not after it.
-- **The bonus keeps growing on the level complete screen.** The bonus is added inside `drawLevelComplete()`, which runs every frame. Ask the agent to add it once in `completeLevel()` and only draw it in `drawLevelComplete()`.
-- **The agent wants to add a table to `rayfin/data/` or run `rayfin up`.** Say no. Paste the line "No Fabric data service, no API calls, localStorage only" and ask it to try again.
-- **Port 5173 is busy.** Another Vite is running. Stop it, or open the port Vite prints.
-
-## 10. Done when
+## 9. Done when
 
 - [ ] The project was created from the awesome-rayfin gallery with `npm create`.
 - [ ] You played the game and can name at least three IBCS rules it teaches.
@@ -389,10 +380,12 @@ Pick any of these, in any order. They are all game features, and they all follow
 
 Keys already in use: arrows, A, D, W, Space, F, G, X, R, Q, L, and Enter. The stretch goals below use P, M, H, S, 1, 2, and 3 on purpose.
 
+Words in angle brackets in a prompt, such as `<name>` and `<score>`, describe values the game fills in. Leave them as they are when you paste.
+
 ### Countdown timer per level
 
 ```text
-Add a countdown timer to each level in public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only, no new files.
+Add a countdown timer to each level in public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only if something must be remembered, no new files.
 
 1. Each level starts with 90 seconds. Count down by frame time in updateGame(), so it pauses on the level complete and game over screens.
 2. Draw the seconds left in drawHUD(), next to the level indicator. Turn it red under 15 seconds.
@@ -412,7 +405,7 @@ It names the four places a timer touches: `updateGame()` to count, `drawHUD()` t
 The game already has hearts: `player.lives` and `player.maxLives` start at 3, and `drawHUD()` draws them. This stretch goal makes them something you earn.
 
 ```text
-Add earned hearts to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only, no new files.
+Add earned hearts to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only if something must be remembered, no new files.
 
 1. Every 2,000 points, give one extra heart: raise player.lives by 1, and raise player.maxLives too if needed, up to a maximum of 5.
 2. Play sfxItem() and show a short "Extra heart!" message for two seconds, the same way cheatMsg and cheatMsgTimer show a message.
@@ -430,7 +423,7 @@ Pointing at `player.lives`, `player.maxLives`, and `drawHUD()` builds on the hea
 ### Streak multiplier
 
 ```text
-Add a streak multiplier to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only, no new files.
+Add a streak multiplier to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only if something must be remembered, no new files.
 
 1. A streak counts correct actions in a row: stomping or zapping an enemy (the bad chart) and collecting a chartItems item (the good chart).
 2. The multiplier is x1 for a streak of 0 to 4, x2 from 5, and x3 from 10. Apply it to the points for those actions in updateGame().
@@ -470,7 +463,7 @@ It reuses `listLocalRuns()` from section 5, so the store stays in one place. Say
 ### Difficulty levels
 
 ```text
-Add Easy, Normal, and Hard to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only, no new files.
+Add Easy, Normal, and Hard to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only if something must be remembered, no new files.
 
 1. On the title screen in drawTitle(), show "1 Easy   2 Normal   3 Hard" and highlight the current choice. Keys 1, 2, and 3 pick it on the title screen only, so they do not clash with the L level jump.
 2. Easy: 5 hearts, enemy speed times 0.7, 30 percent fewer enemies. Normal: today's values. Hard: 2 hearts, enemy speed times 1.3, 30 percent more enemies.
@@ -491,7 +484,7 @@ It applies the multipliers in `generateLevel()` and `startGame()` instead of cop
 The game already makes sound with the Web Audio API: `playTone()` and the `sfx...` functions near the top of the file. This stretch goal adds control and two new sounds.
 
 ```text
-Improve sound in public/game/ibcs_trainer.html with the Web Audio API it already uses. All client side. No audio files, no Fabric data service, no API calls, localStorage only, no new files.
+Improve sound in public/game/ibcs_trainer.html with the Web Audio API it already uses. All client side. No audio files, no Fabric data service, no API calls, localStorage only if something must be remembered, no new files.
 
 1. Press M to mute and unmute. Check the mute flag in playTone(), so every sfx function respects it. Draw a small speaker or "Muted" label in drawHUD().
 2. Remember mute in localStorage under ibcs-trainer:muted.
@@ -509,7 +502,7 @@ Putting the mute check in `playTone()` covers every sound in one place. Naming t
 ### Pause and help keys
 
 ```text
-Add pause and help to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only, no new files.
+Add pause and help to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only if something must be remembered, no new files.
 
 1. P pauses and resumes while playing. Add a 'paused' value for the state variable. In loop(), when paused, draw the last game frame with drawGame(), a dark overlay, and "Paused. Press P to resume." Do not call updateGame() while paused.
 2. H opens a help overlay that pauses the game and lists every rule in RULE_LEARNED with its level number, plus the controls from drawTitle(). H or Escape closes it.
@@ -527,7 +520,7 @@ A new state value fits how `loop()` already switches between `title`, `playing`,
 ### Results card you can save as a PNG
 
 ```text
-Add a results card to the game over screen in public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, no upload, localStorage only, no new files.
+Add a results card to the game over screen in public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, no upload, localStorage only if something must be remembered, no new files.
 
 1. In drawGameOver(), add "S = Save card" next to "R = Restart    Q = Quit".
 2. When S is pressed on the game over screen, draw a 1200 by 627 card on an offscreen canvas: "IBCS Trainer", the player name, the score, the level reached, won or game over, and the list of rules mastered from RULE_LEARNED for each level completed.
@@ -545,7 +538,7 @@ An offscreen canvas at a fixed 1200 by 627 gives you a sharp file at LinkedIn si
 ### Achievements
 
 ```text
-Add achievements to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only, no new files.
+Add achievements to public/game/ibcs_trainer.html. All client side. No Fabric data service, no API calls, localStorage only if something must be remembered, no new files.
 
 1. Define an ACHIEVEMENTS list near IBCS_RULES, each with an id, a name, and a description:
    - Pie Slayer: stomp 10 pie charts in one run.
@@ -569,3 +562,22 @@ Each achievement is tied to a real event the agent already found: stomps in `upd
 ### Hard mode: deploy it to Fabric later
 
 Everything above runs offline. When you are back at a desk with a Fabric workspace, you can turn local only mode off and run the original `npm run dev`. The Fabric path in `GamePage.tsx` and `bootstrap.ts` is still there. This is not part of the lab and it is the only step that talks to Fabric. Ask the instructor before you try it on the conference Wi-Fi.
+
+## If something fails
+
+- **`npm create` fails or hangs.** Check internet and that `node -v` is 22.12 or later. On a managed PC, npm may be blocked by a proxy. Ask the instructor for a zip of the project.
+- **"No workspace targeting context".** You ran `npm run dev`. That deploys to Fabric. Use `npx vite` before section 5 and `npm run dev:local` after.
+- **The host app stays on the sign-in page.** Local only mode is not on. Check that `.env.offline` is in the project root (not in `src/` or `rayfin/`), that it says `VITE_LOCAL_ONLY=true`, and that you started with `npm run dev:local`. Restart Vite after you change an env file.
+- **"VITE_RAYFIN_PUBLISHABLE_KEY environment variable is required".** The local only check in `bootstrapAuth()` is below the publishable key check. Move it to the very first line of the function.
+- **"Could not save run" in the header.** `saveRun` still calls `getRayfinClient()` in local mode. Ask the agent to return right after `saveLocalRun`.
+- **Run saved twice, or never.** The game can publish the same run more than once. `GamePage.tsx` already guards with `lastSavedKey`. Make sure the agent kept that guard above the local only branch.
+- **The game does not react to keys.** Click inside the game first. The canvas needs focus.
+- **No sound.** Browsers block audio until you click. Click the game once.
+- **Level 10 still shows an old rule.** The browser cached the game file. Hard reload with Ctrl+Shift+R. Also check that key 10 is inside the `IBCS_RULES` object, not after it.
+- **The bonus keeps growing on the level complete screen.** The bonus is added inside `drawLevelComplete()`, which runs every frame. Ask the agent to add it once in `completeLevel()` and only draw it in `drawLevelComplete()`.
+- **The agent wants to add a table to `rayfin/data/` or run `rayfin up`.** Say no. Paste the line "No Fabric data service, no API calls, localStorage only" and ask it to try again.
+- **Port 5173 is busy.** Another Vite is running. Stop it, or open the port Vite prints.
+
+## After this lab
+
+This is the last lab. Block 7 wraps up the day: the decision map, the skills and prompt library, and how to version your skills. The [workshop README](../README.md) lists all six labs if you want to finish one at home.

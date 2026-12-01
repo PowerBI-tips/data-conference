@@ -2,30 +2,19 @@
 
 Your agent learns and extends the Semantic Directory, a Rayfin app from Microsoft's template gallery.
 
-This lab is the hands-on part of Block 6 (15:00 to 16:00) on Wednesday 2 December 2026. Lab time is 15:30 to 16:00 (30 minutes). You scaffold a real Rayfin app from [microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin), run it on your laptop against a bundled Contoso Sales demo model, and have your agent read the code before it adds features. The core lab needs no sign-in, no Fabric workspace, and no connection to powerbi.com.
-
-Do section 2 before 15:30, during the lecture. It downloads the template and installs packages. Do not leave it for lab time.
-
-The 30 minutes cover sections 1 to 5 and the done list. Sections 6 and 7 and the stretch goals take the whole lab to 60 to 90 minutes. Finish them after the workshop if you run out of time.
-
-Suggested pace, once section 2 is done:
-
-- Minutes 0 to 5: section 3. The app runs at `http://localhost:5173` in Demo mode, and you have opened a measure, the Model health tool, and the Path finder.
-- Minutes 5 to 10: section 4. The agent has explained the project and the data flow. Nothing changed.
-- Minutes 10 to 26: section 5. A rebrand, a new health rule with a test, and a new TMDL export.
-- Minutes 26 to 30: section 9. Check the done list and look at `git diff`.
-- Time left over: section 6 swaps in your Lab 3 Contoso model, still offline. Section 7 saves a project skill.
-- If you are behind at minute 18: finish the health rule in section 5, skip the TMDL export, and go to the done list.
-
 ## Goal
 
 Lab 5: Build from a Rayfin template in VS Code.
 
 Task: You and your agent extend the Semantic Directory template, a searchable directory of a Power BI semantic model.
 
-Flow: Scaffold the template -> Tour the demo -> Agent reads the code -> Build features -> Bring in the Lab 3 model.
+Flow: Scaffold the template, then Tour the demo, then Agent reads the code, then Build features, then Bring in the Lab 3 model.
 
 **Goal:** Start from an official Rayfin template, let the agent learn the codebase before it edits anything, and ship small features you can check in the browser and in tests.
+
+**Builds on:** Lab 2 (Rayfin apps, now in VS Code instead of Fabricator), Lab 3 (the read-first turn, the `Contoso 1M` model, and the line versus order trap), and Lab 4 (prove the change before you call it done, and save what you learned as a skill).
+
+**New in this lab:** scaffolding a project from a template, the instruction file `AGENTS.md` that the Rayfin CLI adds for the agent, and tests as the proof that a change works.
 
 The template is `templates/semantic-directory` in awesome-rayfin. Out of the box it explores a bundled sample model called Contoso Sales. That is the starting point.
 
@@ -38,6 +27,23 @@ When the lab is done, an attendee can:
 - See a new Model health rule for visible columns without a description, backed by a passing test.
 - Download the model's measures as a TMDL file from the Export menu.
 - Show every change as a git diff.
+
+## Time and pace
+
+This lab is the hands-on part of Block 6 (15:00 to 16:00) on Wednesday 2 December 2026. Lab time is 15:30 to 16:00 (30 minutes). You scaffold a real Rayfin app from [microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin), run it on your laptop against a bundled Contoso Sales demo model, and have your agent read the code before it adds features. The core lab needs no sign-in, no Fabric workspace, and no connection to powerbi.com.
+
+Do section 2 before 15:30, during the lecture. It downloads the template and installs packages. Do not leave it for lab time.
+
+The 30 minutes cover sections 1 to 5 and the done list. Sections 6 and 7 and the stretch goals take the whole lab to 60 to 90 minutes. Finish them after the workshop if you run out of time.
+
+Suggested pace, once section 2 is done:
+
+- Minutes 0 to 5: section 3. The app runs at `http://localhost:5173` in Demo mode, and you have opened a measure, the Model health tool, and the Path finder.
+- Minutes 5 to 10: section 4. The agent has explained the project and the data flow. Nothing changed.
+- Minutes 10 to 26: section 5. A rebrand, a new health rule with a test, and a new TMDL export.
+- Minutes 26 to 30: section 8. Check the done list and look at `git diff`.
+- Time left over: section 6 swaps in your Lab 3 Contoso model, still offline. Section 7 saves a project skill.
+- If you are behind at minute 18: finish the health rule in section 5, skip the TMDL export, and go to the done list.
 
 > **Note:**
 > The bundled demo is not the Lab 3 model. It is a smaller Contoso Sales star schema written by hand in `scripts/build-demo-data.mjs`, with tables named `Sales`, `Product`, `Customer`, `Store`, `Date`, `Geography`, and `Measures`. Lab 3 uses `sales`, `order rows`, `orders`, and others, in lower case. Section 6 swaps your Lab 3 model in.
@@ -93,14 +99,14 @@ The demo model, from `src/catalog/data/catalog.dataset.json`:
 - 4 visible columns have no description: `Product[Color]`, `Store[OpenDate]`, `Geography[State]`, and `Geography[Continent]`. Section 5 uses these.
 - 6 relationships, all active: `Sales` to `Product`, `Customer`, `Store`, and `Date`, plus `Customer` and `Store` to `Geography`.
 
-## 1. Check prerequisites
+## 1. Before you start
 
 Work through this list before you scaffold. Fix a gap now.
 
 - [ ] Windows 11 or macOS. The core lab runs on both. Section 6 with MCP needs Power BI Desktop, so Windows. Section 6 also has a file-only route that works on a Mac.
-- [ ] Node.js 20.19 or later, or 22.12 or later. The template README asks for one of those, because Vite 8 needs it. 22 LTS is recommended. Check with `node -v`.
+- [ ] Node.js 22.12 or later, the workshop minimum. The template README also accepts 20.19 or later, because that is what Vite 8 needs, but use 22.12 or later so every lab runs on the same version. Check with `node -v`.
 - [ ] Git. The scaffolder fetches the template from GitHub, and git is your undo. Check with `git --version`.
-- [ ] VS Code with GitHub Copilot Chat, signed in, with Agent mode available.
+- [ ] VS Code with GitHub Copilot Chat in Agent mode, signed in. This is the same setup as Labs 3 and 4.
 - [ ] Internet access for the scaffold and `npm install`. After that, the demo runs without a network.
 - [ ] A local folder for the app that OneDrive does not sync, for example `C:\Labs` or `~/Labs`. Do not scaffold inside the `data-conference` repo folder.
 - [ ] For section 6 only: Lab 3 done or at least `lab3/model` on disk, and the `powerbi-authoring` plugin from Lab 3 still installed.
@@ -345,6 +351,8 @@ Commit: `git commit -am "Health rule: visible columns missing a description"`.
 
 The existing export writes a data dictionary. This one writes the measures as TMDL, the same text format you diffed in Lab 3, so you can paste a measure into another model.
 
+Words in angle brackets in this prompt, such as `<name>` and `<dax>`, describe values the code fills in. Leave them as they are when you paste.
+
 ```text
 Add a third export format: the model's measures as TMDL.
 
@@ -381,7 +389,7 @@ Check in the browser:
 2. Open it. The first line is `table Measures`, followed by 24 measures.
 3. Find Gross Margin %. You want something like this, with tabs for the indent:
 
-```text
+```tmdl
 table Measures
 
 	/// Gross profit as a share of revenue.
@@ -408,7 +416,17 @@ The new data goes in a new script, so the original Contoso Sales demo is one com
 Pick one route:
 
 - **MCP route (Windows, Lab 3 done).** Open `lab3/model/Contoso 1M.pbip` in Power BI Desktop. In VS Code, open the `semantic-directory-lab` folder, check that `powerbi-modeling-mcp` from the `powerbi-authoring` plugin is running (**MCP: List Servers**), and use the prompt below as written.
-- **File route (any OS).** Add the `data-conference` repo folder to the VS Code workspace (**File > Add Folder to Workspace**). In the prompt, replace the MCP lines with: `Read the TMDL files under lab3/model/Contoso 1M.SemanticModel/definition in the data-conference repo. Do not edit them.`
+- **File route (any OS).** Add the `data-conference` repo folder to the VS Code workspace (**File > Add Folder to Workspace**). In the prompt below, replace the two lines that start with `Read the model with` and `If the semantic-model-authoring skill` with this one line:
+
+```text
+Read the TMDL files under lab3/model/Contoso 1M.SemanticModel/definition in the data-conference repo. Do not edit them.
+```
+
+**Why this prompt works**
+
+It swaps the live MCP read for a read of the same model on disk, and keeps the Lab 3 rule: read only, no edits. Everything else in the prompt stays the same.
+
+The full prompt, for the MCP route:
 
 ```text
 Build a second demo bundle for this app from my Lab 3 Contoso 1M model. Do not change the model.
@@ -473,25 +491,7 @@ It writes one skill with a name and a description of when to use it, the same sh
 
 Check: open the file, read the recipes, and commit it.
 
-## 8. If something fails
-
-- **`npm create` ignores `--template-name` and asks which template.** PowerShell dropped the `--`. Use `npm.cmd create ...`, or pick **Semantic Directory** from the list.
-- **The scaffold fails while fetching the template.** The CLI fetches it from GitHub with git. Check `git --version`, the venue Wi-Fi, and a proxy. Try again on a phone hotspot.
-- **`npm install` fails with an engine error.** Node is too old. You need 20.19 or later, or 22.12 or later. Install 22 LTS, open a new terminal, and run `npm install` again.
-- **`npm run dev` fails in `predev`.** That is `rayfin env --framework vite`. Start the dev server with `npx vite` instead. Demo mode does not need `.env.local`.
-- **A sign-in page or "can't open this app outside Fabric" shows up.** The app found all five `VITE_*` values in a `.env.local` file, so it went to Live mode. For this lab, rename `.env.local` to `.env.local.off` and restart `npm run dev`.
-- **The page is blank.** Open the browser dev tools console. A TypeScript error from the last agent edit is the usual cause. Run `npx tsc -b`, paste the error into the chat, and ask the agent to fix only that error.
-- **The new health rule does not show.** Check that the agent added a `makeRule` call to the `rules` array, not only the offender list. Reload the page. If the rule has no offenders it shows under **Passing checks**, not under issues.
-- **The score did not move.** The rule weight is 0, or the rule counts hidden columns too. Check `weight: 10` and the `isHidden` filter.
-- **The TMDL download is empty or has no measures.** The function read hidden measures only, or read the dictionary instead of `catalog.measures`. The dictionary has no DAX. Point the agent at `MeasureMeta` in `src/catalog/model/types.ts`.
-- **`/` does not list the Rayfin skills.** Check that `.agents/skills/rayfin/SKILL.md` exists. If not, run `npx rayfin init ai-files install`. If the files exist but do not list, start your prompt with `Read AGENTS.md and .agents/skills/rayfin/SKILL.md first.`
-- **Section 6: the agent cannot see the Desktop model.** `Contoso 1M.pbip` must be open in Desktop. See **If something fails** in Lab 3. Or use the file route.
-- **Section 6: `LocalDateTable` tables show up in the directory.** The filter was skipped. Ask the agent to remove every table and relationship whose name starts with `LocalDateTable_` or `DateTableTemplate_` from `build-lab3-data.mjs`, then run `npm run build:lab3` again.
-- **You want the template back.** `git restore .` undoes uncommitted edits. `git log` and `git reset --hard <commit>` go back to a commit. `npm run build:demo` puts the original Contoso Sales demo back.
-
-Ask the instructor for help if the scaffold will not run. You can still do sections 3 to 5 on a neighbor's screen and the read-first prompt on your own.
-
-## 9. Done when
+## 8. Done when
 
 You are done when every line below is true. Sections 6 and 7 and the stretch goals are not required.
 
@@ -507,7 +507,7 @@ You are done when every line below is true. Sections 6 and 7 and the stretch goa
 
 ## Stretch goals
 
-Do these only after section 9 is true. The first three need Microsoft Fabric and a connection to powerbi.com. The rest stay on your laptop.
+Do these only after section 8 is true. The first two need Microsoft Fabric and a connection to powerbi.com. The rest stay on your laptop.
 
 > **Note:**
 > Live mode and deployment are not offline. `npx rayfin login` signs you in to Fabric with Entra ID. `npx rayfin up` creates a Rayfin item in a Fabric workspace and hosts the app at `https://<app>.<region>.fabricapps.net`. In Live mode, the app sends DAX `INFO.VIEW` queries, and later member value queries, to your semantic model through the Fabric portal. You need a Fabric workspace where you are allowed to create items, and read access to the semantic model. Model metadata is read with `INFO.VIEW`, which is not affected by row level security. Member values skip columns protected by row level security.
@@ -680,3 +680,25 @@ Add one test for the hide rule. Run npm test and npx tsc -b and report both.
 **Why this prompt works**
 
 The **Formula** section already renders the DAX in `src/components/catalog/deep-detail.tsx`, so the button has an obvious home. Following `copy-link-button.tsx` reuses a clipboard pattern the template already has, fallback included, and "no new package" stops a dependency for a small feature. The hide rule covers a measure with an empty expression, so the button never copies nothing.
+
+## If something fails
+
+- **`npm create` ignores `--template-name` and asks which template.** PowerShell dropped the `--`. Use `npm.cmd create ...`, or pick **Semantic Directory** from the list.
+- **The scaffold fails while fetching the template.** The CLI fetches it from GitHub with git. Check `git --version`, the venue Wi-Fi, and a proxy. Try again on a phone hotspot.
+- **`npm install` fails with an engine error.** Node is too old. You need 22.12 or later, the workshop minimum. Install 22 LTS, open a new terminal, and run `npm install` again.
+- **`npm run dev` fails in `predev`.** That is `rayfin env --framework vite`. Start the dev server with `npx vite` instead. Demo mode does not need `.env.local`.
+- **A sign-in page or "can't open this app outside Fabric" shows up.** The app found all five `VITE_*` values in a `.env.local` file, so it went to Live mode. For this lab, rename `.env.local` to `.env.local.off` and restart `npm run dev`.
+- **The page is blank.** Open the browser dev tools console. A TypeScript error from the last agent edit is the usual cause. Run `npx tsc -b`, paste the error into the chat, and ask the agent to fix only that error.
+- **The new health rule does not show.** Check that the agent added a `makeRule` call to the `rules` array, not only the offender list. Reload the page. If the rule has no offenders it shows under **Passing checks**, not under issues.
+- **The score did not move.** The rule weight is 0, or the rule counts hidden columns too. Check `weight: 10` and the `isHidden` filter.
+- **The TMDL download is empty or has no measures.** The function read hidden measures only, or read the dictionary instead of `catalog.measures`. The dictionary has no DAX. Point the agent at `MeasureMeta` in `src/catalog/model/types.ts`.
+- **`/` does not list the Rayfin skills.** Check that `.agents/skills/rayfin/SKILL.md` exists. If not, run `npx rayfin init ai-files install`. If the files exist but do not list, start your prompt with `Read AGENTS.md and .agents/skills/rayfin/SKILL.md first.`
+- **Section 6: the agent cannot see the Desktop model.** `Contoso 1M.pbip` must be open in Desktop. See **If something fails** in Lab 3. Or use the file route.
+- **Section 6: `LocalDateTable` tables show up in the directory.** The filter was skipped. Ask the agent to remove every table and relationship whose name starts with `LocalDateTable_` or `DateTableTemplate_` from `build-lab3-data.mjs`, then run `npm run build:lab3` again.
+- **You want the template back.** `git restore .` undoes uncommitted edits. `git log` and `git reset --hard <commit>` go back to a commit. `npm run build:demo` puts the original Contoso Sales demo back.
+
+Ask the instructor for help if the scaffold will not run. You can still do sections 3 to 5 on a neighbor's screen and the read-first prompt on your own.
+
+## Next lab
+
+[Lab 6: IBCS Trainer game](../lab6/README.md) scaffolds a second awesome-rayfin template with the same `npm create` command and the same read-first prompt. This time the agent cuts the app loose from Fabric so it runs fully on your laptop, then you add game features.

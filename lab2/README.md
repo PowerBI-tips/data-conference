@@ -2,25 +2,19 @@
 
 Your agent builds a Session Takeaway Card Maker.
 
-This lab is the hands-on part of Block 3 (11:00 to 12:00) on Wednesday 2 December 2026. Lab time is 11:30 to 12:00 (30 minutes). The app is static. It has no backend and no database, so the first build stays small and the token cost stays low. You leave with a PNG card you can post on LinkedIn or X.
-
-Suggested pace:
-
-- Minutes 0 to 6: sections 1 and 2. Fabricator is installed, you are signed in, and no project exists yet.
-- Minutes 6 to 10: section 3. Project created, card images copied, no prompt sent yet.
-- Minutes 10 to 22: sections 4 and 5. Easy win (about 10 to 15 minutes), then test the card.
-- Minutes 22 to 30: sections 6 and 7. One Point and Edit change, then History and the Advisor.
-- If you are behind at minute 20: finish the test in section 5, do the Point and Edit prompt, and skip section 7 and the stretch goals.
-
 ## Goal
 
 Lab 2: Session Takeaway Card Maker in Rayfin Fabricator.
 
 Task: You and your agent build a Session Takeaway Card Maker.
 
-Flow: Install Fabricator -> Build a takeaway card -> Export PNG.
+Flow: Install Fabricator, then Build a takeaway card, then Export PNG.
 
 **Goal:** Use Rayfin Fabricator to build a static Session Takeaway Card Maker that turns a session title, a speaker name, and three takeaway bullets into a branded PNG you can post on LinkedIn or X.
+
+**Builds on:** Lab 1. You use the same loop: a short spec, a starter prompt with the outcome, the user, and the data, a small first pass, then one change at a time.
+
+**New in this lab:** Rayfin Fabricator, a desktop workbench for Rayfin (Fabric Apps). You point at the screen with Point and Edit, read the saved versions in History, and let the Advisor review the project.
 
 The card backgrounds are the four images in `lab2/assets/`. Text color and the safe text area come from `lab2/assets/styles.json`. The app draws those photos behind the words. It does not invent a background.
 
@@ -31,6 +25,18 @@ When the lab is done, an attendee can:
 - Switch the card between LinkedIn (1200 by 627) and Square (1080 by 1080).
 - Pick one of the four card styles.
 - Export a PNG at that exact pixel size.
+
+## Time and pace
+
+This lab is the hands-on part of Block 3 (11:00 to 12:00) on Wednesday 2 December 2026. Lab time is 11:30 to 12:00 (30 minutes). The app is static. It has no backend and no database, so the first build stays small and the token cost stays low. You leave with a PNG card you can post on LinkedIn or X.
+
+Suggested pace:
+
+- Minutes 0 to 6: sections 1 and 2. Fabricator is installed, you are signed in, and no project exists yet.
+- Minutes 6 to 10: section 3. Project created, card images copied, no prompt sent yet.
+- Minutes 10 to 22: sections 4 and 5. Easy win (about 10 to 15 minutes), then test the card.
+- Minutes 22 to 30: sections 6 and 7. One Point and Edit change, then History and the Advisor.
+- If you are behind at minute 20: finish the test in section 5, do the Point and Edit prompt, and skip section 7 and the stretch goals.
 
 > **Note:**
 > Write a short spec before the first build prompt. The spec is the contract: who the app is for, what it must do, and what is out of scope. Section 4 has a spec you can copy. Change one line so the scope is a choice you made.
@@ -94,12 +100,12 @@ Text color `#FFFFFF`. Safe text area: x 6%, y 6%, width 88%, height 56%. Keep th
 
 Work through this list before you send a prompt. If a box is open, do section 2 or 3 first. It is much slower to discover a missing tool after the first prompt.
 
-- [ ] Windows 10 or 11, or macOS on Apple Silicon. This lab runs on both. Windows is required only for Lab 1.
+- [ ] Windows 10 or 11, or macOS on Apple Silicon. This lab runs on both. Windows is required for Labs 1, 3, and 4.
 - [ ] You can install software on this machine.
 - [ ] [Rayfin Fabricator](https://github.com/spatney/rayfin-fabricator/releases/latest) is installed. Section 2 is the install.
 - [ ] GitHub Copilot is connected in Fabricator. A Microsoft 365 Copilot license does not take the place of GitHub Copilot. If Copilot sign-in is blocked, ask the instructor before you switch to your own model.
 - [ ] Node.js 22.12 or later, npm, and Git are installed. Fabricator can install them in setup. Check Node with `node -v`.
-- [ ] This repo is cloned or downloaded, so you can reach `lab2/assets/` and `lab2/data/`.
+- [ ] This repo is cloned, so you can reach `lab2/assets/` and `lab2/data/`. If you cloned it for Lab 1, use the same clone. Labs 3 and 4 need a Git clone, ideally at `C:\repos\data-conference`.
 - [ ] GitHub CLI is optional. You do not need it for the card.
 - [ ] Azure sign-in is optional for the timed lab. You need it later for the app gallery, for migrating a Power BI report, and for the publish stretch goal.
 
@@ -291,7 +297,7 @@ Read textColor, accentColor, and safeTextArea from styles.json next to those fil
 
 **Why this prompt works**
 
-It names the failure and says not to rebuild, so this turn repairs the card you already have. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, and `style-prague-evening.jpg` again stops the agent from inventing its own backgrounds or using placeholders. `styles.json` is the source for text color and the safe text area. The canvas sizes are restated so the PNG matches the ratio you selected, in the preview and in the file.
+It names the failure and says not to rebuild, so this turn repairs the card you already have. Repeating the four file names keeps the agent on the real backgrounds. `styles.json` is the source for text color and the safe text area. The canvas sizes are restated so the PNG matches the ratio you selected, in the preview and in the file.
 
 <!-- Screenshot: exported PNG, 1200 by 627, photo background full bleed -->
 
@@ -321,7 +327,7 @@ Read textColor, accentColor, and safeTextArea from styles.json. Leave Export PNG
 
 **Why this prompt works**
 
-Point and Edit already shows which element you mean, so the prompt does not redescribe the whole layout. It asks for one change: the speaker name on its own line, smaller, still inside the safe text area. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` stops the agent from inventing its own backgrounds or using placeholders while it edits that line. The last sentence keeps the canvas export at the real pixel size, in the preview and in the PNG.
+Point and Edit already shows which element you mean, so the prompt does not redescribe the whole layout. It asks for one change: the speaker name on its own line, smaller, still inside the safe text area. Repeating the four file names and `styles.json` keeps the agent on the real backgrounds while it edits that line. The last sentence keeps the canvas export at the real pixel size, in the preview and in the PNG.
 
 ## 7. Read Code and History, then the Advisor
 
@@ -330,9 +336,19 @@ History is the check that your two turns were saved. The Advisor is the check th
 1. In the app bar, select **Code**.
 2. Select **History**.
 3. Find at least two versions. One should match the starter prompt. One should match the Point and Edit prompt. Open each and read which files changed. Fabricator names a version after the request, and it only adds one when the turn changed the app.
-4. If you only see one version, send a one-line follow-up that changes the Export button label to `Download PNG`, wait until it finishes, and look again. You now have a second version. Change the label back if you want.
+4. If you only see one version, send the one-line label prompt below, wait until it finishes, and look again. You now have a second version. Change the label back if you want.
 5. Open the **Advisor** tab. Read the letter grade and one finding. Read **Why it matters** on that finding. Quick checks run on their own and do not spend a Copilot request. If the list is empty, use the refresh control. Run a deep review only if you still have time. A deep review uses Copilot and is read-only.
 6. Leave the finding as it is unless the fix is obvious and you are ahead. **Fix with Copilot** sends it back to chat. That is optional.
+
+One-line label prompt, for step 4:
+
+```text
+Change the Export PNG button label to Download PNG. Change nothing else.
+```
+
+**Why this prompt works**
+
+It is the smallest change that still edits a file, so Fabricator saves a new version you can compare in History. "Change nothing else" keeps the diff to one line.
 
 <!-- Screenshot: Code, History, at least two versions -->
 
@@ -377,7 +393,7 @@ Read textColor and safeTextArea from styles.json (public/card-styles/ or lab2/as
 
 **Why this prompt works**
 
-It adds two controls to the app you already have, and it says not to rebuild. The accent stays on the bullet marks so a custom color cannot wipe out `textColor` or replace the photo. The headshot is optional, local, and forbidden from inventing a face. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` stops the agent from inventing its own backgrounds or using placeholders. The canvas line keeps the export at the real pixel size, with the same full-bleed cover-fit in the preview and in the PNG.
+It adds two controls to the app you already have, and it says not to rebuild. The accent stays on the bullet marks so a custom color cannot wipe out `textColor` or replace the photo. The headshot is optional, local, and forbidden from inventing a face. Repeating the four file names and `styles.json` keeps the agent on the real backgrounds. The canvas line keeps the export at the real pixel size, with the same full-bleed cover-fit in the preview and in the PNG.
 
 ### Pick a session instead of typing the title
 
@@ -403,7 +419,7 @@ Read textColor, accentColor, and safeTextArea from styles.json. Export PNG stays
 
 **Why this prompt works**
 
-It points at `lab2/data/sessions.json` and `lab2/data/speakers.json` and names the fields, so the picker uses the real program instead of a made-up list. Title and speaker come from the selected session. The bullets stay empty so the agent does not invent takeaways from the description. One card, not 34 cards, keeps the first build intact. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` stops the agent from inventing its own backgrounds or using placeholders while it adds the picker. The export line keeps the PNG on an HTML Canvas at the exact size, with those photos full-bleed and cover-fit in the preview and in the file.
+It points at `lab2/data/sessions.json` and `lab2/data/speakers.json` and names the fields, so the picker uses the real program instead of a made-up list. Title and speaker come from the selected session. The bullets stay empty so the agent does not invent takeaways from the description. One card, not 34 cards, keeps the first build intact. Repeating the four file names and `styles.json` keeps the agent on the real backgrounds while it adds the picker. The export line keeps the PNG on an HTML Canvas at the exact size, with those photos full-bleed and cover-fit in the preview and in the file.
 
 Retest: pick `Get your MCP and Skills.md here - Agentic Development to the MAX`. The title and the speaker Mike Carlo fill in. The three bullets do not fill themselves in. Pick a session with two speakers and confirm both names show. Export once and confirm the size is still exact.
 
@@ -429,7 +445,7 @@ Read textColor, accentColor, and safeTextArea from styles.json. The PNG is still
 
 **Why this prompt works**
 
-The caption is limited to the words already on the card, plus one hashtag, so the agent does not invent a post. The LinkedIn and X split is explicit, including the 280 character cap. Copy Post sits next to Download PNG and does not replace the export. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` stops the agent from inventing its own backgrounds or using placeholders. The canvas line keeps the same full-bleed cover-fit in the preview and in the PNG.
+The caption is limited to the words already on the card, plus one hashtag, so the agent does not invent a post. The LinkedIn and X split is explicit, including the 280 character cap. Copy Post sits next to Download PNG and does not replace the export. Repeating the four file names and `styles.json` keeps the agent on the real backgrounds. The canvas line keeps the same full-bleed cover-fit in the preview and in the PNG.
 
 ### Publish to the workshop workspace
 
@@ -451,7 +467,7 @@ Read textColor, accentColor, and safeTextArea from styles.json. Leave Export PNG
 
 **Why this prompt works**
 
-It asks for a description and a check that the app is still static, which is what you want before Publish. It tells the agent not to change the card and not to add sign-in. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` stops the agent from inventing its own backgrounds or using placeholders while it prepares the publish. The canvas line keeps the PNG at the real pixel size.
+It asks for a description and a check that the app is still static, which is what you want before Publish. It tells the agent not to change the card and not to add sign-in. Repeating the four file names and `styles.json` keeps the agent on the real backgrounds while it prepares the publish. The canvas line keeps the PNG at the real pixel size.
 
 Then publish:
 
@@ -490,7 +506,7 @@ Drafts: save the current title, speaker, three bullets, style id, and aspect rat
 
 **Why this prompt works**
 
-It defines the zip as numbered slides with a fixed job for each one, so the agent does not invent extra slides or extra takeaways. The pixel size is 1080 by 1080 on a canvas, which keeps the carousel as real PNG files rather than screenshots. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` stops the agent from inventing its own backgrounds or using placeholders. Every slide uses those files as a full-bleed cover-fit background, in the preview and in the exported PNGs. Drafts are local storage only, which matches the rule that this app has no backend. The single-card download stays, so the first export still works.
+It defines the zip as numbered slides with a fixed job for each one, so the agent does not invent extra slides or extra takeaways. The pixel size is 1080 by 1080 on a canvas, which keeps the carousel as real PNG files rather than screenshots. Repeating the four file names and `styles.json` keeps the agent on the real backgrounds. Every slide uses those files as a full-bleed cover-fit background, in the preview and in the exported PNGs. Drafts are local storage only, which matches the rule that this app has no backend. The single-card download stays, so the first export still works.
 
 <!-- Screenshot: five carousel slides using one photo background, plus a saved draft in the list -->
 
@@ -505,7 +521,9 @@ It defines the zip as numbered slides with a fixed job for each one, so the agen
 - **The PNG is the wrong size, or it is blurry.** The agent captured the scaled preview. Send the repair prompt in section 5. The canvas itself has to be 1200 by 627 or 1080 by 1080.
 - **Text is unreadable on a style.** Tell the agent to use `textColor` and `safeTextArea` from `styles.json` for that style. Dark Conference text stays on the left. Prague Evening text stays in the sky.
 - **The agent added a database or asked you to publish before the card works.** Tell it to drop the data model for this app and keep the form in the page. Export must work with no Fabric connection.
-- **History shows one version.** The second turn did not change files, or it failed. Send the one-line button label prompt in section 7.
+- **History shows one version.** The second turn did not change files, or it failed. Send the one-line label prompt in section 7.
 - **Publish fails.** Azure or Fabric sign-in is missing, or the workspace is not the one the instructor named. The local PNG export is still the goal of the timed lab.
 
-Ask the instructor for the finished copy if you fall behind. You can still do Point and Edit and the Advisor against that copy.
+## Next lab
+
+[Lab 3: MCP servers to shape the model](../lab3/README.md) moves from apps to semantic models. You leave Fabricator for VS Code with GitHub Copilot Chat in Agent mode, and you add MCP servers and skills to the agent.

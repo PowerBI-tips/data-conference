@@ -2,27 +2,19 @@
 
 Your agent shapes the Contoso semantic model through MCP.
 
-This lab is the hands-on part of Block 4 (13:00 to 14:00) on Wednesday 2 December 2026. Lab time is 13:30 to 14:00 (30 minutes). You connect an agent to the Contoso model, read it before you change it, and leave with measures, descriptions, and a git diff you can undo.
-
-Install Skills for Fabric (section 1) before 13:30, during the lecture or the break. It downloads files and needs a VS Code reload. Do not leave it for lab time.
-
-Suggested pace:
-
-- Minutes 0 to 6: sections 1 and 2. The PBIP is open, `DataFolder` points at your `lab3/data` folder, and the refresh has finished. No prompt yet.
-- Minutes 6 to 12: sections 3 and 4. The agent is connected, the largest tables are named, and the plan is not applied.
-- Minutes 12 to 24: section 5. Measures, then descriptions, then keys and the date table.
-- Minutes 24 to 30: sections 6 and 7. A matrix in Desktop, a look at the git diff, and a `skills.md` draft.
-- If you are behind at minute 20: finish the measures and the matrix in section 6. Skip key cleanup, auto date tables, and the stretch goals.
-
 ## Goal
 
 Lab 3: MCP servers to shape the model.
 
 Task: You and your agent shape the Contoso semantic model through MCP.
 
-Flow: Connect the model -> Shape with MCP -> Verify in Desktop.
+Flow: Connect the model, then Shape with MCP, then Verify in Desktop.
 
 **Goal:** Connect the agent to a model and improve it through MCP.
+
+**Builds on:** Labs 1 and 2. You still open with the outcome, keep each turn small, and check the result yourself. Here the agent reads before it changes anything, and git takes the place of the Undo button.
+
+**New in this lab:** MCP servers, skills, and the Skills for Fabric `powerbi-authoring` plugin that installs both. You install the plugin here and reuse it in Labs 4 and 5.
 
 The model is `lab3/model/Contoso 1M.pbip`. The rows live in `lab3/data/`. There are no measures yet. That is the work.
 
@@ -35,6 +27,29 @@ When the lab is done, an attendee can:
 - Hide the key columns and stop the keys that still aggregate from doing so.
 - Mark `date` as the date table.
 - Show the change in a matrix, and show it again as a git diff.
+
+## Key ideas
+
+Four terms you meet in this lab. The rest of the day uses them.
+
+- **MCP server.** A program that gives the agent tools it can call. The Power BI Modeling MCP server, registered as `powerbi-modeling-mcp`, has tools such as `measure_operations` and `transaction_operations` that read and change a model open in Power BI Desktop.
+- **Skill.** A folder with a `SKILL.md` file: a name, a description of when to use it, and the steps and rules for one job. The agent loads it when the task matches, or when you type `/` and its name. `semantic-model-authoring` is the skill for model work.
+- **Plugin.** A package that installs skills and MCP servers together. The `powerbi-authoring` plugin from Skills for Fabric holds two skills, `semantic-model-authoring` and `powerbi-report-cli`, and registers `powerbi-modeling-mcp`.
+- **Read, plan, approve, then commit.** The agent reads the model, writes a plan, and waits. Each change runs in a transaction that stops before commit so you can review it. After Desktop saves, git shows the change and can undo it.
+
+## Time and pace
+
+This lab is the hands-on part of Block 4 (13:00 to 14:00) on Wednesday 2 December 2026. Lab time is 13:30 to 14:00 (30 minutes). You connect an agent to the Contoso model, read it before you change it, and leave with measures, descriptions, and a git diff you can undo.
+
+Install Skills for Fabric (section 1) before 13:30, during the lecture or the break. It downloads files and needs a VS Code reload. Do not leave it for lab time.
+
+Suggested pace:
+
+- Minutes 0 to 6: sections 1 and 2. The PBIP is open, `DataFolder` points at your `lab3/data` folder, and the refresh has finished. No prompt yet.
+- Minutes 6 to 12: sections 3 and 4. The agent is connected, the largest tables are named, and the plan is not applied.
+- Minutes 12 to 24: section 5. Measures, then descriptions, then keys and the date table.
+- Minutes 24 to 30: sections 6 and 7. A matrix in Desktop, a look at the git diff, and a `skills.md` draft.
+- If you are behind at minute 20: finish the measures and the matrix in section 6. Skip key cleanup, auto date tables, and the stretch goals.
 
 > **Note:**
 > Commit the repo before the first change. Git is the undo. A transaction in the MCP server lets you review a change before it stays, and `git diff` shows the TMDL after Desktop saves.
@@ -155,13 +170,13 @@ Work through this list before you open the model. Fix a gap now. It is much slow
 - [ ] PBIP open works. If **File > Options and settings > Options > Preview features** still lists Power BI projects (PBIP), turn that on and restart Desktop. If the checkbox is gone, open the `.pbip` directly.
 - [ ] VS Code, with the GitHub Copilot Chat extension. Set chat to **Agent** mode.
 - [ ] GitHub Copilot Pro or Pro+. A Microsoft 365 Copilot license does not take the place of GitHub Copilot.
-- [ ] Node.js 22.12 or later, the workshop version. The plugin starts the MCP server with `npx`. Check with `node --version`.
+- [ ] Node.js 22.12 or later, the workshop minimum. The plugin starts the MCP server with `npx`. Check with `node --version`.
 - [ ] The `powerbi-authoring` plugin from Skills for Fabric is installed. Steps are in **Install Skills for Fabric in VS Code** below.
 - [ ] All four checks in **Check that the skill and the server are loaded** pass. **MCP: List Servers** shows one Power BI server, `powerbi-modeling-mcp`, and it is running.
 - [ ] The Power BI Modeling MCP VS Code extension is disabled, if you installed it before. You do not need it for this workshop.
 - [ ] On GitHub.com, **MCP servers in Copilot** is on. Business and enterprise accounts often have this off until an admin enables it. If the server is installed and still missing from the tool list, this policy is the first thing to check.
 - [ ] Git is installed. You can commit in this repo. Commit before section 5 so you can diff and revert.
-- [ ] This repo is cloned on a local disk. The parameter default is `C:\repos\data-conference\lab3\data`. If your clone lives somewhere else, you will change that parameter in section 2.
+- [ ] This repo is cloned with Git on a local disk, not in a OneDrive folder. The parameter default is `C:\repos\data-conference\lab3\data`. If your clone lives somewhere else, you will change that parameter in section 2.
 - [ ] You can put Power BI Desktop and VS Code side by side. You will watch the model while the agent calls tools.
 
 > **Note:**
@@ -586,14 +601,15 @@ Include:
 - the prompts we actually sent, in order: connect, largest tables, read and plan, measures, descriptions, hide keys and mark the date table
 - one line under each prompt on why it is shaped that way
 
-Save the file as skills.md in the lab folder if you can write files.
-If you cannot, paste the markdown in the chat.
-Do not commit it to git.
+Save the file as lab3/skills.md. If you cannot write files, paste the markdown in the chat.
+Do not stage or commit it.
 ```
 
 **Why this prompt works**
 
-It asks for one skill with a name and a description, which is the shape you can reuse after the workshop, and it limits the body to the prompts from this chat. The do and don't lines are the rules that kept the agent on MCP. One line under each prompt records why the prompt is narrow. Saving outside git leaves you with the file and leaves the lab repo stable.
+It asks for one skill with a name and a description, which is the shape you can reuse after the workshop, and it limits the body to the prompts from this chat. The do and don't lines are the rules that kept the agent on MCP. One line under each prompt records why the prompt is narrow. Leaving the file uncommitted keeps your git diff about the model only.
+
+Lab 4 turns this idea into a real skill file, `SKILL.md` with frontmatter in `.github/skills/`, that VS Code loads on its own. Lab 5 does the same for an app codebase.
 
 <!-- Screenshot: skills.md open in VS Code, skill name and the prompt list -->
 
@@ -707,4 +723,6 @@ It names the two columns and the values in the file, so the agent does not retyp
 - **`git diff` shows `cache.abf`.** That file is a local refresh cache. `lab3/model/.gitignore` lists `.pbi/cache.abf`. Do not add it. If it is already staged, unstage it and leave it out of the commit.
 - **You want the model back.** Close Desktop. From the repo root, restore `lab3/model` with git, then reopen the PBIP.
 
-Ask the instructor for the finished copy if you fall behind. You can still run the read-only prompts against that copy.
+## Next lab
+
+[Lab 4: PBIP build reports](../lab4/README.md) builds report pages on this same `Contoso 1M` project and the `Sales Measures` you just added. It reuses the `powerbi-authoring` plugin from section 1, this time with its `powerbi-report-cli` skill. Leave the plugin installed.
