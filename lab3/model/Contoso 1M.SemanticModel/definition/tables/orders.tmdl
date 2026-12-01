@@ -1,0 +1,61 @@
+table orders
+	lineageTag: 167202f0-5916-553d-a0bc-edf4faf67ce4
+
+	column OrderKey
+		isKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fe50308-1d9b-5a17-a874-fd5cdd7fbdbf
+		summarizeBy: sum
+		sourceColumn: OrderKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 40988513-fc04-5f28-8c6b-b514c996bf51
+		summarizeBy: sum
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 06d5ec31-ad5c-579f-bce7-ee0bebf8a0a1
+		summarizeBy: sum
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: a5817eba-fe8d-5758-ab44-4daa2d5e1913
+		sourceColumn: OrderDate
+
+	column DeliveryDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f8c10722-570b-5d45-9096-d00daac51b89
+		sourceColumn: DeliveryDate
+
+	column CurrencyCode
+		dataType: string
+		lineageTag: 94bc2344-3efa-5b22-9683-5602098ee231
+		sourceColumn: CurrencyCode
+
+	partition orders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/orders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"OrderKey", Int64.Type}, {"CustomerKey", Int64.Type}, {"StoreKey", Int64.Type}, {"OrderDate", type date}, {"DeliveryDate", type date}, {"CurrencyCode", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

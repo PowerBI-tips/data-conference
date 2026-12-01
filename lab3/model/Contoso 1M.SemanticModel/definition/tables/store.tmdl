@@ -1,0 +1,86 @@
+table store
+	lineageTag: e721dc3d-2eee-5795-a746-6df09e7c6c0a
+
+	column StoreKey
+		isKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 93f4319a-eefc-5a5a-9481-ed232b7c7821
+		summarizeBy: sum
+		sourceColumn: StoreKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreCode
+		dataType: string
+		lineageTag: 23494f7c-2eb6-5f6d-844b-99a4c1713c01
+		sourceColumn: StoreCode
+
+	column GeoAreaKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 4e3d7de6-025c-5387-a8cf-024fd78146d3
+		summarizeBy: sum
+		sourceColumn: GeoAreaKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CountryCode
+		dataType: string
+		lineageTag: 25f12a92-e84c-5a0e-a8cd-d9b4643d179d
+		sourceColumn: CountryCode
+
+	column CountryName
+		dataType: string
+		lineageTag: cabb0b65-ddbc-54a4-bd36-e53c53b6fe66
+		sourceColumn: CountryName
+
+	column State
+		dataType: string
+		lineageTag: 7db2fe79-76c9-50be-b799-b46231599fcf
+		sourceColumn: State
+
+	column OpenDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: f19c52c5-099c-5346-b979-b55b8d7bda05
+		sourceColumn: OpenDate
+
+	column CloseDate
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 62f87bd7-dba4-51dc-b8b2-49e9fea5645c
+		sourceColumn: CloseDate
+
+	column Description
+		dataType: string
+		lineageTag: 5935212f-22d8-5fda-8af7-00ca0890d71d
+		sourceColumn: Description
+
+	column SquareMeters
+		dataType: int64
+		formatString: #,0
+		lineageTag: c6b68b4c-08d9-5f67-bd77-af814fb09a49
+		summarizeBy: sum
+		sourceColumn: SquareMeters
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f9ae8c30-ef75-5d96-8337-2835555eeaad
+		sourceColumn: Status
+
+	partition store = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "/store.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers", {{"StoreKey", Int64.Type}, {"StoreCode", type text}, {"GeoAreaKey", Int64.Type}, {"CountryCode", type text}, {"CountryName", type text}, {"State", type text}, {"OpenDate", type date}, {"CloseDate", type date}, {"Description", type text}, {"SquareMeters", Int64.Type}, {"Status", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,4 @@
+expression DataFolder = "C:\\repos\\data-conference\\lab3\\data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: a4d2776e-835e-518e-adb9-1b699523d3cb
+
+	annotation PBI_ResultType = Text

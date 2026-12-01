@@ -13,7 +13,7 @@ Full-day pre-conference workshop at Power Conference 2026, Prague, for intermedi
 
 ## Agenda
 
-Lab numbers follow the slide deck: Lab 1 in Block 2, Lab 2 in Block 3, Lab 4 in Block 4, Lab 5 in Block 5, Lab 3 in Block 6, and Lab 6 in Block 7.
+Lab numbers follow the blocks: Lab 1 in Block 2, Lab 2 in Block 3, Lab 3 in Block 4, Lab 4 in Block 5, Lab 5 in Block 6, and Lab 6 in Block 7.
 
 ### Block 1. 9:00 to 9:30. Setup, Wi-Fi, Self-Check, and Getting Started with Agents (Part 1)
 
@@ -50,19 +50,19 @@ Lab numbers follow the slide deck: Lab 1 in Block 2, Lab 2 in Block 3, Lab 4 in 
 
 Model development with MCP servers: the Power BI Modeling MCP, connecting to Desktop models, and shaping measures and metadata safely.
 
-**Lab 4. 13:30 to 14:00. MCP Servers to Shape the Model.** Coming soon in `lab4/`.
+**Lab 3. 13:30 to 14:00. MCP servers to shape the model.** Steps, the Contoso model, and data are in [lab3/README.md](lab3/README.md) (`lab3/model/`, `lab3/data/`).
 
 ### Block 5. 14:00 to 15:00. Shaping PBIP with Agents
 
 PBIP project format, report pages, visuals, themes, and verifying with the Desktop Bridge.
 
-**Lab 5. 14:30 to 15:00. Report Pages, Visuals, and Themes.** Coming soon in `lab5/`.
+**Lab 4. 14:30 to 15:00. PBIP build reports.** Coming soon in `lab4/`.
 
 ### Block 6. 15:00 to 16:00. Building with Rayfin inside VS Code
 
 Scaffold from the official Rayfin template gallery ([microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin)), then build and customize in VS Code with Copilot Chat in Agent mode.
 
-**Lab 3. 15:30 to 16:00. Build with VS Code from a Rayfin Template.** Coming soon in `lab3/`.
+**Lab 5. 15:30 to 16:00. Build from a Rayfin template in VS Code.** Coming soon in `lab5/`.
 
 ### Block 7. 16:00 to 17:00. Wrap Up and Final Thoughts
 
@@ -90,14 +90,14 @@ Business and enterprise Copilot accounts need an admin to turn on the "MCP serve
 
 1. **Lab 1: Building an App in Power BI Desktop (Schedule Builder).** Block 2, 10:15 to 10:45. Steps and data: [lab1/README.md](lab1/README.md).
 2. **Lab 2: Session Takeaway Card Maker.** Block 3, 11:30 to 12:00. Steps and assets: [lab2/README.md](lab2/README.md).
-3. **Lab 3: Build with VS Code from a Rayfin Template.** Block 6, 15:30 to 16:00. Coming soon in `lab3/`.
-4. **Lab 4: MCP Servers to Shape the Model.** Block 4, 13:30 to 14:00. Coming soon in `lab4/`.
-5. **Lab 5: Report Pages, Visuals, and Themes.** Block 5, 14:30 to 15:00. Coming soon in `lab5/`.
-6. **Lab 6: Open Q&A and Final Projects.** Block 7, 16:30 to 17:00. Coming soon in `lab6/`.
+3. **Lab 3: MCP servers to shape the model.** Block 4, 13:30 to 14:00. Steps and files: [lab3/README.md](lab3/README.md).
+4. **Lab 4: PBIP build reports.** Block 5, 14:30 to 15:00. Coming soon in `lab4/`.
+5. **Lab 5: Build from a Rayfin template in VS Code.** Block 6, 15:30 to 16:00. Coming soon in `lab5/`.
+6. **Lab 6: Open Q&A and final projects.** Block 7, 16:30 to 17:00. Coming soon in `lab6/`.
 
 ## Materials
 
-Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. Lab 2 is in the repo: steps and prompts in [lab2/README.md](lab2/README.md), card backgrounds in `lab2/assets/`, and session files in `lab2/data/`. `lab3/` through `lab6/` are coming soon. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
+Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. Lab 2 is in the repo: steps and prompts in [lab2/README.md](lab2/README.md), card backgrounds in `lab2/assets/`, and session files in `lab2/data/`. Lab 3 is in the repo: steps and prompts in [lab3/README.md](lab3/README.md), the Contoso PBIP in `lab3/model/`, and CSV files in `lab3/data/`. `lab4/` through `lab6/` are coming soon. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
 
 ## Useful links
 

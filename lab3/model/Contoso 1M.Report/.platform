@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Contoso 1M"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2e0ea5da-33b7-5a2e-bd41-ac0dec6f5e6c"
+  }
+}

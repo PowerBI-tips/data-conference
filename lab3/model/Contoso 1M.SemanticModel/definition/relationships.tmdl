@@ -1,0 +1,37 @@
+relationship 10de94a7-d04f-594e-b07f-1f926534f3cc
+	fromColumn: sales.CustomerKey
+	toColumn: customer.CustomerKey
+
+relationship aa237201-c40e-5322-a4ed-e6c43fce321e
+	fromColumn: sales.ProductKey
+	toColumn: product.ProductKey
+
+relationship fe5fd8db-e4df-55dc-9ec9-223d687be381
+	fromColumn: sales.StoreKey
+	toColumn: store.StoreKey
+
+relationship a7760c81-755a-5da2-98fa-0ccbccafcf6f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: sales.OrderDate
+	toColumn: 'date'.Date
+
+relationship 4927ff3a-45fc-5ecb-9e67-39b165adf78b
+	fromColumn: orders.CustomerKey
+	toColumn: customer.CustomerKey
+
+relationship 7c41a11f-2882-591a-be67-6b374e9590cd
+	fromColumn: orders.StoreKey
+	toColumn: store.StoreKey
+
+relationship 854ae3b6-9854-5a72-86fb-027fd23b5bd6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: orders.OrderDate
+	toColumn: 'date'.Date
+
+relationship 52cf274c-77d7-5e75-95ed-7be3d36c65ad
+	fromColumn: orderrows.OrderKey
+	toColumn: orders.OrderKey
+
+relationship 01bb2fa9-517b-592e-9739-f1923f3b5280
+	fromColumn: orderrows.ProductKey
+	toColumn: product.ProductKey
