@@ -1,0 +1,70 @@
+{
+  "event": "Power Conference 2026",
+  "sourceWidth": 1280,
+  "sourceHeight": 720,
+  "aspect": "16:9",
+  "fit": "cover",
+  "note": "These files are background art only. They contain no words. Draw each file as a full-bleed cover-fit background in the live preview and in the exported PNG. Cover-crop for LinkedIn 1200x627 and Square 1080x1080. Keep text inside safeTextArea. Percents are of the card, origin at the top left.",
+  "exportSizes": [
+    { "id": "linkedin", "name": "LinkedIn", "width": 1200, "height": 627 },
+    { "id": "square", "name": "Square", "width": 1080, "height": 1080 }
+  ],
+  "styles": [
+    {
+      "id": "dark-conference",
+      "name": "Dark Conference",
+      "file": "style-dark-conference.jpg",
+      "textColor": "#FFFFFF",
+      "accentColor": "#3EC6D6",
+      "safeTextArea": {
+        "xPercent": 6,
+        "yPercent": 8,
+        "widthPercent": 60,
+        "heightPercent": 78
+      },
+      "description": "Deep navy with teal and yellow light streaks at the bottom right. White text on the left two thirds. Anchor the cover crop to the left so the navy stays behind the text."
+    },
+    {
+      "id": "clean-light",
+      "name": "Clean Light",
+      "file": "style-clean-light.jpg",
+      "textColor": "#243038",
+      "accentColor": "#3D7EAE",
+      "safeTextArea": {
+        "xPercent": 22,
+        "yPercent": 22,
+        "widthPercent": 56,
+        "heightPercent": 52
+      },
+      "description": "Off-white with pastel shapes in the top right and bottom left corners. Dark charcoal text in the center. Cover crop from the center."
+    },
+    {
+      "id": "bold-quote",
+      "name": "Bold Quote",
+      "file": "style-bold-quote.jpg",
+      "textColor": "#FFFFFF",
+      "accentColor": "#FFE08A",
+      "safeTextArea": {
+        "xPercent": 34,
+        "yPercent": 18,
+        "widthPercent": 58,
+        "heightPercent": 64
+      },
+      "description": "Magenta to orange gradient with large quote-mark shapes at the top left. White text in the center and on the right. The quote marks are shapes, not words."
+    },
+    {
+      "id": "prague-evening",
+      "name": "Prague Evening",
+      "file": "style-prague-evening.jpg",
+      "textColor": "#FFFFFF",
+      "accentColor": "#F6C15A",
+      "safeTextArea": {
+        "xPercent": 6,
+        "yPercent": 6,
+        "widthPercent": 88,
+        "heightPercent": 56
+      },
+      "description": "Prague skyline (Charles Bridge, Prague Castle) at dusk along the bottom. White text in the top two thirds of the sky, above the bridge and the castle roofs."
+    }
+  ]
+}

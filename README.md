@@ -42,7 +42,7 @@ Lab numbers follow the slide deck: Lab 1 in Block 2, Lab 2 in Block 3, Lab 4 in 
 - Installing Fabricator.
 - Capabilities tour and tip wrap-up.
 
-**Lab 2. 11:30 to 12:00. Session Takeaway Card Maker.** Coming soon in `lab2/`.
+**Lab 2. 11:30 to 12:00. Session Takeaway Card Maker.** Steps, card backgrounds, and data are in [lab2/README.md](lab2/README.md) (`lab2/assets/`, `lab2/data/`).
 
 ### Lunch. 12:00 to 13:00
 
@@ -89,7 +89,7 @@ Business and enterprise Copilot accounts need an admin to turn on the "MCP serve
 ## Labs
 
 1. **Lab 1: Building an App in Power BI Desktop (Schedule Builder).** Block 2, 10:15 to 10:45. Steps and data: [lab1/README.md](lab1/README.md).
-2. **Lab 2: Session Takeaway Card Maker.** Block 3, 11:30 to 12:00. Coming soon in `lab2/`.
+2. **Lab 2: Session Takeaway Card Maker.** Block 3, 11:30 to 12:00. Steps and assets: [lab2/README.md](lab2/README.md).
 3. **Lab 3: Build with VS Code from a Rayfin Template.** Block 6, 15:30 to 16:00. Coming soon in `lab3/`.
 4. **Lab 4: MCP Servers to Shape the Model.** Block 4, 13:30 to 14:00. Coming soon in `lab4/`.
 5. **Lab 5: Report Pages, Visuals, and Themes.** Block 5, 14:30 to 15:00. Coming soon in `lab5/`.
@@ -97,7 +97,7 @@ Business and enterprise Copilot accounts need an admin to turn on the "MCP serve
 
 ## Materials
 
-Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. `lab2/` through `lab6/` are coming soon. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
+Lab 1 is in the repo: steps and prompts in [lab1/README.md](lab1/README.md), scraped conference files in `lab1/data/`. Lab 2 is in the repo: steps and prompts in [lab2/README.md](lab2/README.md), card backgrounds in `lab2/assets/`, and session files in `lab2/data/`. `lab3/` through `lab6/` are coming soon. Also coming soon: a starter skills.md blueprint, a prompt library, brand theme JSON, and a slide deck or command cheat sheet. The instructor will publish a sample semantic model to the workshop Fabric workspace. Finished copies of each lab will be available if you fall behind.
 
 ## Useful links
 
