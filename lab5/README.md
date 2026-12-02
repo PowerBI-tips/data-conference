@@ -18,7 +18,7 @@ Flow: Scaffold the template, then Tour the demo, then Agent reads the code, then
 
 The template is `templates/semantic-directory` in awesome-rayfin. Out of the box it explores a bundled sample model called Contoso Sales. That is the starting point.
 
-When the lab is done, an attendee can:
+When the lab is done, you can:
 
 - Run the Semantic Directory on their own laptop with no sign-in, and show the Demo chip.
 - Search the model, open a measure and read what it is built from, and use Model health, Path finder, and Impact analysis.
@@ -30,20 +30,9 @@ When the lab is done, an attendee can:
 
 ## Time and pace
 
-This lab is the hands-on part of Block 6 (15:00 to 16:00) on Wednesday 2 December 2026. Lab time is 15:30 to 16:00 (30 minutes). You scaffold a real Rayfin app from [microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin), run it on your laptop against a bundled Contoso Sales demo model, and have your agent read the code before it adds features. The core lab needs no sign-in, no Fabric workspace, and no connection to powerbi.com.
-
-Do section 2 before 15:30, during the lecture. It downloads the template and installs packages. Do not leave it for lab time.
+This lab is the hands-on part of Block 6 on Wednesday 2 December 2026. Lab time is (30 minutes). You scaffold a real Rayfin app from [microsoft/awesome-rayfin](https://github.com/microsoft/awesome-rayfin), run it on your laptop against a bundled Contoso Sales demo model, and have your agent read the code before it adds features. The core lab needs no sign-in, no Fabric workspace, and no connection to powerbi.com.
 
 The 30 minutes cover sections 1 to 5 and the done list. Sections 6 and 7 and the stretch goals take the whole lab to 60 to 90 minutes. Finish them after the workshop if you run out of time.
-
-Suggested pace, once section 2 is done:
-
-- Minutes 0 to 5: section 3. The app runs at `http://localhost:5173` in Demo mode, and you have opened a measure, the Model health tool, and the Path finder.
-- Minutes 5 to 10: section 4. The agent has explained the project and the data flow. Nothing changed.
-- Minutes 10 to 26: section 5. A rebrand, a new health rule with a test, and a new TMDL export.
-- Minutes 26 to 30: section 8. Check the done list and look at `git diff`.
-- Time left over: section 6 swaps in your Lab 3 Contoso model, still offline. Section 7 saves a project skill.
-- If you are behind at minute 18: finish the health rule in section 5, skip the TMDL export, and go to the done list.
 
 > **Note:**
 > The bundled demo is not the Lab 3 model. It is a smaller Contoso Sales star schema written by hand in `scripts/build-demo-data.mjs`, with tables named `Sales`, `Product`, `Customer`, `Store`, `Date`, `Geography`, and `Measures`. Lab 3 uses `sales`, `order rows`, `orders`, and others, in lower case. Section 6 swaps your Lab 3 model in.
@@ -103,11 +92,6 @@ The demo model, from `src/catalog/data/catalog.dataset.json`:
 
 Work through this list before you scaffold. Fix a gap now.
 
-- [ ] Windows 11 or macOS. The core lab runs on both. Section 6 with MCP needs Power BI Desktop, so Windows. Section 6 also has a file-only route that works on a Mac.
-- [ ] Node.js 22.12 or later, the workshop minimum. The template README also accepts 20.19 or later, because that is what Vite 8 needs, but use 22.12 or later so every lab runs on the same version. Check with `node -v`.
-  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
-- [ ] Git. The scaffolder fetches the template from GitHub, and git is your undo. Check with `git --version`.
-- [ ] VS Code with GitHub Copilot Chat in Agent mode, signed in. This is the same setup as Labs 3 and 4.
 - [ ] Internet access for the scaffold and `npm install`. After that, the demo runs without a network.
 - [ ] A local folder for the app that OneDrive does not sync, for example `C:\Labs` or `~/Labs`. Do not scaffold inside the `data-conference` repo folder.
 - [ ] For section 6 only: Lab 3 done or at least `lab3/model` on disk, and the `powerbi-authoring` plugin from Lab 3 still installed.

@@ -538,7 +538,8 @@ Follow the skill's page formatting reference for the canvas background image, an
 4. Do not touch Page 1, the theme file, or anything in the SemanticModel folder.
 
 First show me the wireframe: each visual, its box id, and its x, y, width, height. Wait for my approval.
-After I approve, build it, then validate, reload Desktop, and screenshot the Overview page. Tell me if any visual sits outside its box.
+After I approve, build it. Before report validation, parse every changed or new JSON file with a JSON parser. For every visual.json, verify that each formatting entry has the expected structure: properties and any selector are siblings; visualContainerObjects is inside visual and is a sibling of objects, never nested inside a formatting property. Then run powerbi-report-author validate and fix any errors by following the exact file and JSON path in the diagnostic. Re-parse changed JSON and revalidate after fixes.
+Before reloading Desktop, run the required Desktop status preflight and reload only if hasUnsavedChanges is explicitly false. Then screenshot the Overview page. Compare each visual's final x, y, width, and height against its assigned box and report whether any visual extends outside its box.
 ```
 
 **Why this prompt works**
@@ -555,6 +556,8 @@ Check it in Desktop:
 
 > **Note:**
 > After this prompt the Overview page has four cards, not one card with four measures, and it is 1920 by 1080. The numbers in section 6 still apply. Check that Orders still reads 93,470 with no year selected.
+
+![](img/2026-12-02-04-30-59.png)
 
 ### Build four pages, one per scrim
 
@@ -638,6 +641,8 @@ Check in Desktop:
 
 > **Note:**
 > Four pages is a lot of JSON. Expect the build to take several minutes, and expect the agent to ask you to approve many terminal commands. If you are short on time, ask for one page first, for example "Build only scrimSummary now", then send "Now build the other three" after you check it.
+
+
 
 ## 10. Done when
 
