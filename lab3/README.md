@@ -214,12 +214,6 @@ copilot plugin marketplace add microsoft/skills-for-fabric
 copilot plugin install powerbi-authoring@fabric-collection
 ```
 
-<<<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-
-
-> **Note:**
-> Do not install `fabric-skills` for this workshop. It registers its own server, also named `powerbi-modeling-mcp`, and that one points at the hosted endpoint. Two servers with the same name and the same tools make the agent pick the wrong one. The hosted one cannot see Desktop and has no transactions.
-
 > **Note:**
 > Use the plugin's server only. If you installed the Power BI Modeling MCP VS Code extension before the workshop, or added your own `npx` entry to an `mcp.json` file, turn that one off. Open the Extensions view (`Ctrl+Shift+X`), find the Power BI Modeling MCP extension (the Marketplace may list it as **Power BI Authoring MCP**), and select **Disable**. For an `mcp.json` entry, run **MCP: List Servers**, select it, and choose **Stop Server**, or delete the entry. When you are done, **MCP: List Servers** shows one Power BI server: `powerbi-modeling-mcp` from the plugin.
 
@@ -231,8 +225,8 @@ Do these checks before section 2. They take about five minutes. An agent without
 
 1. Open the Command Palette (`Ctrl+Shift+P`) and run **Chat: Open Customizations**. You can also select **Open Customizations** in the Chat view title bar.
 2. Select **Plugins**.
-3. Find `powerbi-authoring` in the list. It must be there, and its switch must be on. A disabled plugin shows dimmed.
-4. Select `powerbi-authoring` to open its details. Under **Skills** you see two skills: `semantic-model-authoring` and `powerbi-report-cli`.
+3. Find `fabric-skills` in the list. It must be there, and its switch must be on. A disabled plugin shows dimmed.
+4. Select `fabric-skills` to open its details. Under **Skills** you see skill: `semantic-model-authoring`.
 5. Select `semantic-model-authoring`. Its instructions open. The heading is **Power BI Semantic Model Authoring**.
 
 > **Note:**
@@ -255,8 +249,6 @@ The plugin starts the server with `npx -y @microsoft/powerbi-modeling-mcp@latest
 1. Run **MCP: List Servers** from the Command Palette. You can also use **Chat: Open Customizations** and select **MCP Servers**.
 2. Find `powerbi-authoring-local`. It is the only Power BI server in the list. If it says stopped, select it and choose **Start Server**. Accept the trust prompt if VS Code shows one.
 3. Select the server again and choose **Show Output**. The log should show the server starting with no errors.
-
-<<<<<<<<<<<<<<<<<<<<<<<<<<>>>>>>>>>>>>>>>>>>>>>>>>>>
 
 > **Note:**
 > A server that says running is not proof by itself. The tools must also be checked for your session. Check 4 is the real test.
@@ -333,23 +325,20 @@ If VS Code asks you to approve a tool call, allow the Power BI modeling tools fo
 
 ![](img/2026-12-02-02-25-52.png)
 
-<!-- Screenshot: Copilot agent mode, modeling tools selected -->
+![](img/2026-12-02-02-31-13.png)
 
 ## 2. Open the PBIP and point DataFolder
 
 The Power Query parameter `DataFolder` is `C:\repos\data-conference\lab3\data`. Refresh works with no edit when the clone is at `C:\repos\data-conference`. Any other folder needs the parameter updated. The value is in `lab3/model/Contoso 1M.SemanticModel/definition/expressions.tmdl`.
 
 1. Open `lab3/model/Contoso 1M.pbip` in Power BI Desktop. Leave it open. The file name the agent will look for is `Contoso 1M`.
-2. Select **Transform data**.
+2. Select **Transform data** bottom half of the button.
 3. Select **Edit parameters**.
 4. Set `DataFolder` to the full path of your `lab3/data` folder, with no file name on the end. Example: `C:\repos\data-conference\lab3\data`.
 5. Select **OK**, then **Close & Apply**.
 6. If Desktop does not refresh on its own, select **Refresh**. The first refresh reads about 59 MB of CSV. Wait until it finishes.
-7. Open **Model** view. Show hidden tables. You want the eight data tables, and you want the hidden `LocalDateTable_*` tables. There is no measure table yet.
 
-<!-- Screenshot: Edit parameters, DataFolder set to the local lab3/data path -->
-
-<!-- Screenshot: Model view with hidden tables on, LocalDateTable tables visible -->
+![](img/2026-12-02-02-32-31.png)
 
 The folder query removes quote characters from `DataFolder` before it opens the folder. A quote wrapped around the whole path is removed. The path still has to be the folder that contains `sales.csv`.
 
@@ -383,7 +372,7 @@ Do not connect to a different model, and do not fall back to editing files.
 
 The first lines name `Contoso 1M`, Desktop, and MCP tools, which is the connection the server expects for a live model. "Do not edit TMDL or PBIP files" stops the agent from rewriting the project on disk when a tool call would do the job. Read only keeps this turn as a connection check. Naming `currency exchange` and `order rows` with the space tells you the agent is on this model, because a guessed import often drops the space. The last lines stop a fallback to some other file.
 
-<!-- Screenshot: agent connected to Contoso 1M, eight data tables named with the spaces -->
+![](img/2026-12-02-02-35-37.png)
 
 If the reply edits a `.tmdl` file, or it says it opened the folder instead of Desktop, send the same prompt again and keep the line about not using TMDL files.
 
@@ -481,6 +470,8 @@ Do not mark the date table yet.
 Do not hide keys, do not add descriptions, and do not delete LocalDateTable tables.
 ```
 
+![](img/2026-12-02-03-04-28.png)
+
 **Why this prompt works**
 
 The outcome is one new table and seven measures, so this turn stays small. MCP only, plus the transaction, means you see the DAX before it stays, and the agent does not hand-edit TMDL. The expressions use `Quantity`, `NetPrice`, `UnitCost`, and `ExchangeRate` on `sales`, which are the columns in this model, and `SUMX` because price and rate live on the line. `DISTINCTCOUNT` of `sales[OrderKey]` counts orders. A row count would return 223,974. The Sales YoY sentence allows that one measure to wait until `date` is marked. The last sentence keeps keys, descriptions, and the auto date tables for later turns.
@@ -551,8 +542,6 @@ Hiding `*Key`, `LineNumber`, `ProductCode`, and `StoreCode` is a rule tied to co
 
 Commit, then in Model view confirm a key is hidden and `date` is marked as a date table.
 
-<!-- Screenshot: Model view, Sales Measures with folders Sales and Time, a key column hidden -->
-
 ### Optional: auto date tables
 
 Do this only if the measures are in and you still have time. Auto date/time is a Desktop option. The agent can see the 10 hidden tables. It cannot click the checkbox for you.
@@ -562,25 +551,36 @@ In Desktop: **File > Options and settings > Options > Current File > Data Load >
 Then send:
 
 ```text
-On Contoso 1M, list every hidden table whose name starts with LocalDateTable.
-Use MCP tools only. Do not change measures, and do not delete the date table.
+On Contoso 1M, inspect and remove the hidden LocalDateTable tables listed below, then ensure date is properly marked as a date table.
 
-For each table, name the column it is related to.
-There should be 10. They hang off customer StartDT, EndDT, and Birthday; date Date, YearMonth, and YearMonthShort; orders OrderDate and DeliveryDate; store OpenDate and CloseDate.
-If your list disagrees, stop and show me the list you see.
+Use Power BI Modeling MCP tools only. Do not edit TMDL or PBIP files. Do not change any measures or measure DAX. Do not delete the date table.
 
-Do not delete anything until I reply yes.
-After I reply yes, use a transaction.
-Delete only those LocalDateTable tables, the relationships that point at them, and the column variations that use them.
-Stop before commit so I can review.
-Leave date, sales, Sales Measures, and DateTableTemplate in place.
+Preflight, read-only:
+- List every hidden table whose name starts with LocalDateTable.
+- For each table, identify the parent table and column it is related to.
+- The expected ten mappings are:
+  - customer[StartDT], customer[EndDT], customer[Birthday]
+  - date[Date], date[YearMonth], date[YearMonthShort]
+  - orders[OrderDate], orders[DeliveryDate]
+  - store[OpenDate], store[CloseDate]
+- If the count or mappings differ from these ten, stop and show me the actual list. Do not change anything until I reply yes.
+
+After I reply yes:
+1. Use one explicit transaction to delete only the ten listed LocalDateTable tables, relationships that point to those tables, and column variations that use those tables.
+2. Do not use a cascading delete if it could remove anything outside that exact set. Preserve date, sales, Sales Measures, DateTableTemplate, and all other model objects.
+3. Verify the staged deletions and report the transaction ID and results. Stop before commit so I can review. Do not commit until I approve.
+
+After I approve and the deletion transaction is committed:
+- Mark date as a date table using date[Date] via the MCP MarkAsDateTable operation, separately from the explicit deletion transaction and using the operation’s normal tool-managed transaction behavior. In this model, calling MarkAsDateTable inside the manually opened transaction reported success but did not persist the date-column metadata.
+- Verify with a read-only MCP metadata export that date[Date] has isKey and no variation/defaultHierarchy pointing to a LocalDateTable. Do not treat the operation log or dataCategory = Time alone as proof. If the expected metadata is absent, report the mismatch and do not claim success.
+- Confirm DateTableTemplate remains in place and no unrelated tables or measures were changed.
 ```
 
 **Why this prompt works**
 
 The first job is a list of 10, checked against the columns that actually have auto date tables in this PBIP. `sales[OrderDate]` is not in that list, because that column relates to `date` instead. The delete waits for a yes, and it includes the variations, because a column that still points at a deleted local date table will fail to open. `DateTableTemplate` stays so this turn does not remove the template blind. The date table you just marked is named `date`, so the name rule protects it.
 
-<!-- Screenshot: Model view, Show hidden on, one LocalDateTable selected -->
+![](img/2026-12-02-03-18-12.png)
 
 ## 6. Verify in Desktop
 
@@ -589,14 +589,12 @@ Save the model in Desktop if it is still asking you to. Then check the result on
 1. Select **Page 1**.
 2. Add a matrix. Put `date[Year]` on rows. If Year is hidden after section 5, use the field list to show it, or put `date[Date]` on rows and drill to year. The year values on `date` run from 2016 through 2026.
 3. Add Sales Amount, Margin %, and Orders. You want years 2016 through 2025 to have sales. 2026 can be empty because sales stop on 2025-12-31.
-4. Orders for all years should be 93,470 if nothing is filtered. Sales rows are 223,974. If Orders shows 223,974, the measure counted lines instead of `OrderKey`.
+4. Orders for all years should be 93,470 if nothing is filtered.
 5. Add `product[CategoryName]` on columns. You should see categories such as Home Appliances, Computers, and Audio.
 6. In Model view, turn on **Show hidden**. Key columns you hid are hidden. `date` is marked as a date table.
 7. In a terminal at the repo root, run `git diff --stat`. You want TMDL edits under `lab3/model/Contoso 1M.SemanticModel/`. You do not want `.pbi/cache.abf` in the diff.
 
-<!-- Screenshot: matrix by year with Sales Amount, Margin %, and Orders -->
-
-<!-- Screenshot: git diff stat of the SemanticModel TMDL -->
+![](img/2026-12-02-03-23-28.png)
 
 If the matrix is blank, refresh after the `DataFolder` change, then check that `sales[OrderDate]` is still related to `date[Date]` and that the relationship is active.
 
