@@ -123,24 +123,14 @@ cd semantic-directory-lab
 npm install
 ```
 
-7. Commit the untouched template so every later change shows up in `git diff`:
-
-```bash
-git init
-git add -A
-git commit -m "Semantic Directory template, untouched"
-```
-
-If `git init` says the folder is already a repository, skip it and run the other two lines.
-
-8. Start the app:
+7. Start the app:
 
 ```bash
 npm run dev
 ```
 
-9. Open `http://localhost:5173` in your browser. Vite prints the address. If 5173 is busy, Vite picks the next port, and the template already allows 5174 and 5175.
-10. Open the folder in VS Code: `code .`
+8. Open `http://localhost:5173` in your browser. Vite prints the address. If 5173 is busy, Vite picks the next port, and the template already allows 5174 and 5175.
+9. Open the folder in VS Code: `code .`
 
 Check before section 3:
 
@@ -152,7 +142,7 @@ Check before section 3:
 > **Note:**
 > `npm run dev` first runs `rayfin env --framework vite` (the `predev` script). With no `rayfin/.env` file, it has nothing to write, and the app stays in Demo mode. That is expected. If `predev` fails on your machine, run `npx vite` to start the same dev server.
 
-<!-- Screenshot: landing page, Contoso Sales Directory, Demo chip and banner -->
+![](img/2026-12-02-04-50-36.png)
 
 ## 3. Tour the app
 
@@ -179,9 +169,7 @@ Look at the address bar while you click. The view lives in the hash, for example
 > **Note:**
 > One demo measure is worth a second look. **Order Count** is `DISTINCTCOUNT(Sales[SalesKey])`, and its description says it counts distinct order lines. That is the same line versus order trap you checked in Lab 3, where Orders had to be 93,470 and not 223,974. The stretch goal **Review the demo DAX** asks the agent to find it.
 
-<!-- Screenshot: Gross Profit detail, Built from and Formula -->
-
-<!-- Screenshot: Model health, score 100, grade A -->
+![](img/2026-12-02-04-51-26.png)
 
 ## 4. Have the agent learn the codebase
 
