@@ -18,7 +18,7 @@ Flow: Check the skill, then Read the report, then Build the page, then Theme and
 
 The project is `lab3/model/Contoso 1M.pbip`, the same one you shaped in Lab 3. The report has one blank page. The model has the `Sales Measures` table you added. That is the starting point.
 
-When the lab is done, an attendee can:
+When the lab is done, you can:
 
 - Show the `powerbi-report-cli` skill from the Lab 3 `powerbi-authoring` plugin in the chat, and prove the agent can read it.
 - See a new page named Overview, next to the Page 1 you used in Lab 3.
@@ -30,19 +30,9 @@ When the lab is done, an attendee can:
 
 ## Time and pace
 
-This lab is the hands-on part of Block 5 (14:00 to 15:00) on Wednesday 2 December 2026. Lab time is 14:30 to 15:00 (30 minutes). You start from the Contoso model you shaped in Lab 3, reuse the Skills for Fabric plugin you installed there, and leave with a new report page, a custom theme, and a git diff of JSON files you can read and undo.
+This lab is the hands-on part of Block 5. Lab time is (30 minutes). You start from the Contoso model you shaped in Lab 3, reuse the Skills for Fabric plugin you installed there, and leave with a new report page, a custom theme, and a git diff of JSON files you can read and undo.
 
-Do sections 1 and 2 before 14:30, during the lecture or the break. Section 2 installs the report CLI and re-checks the plugin from Lab 3. Do not leave it for lab time.
-
-Suggested pace, once sections 1 and 2 are done:
-
-- Minutes 0 to 5: section 3. Lab 3 measures are in place, the project is open, and git has a clean commit. No prompt yet.
-- Minutes 5 to 8: section 4. The agent has read the report and the model. Nothing changed.
-- Minutes 8 to 20: sections 5 and 6. A plan, then the Overview page with five visuals, validated and reloaded in Desktop.
-- Minutes 20 to 25: section 7. The Contoso Prague theme is applied.
-- Minutes 25 to 30: sections 8 and 10. The agent fixes a layout you broke, and you check the done list.
-- Time left over: section 9 puts a scrim background behind the Overview page, or builds four new pages, one per scrim.
-- If you are behind at minute 18: copy the finished page from `lab4/reference/` (see section 6), then go straight to the theme in section 7. Skip sections 8 and 9 and the stretch goals.
+Section 2 installs the report CLI and re-checks the plugin from Lab 3.
 
 > **Note:**
 > Commit before the first change. Git is the undo for this lab. The agent writes JSON files on disk. There is no transaction like the MCP server had in Lab 3. A bad edit is fixed with `git restore`, not with a rollback.
@@ -78,8 +68,6 @@ Suggested pace, once sections 1 and 2 are done:
 - [ ] `Contoso 1M.pbip` refreshed with data at least once. If this is a fresh clone, do Lab 3 section 2 first (`DataFolder` and refresh).
 - [ ] Power BI Desktop, current build. PBIR is the default report format. If **File > Options and settings > Options > Preview features** still lists **Store reports using enhanced metadata format (PBIR)**, turn it on and restart Desktop.
 - [ ] The Desktop Bridge is on: **File > Options and settings > Options > Security > Desktop Bridge > Enable external tool access to Power BI Desktop through secure local APIs**. It is on by default.
-- [ ] VS Code has the repo root folder (`data-conference`) open, not the `lab4` folder, so the agent can see `lab3/model` and `lab4`.
-- [ ] Git works in the repo.
 
 > **Note:**
 > Older Desktop builds had the Desktop Bridge setting under Preview features instead of Security. Your company can also turn it off with a policy. Without the Bridge, the skill cannot reload Desktop or take screenshots. You close and reopen Desktop instead. Everything else in this lab still works.
@@ -96,20 +84,15 @@ Use this only if `Sales Measures.tmdl` does not exist.
 > **Note:**
 > The fallback has the six base measures from Lab 3, not Sales YoY. This lab does not need Sales YoY. If Desktop shows an error about the TMDL when it opens, restore `model.tmdl` with git, delete the copied file, and run the Lab 3 section 5 measures prompt instead. That takes about four minutes.
 
-## 2. Re-check Skills for Fabric and install the report CLI
-
-You installed the `powerbi-authoring` plugin from Skills for Fabric in Lab 3. It holds two skills. Lab 3 used `semantic-model-authoring` and the plugin's `powerbi-modeling-mcp` server. This lab uses the other skill, `powerbi-report-cli`. There is nothing new to install in VS Code. You add one CLI, then check that everything is still loaded.
-
-Do this section before 14:30, during the lecture or the break. The CLI install downloads files.
-
-> **Note:**
-> Skipped Lab 3, or on a new machine? Do Lab 3 section 1 first: **Install Skills for Fabric in VS Code**, then **Check that the skill and the server are loaded**. Come back here when those checks pass.
-
-### Install the report CLI
+## 2. Install the report CLI
 
 The skill runs the `powerbi-report-author` CLI. The skill can install it on its own the first time, but conference Wi-Fi and approval prompts make that slow. Install it now. The CLI needs Node.js 20 or later. The workshop minimum is 22.12, which you checked in Lab 3. This is the install line from the skill itself:
 
 > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
+
+To run these PowerShell commands you will need to open a terminal. In VS Code, use Ctrl + ` to open a terminal. or use Windows key then search for "cmd" then run command prompt.
+
+![](img/2026-12-02-03-37-40.png)
 
 ```powershell
 npm install -g @microsoft/powerbi-report-authoring-cli@latest
@@ -126,9 +109,13 @@ Do these checks before you go on. They take about three minutes, and they save y
 2. `powerbi-authoring` is listed and its switch is on.
 3. Select it. Under **Skills** you see `powerbi-report-cli` and `semantic-model-authoring`.
 
+![](img/2026-12-02-03-42-18.png)
+
+![](img/2026-12-02-03-42-37.png)
+
 **Check 2: the report skill shows in chat**
 
-1. Start a new chat. Pick **Copilot** as the session target and **Agent** in the agent picker.
+1. Start a new chat. Pick **Local** as the session target and **Agent** in the agent picker.
 2. Type `/` in the chat input. `powerbi-report-cli` is in the list. Press `Esc`.
 
 **Check 3: the MCP server is running**
@@ -196,14 +183,7 @@ If the agent says it has no Power BI skills, or it describes a skill that does n
 
 1. Open `lab3/model/Contoso 1M.pbip` in Power BI Desktop. Leave it open.
 2. If Desktop shows unsaved changes, select **File > Save**. From here on, the files on disk must be the latest version.
-3. In a VS Code terminal at the repo root, commit, so you have a clean point to diff and restore:
-
-```powershell
-git add -A
-git commit -m "Lab 4 start"
-```
-
-4. Start a new Copilot chat in **Agent** mode.
+3. Start a new Copilot chat in **Agent** mode.
 
 > **Note:**
 > The skill will not reload Desktop while Desktop has unsaved changes. It stops and tells you. That protects your work. Save in Desktop before you ask the agent for a change, and do not save in Desktop after the agent edits until Desktop has reloaded. Desktop saves what it has in memory, and that would write over the agent's files.
@@ -227,6 +207,8 @@ Tell me:
 - whether powerbi-report-author is installed, and its version
 
 If the Sales Measures table does not exist, stop and say so.
+
+visual mappings from lab4/contoso-visual-column-mappings.md are used for the fields in the visuals.
 ```
 
 **Why this prompt works**
@@ -242,7 +224,7 @@ You want: PBIR (there is a `definition/pages/pages.json`), one page named Page 1
 
 Two prompts. First the plan, then the build. Read the plan before you approve it.
 
-### Plan
+### Plan (Switch your chat window to Plan Mode)
 
 ```text
 Use the powerbi-report-cli skill in authoring mode. This is an edit to an existing local report, not a new report.
