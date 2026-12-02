@@ -81,6 +81,7 @@ Bring a laptop with admin rights so you can install software. A personal laptop 
 - VS Code (latest), with permission to install extensions.
 - Power BI Desktop (latest, November 2026 release or later). Turn on Settings > Preview features > Power BI Desktop for Apps.
 - Node.js 22.12 or later, and Git. This is the minimum for every lab.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
 - This repo cloned with Git, ideally to `C:\repos\data-conference`. Lab 3 expects that path, and Labs 3 and 4 use git commits as the undo.
 - [Rayfin Fabricator](https://spatney.github.io/rayfin-fabricator/). Rayfin Fabricator is a personal project by Sachin Patney, not an official Microsoft product.
 - Access to a Fabric capacity workspace, with Build permission on the workshop semantic model.

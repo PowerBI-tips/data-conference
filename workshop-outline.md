@@ -33,6 +33,7 @@
   - VS Code, latest version, with GitHub Copilot Chat and permission to install extensions and agent plugins.
   - Rayfin Fabricator, latest release: https://spatney.github.io/rayfin-fabricator/
   - Node.js 22.12 or later, npm, Git. Node 22.12 is the minimum for every lab.
+    - On Windows, install Node.js 24 with: winget install -e --id OpenJS.NodeJS.24
   - This repo cloned with Git, ideally to C:\repos\data-conference. Lab 3 expects that path.
   - Optional, to save lab time: the Skills for Fabric powerbi-authoring plugin in VS Code (Lab 3 section 1 walks through it) and the report CLI for Lab 4 (npm install -g @microsoft/powerbi-report-authoring-cli@latest).
   - Do not install the Power BI Modeling MCP extension for VS Code. The powerbi-authoring plugin starts the same server, and two servers with the same tools make the agent pick the wrong one.

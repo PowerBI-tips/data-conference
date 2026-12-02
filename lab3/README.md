@@ -171,6 +171,7 @@ Work through this list before you open the model. Fix a gap now. It is much slow
 - [ ] VS Code, with the GitHub Copilot Chat extension. Set chat to **Agent** mode.
 - [ ] GitHub Copilot Pro or Pro+. A Microsoft 365 Copilot license does not take the place of GitHub Copilot.
 - [ ] Node.js 22.12 or later, the workshop minimum. The plugin starts the MCP server with `npx`. Check with `node --version`.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
 - [ ] The `powerbi-authoring` plugin from Skills for Fabric is installed. Steps are in **Install Skills for Fabric in VS Code** below.
 - [ ] All four checks in **Check that the skill and the server are loaded** pass. **MCP: List Servers** shows one Power BI server, `powerbi-modeling-mcp`, and it is running.
 - [ ] The Power BI Modeling MCP VS Code extension is disabled, if you installed it before. You do not need it for this workshop.

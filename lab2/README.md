@@ -12,7 +12,7 @@ Flow: Install Fabricator, then Build a takeaway card, then Export PNG.
 
 **Goal:** Use Rayfin Fabricator to build a static Session Takeaway Card Maker that turns a session title, a speaker name, and three takeaway bullets into a branded PNG you can post on LinkedIn or X.
 
-**Builds on:** Lab 1. You use the same loop: a short spec, a starter prompt with the outcome, the user, and the data, a small first pass, then one change at a time.
+**Builds on:** Lab 1. You use the same workflow: a short spec in a starter prompt with the outcome, the user, and the data, a small first pass, then one change at a time.
 
 **New in this lab:** Rayfin Fabricator, a desktop workbench for Rayfin (Fabric Apps). You point at the screen with Point and Edit, read the saved versions in History, and let the Advisor review the project.
 
@@ -28,7 +28,7 @@ When the lab is done, an attendee can:
 
 ## Time and pace
 
-This lab is the hands-on part of Block 3 (11:00 to 12:00) on Wednesday 2 December 2026. Lab time is 11:30 to 12:00 (30 minutes). The app is static. It has no backend and no database, so the first build stays small and the token cost stays low. You leave with a PNG card you can post on LinkedIn or X.
+This lab is the hands-on part of Block 3. Lab time is (30 minutes). The app is static. It has no backend and no database, so the first build stays small and the token cost stays low. You leave with a PNG card you can post on LinkedIn or X.
 
 Suggested pace:
 
@@ -39,7 +39,7 @@ Suggested pace:
 - If you are behind at minute 20: finish the test in section 5, do the Point and Edit prompt, and skip section 7 and the stretch goals.
 
 > **Note:**
-> Write a short spec before the first build prompt. The spec is the contract: who the app is for, what it must do, and what is out of scope. Section 4 has a spec you can copy. Change one line so the scope is a choice you made.
+> Write a short spec before the first build prompt. The spec is the contract: who the app is for, what it must do, and what is out of scope. Section 4 has a Prompt / Spec you can copy if you like. I suggest changing the scope so it reflects your voice.
 
 > **Note:**
 > Start the first prompt with the outcome, the user, and the data. Ask for a small first pass, then iterate. A second short prompt is faster to check than one prompt that asks for every stretch goal at once.
@@ -100,14 +100,11 @@ Text color `#FFFFFF`. Safe text area: x 6%, y 6%, width 88%, height 56%. Keep th
 
 Work through this list before you send a prompt. If a box is open, do section 2 or 3 first. It is much slower to discover a missing tool after the first prompt.
 
-- [ ] Windows 10 or 11, or macOS on Apple Silicon. This lab runs on both. Windows is required for Labs 1, 3, and 4.
-- [ ] You can install software on this machine.
 - [ ] [Rayfin Fabricator](https://github.com/spatney/rayfin-fabricator/releases/latest) is installed. Section 2 is the install.
 - [ ] GitHub Copilot is connected in Fabricator. A Microsoft 365 Copilot license does not take the place of GitHub Copilot. If Copilot sign-in is blocked, ask the instructor before you switch to your own model.
 - [ ] Node.js 22.12 or later, npm, and Git are installed. Fabricator can install them in setup. Check Node with `node -v`.
-- [ ] This repo is cloned, so you can reach `lab2/assets/` and `lab2/data/`. If you cloned it for Lab 1, use the same clone. Labs 3 and 4 need a Git clone, ideally at `C:\repos\data-conference`.
-- [ ] GitHub CLI is optional. You do not need it for the card.
-- [ ] Azure sign-in is optional for the timed lab. You need it later for the app gallery, for migrating a Power BI report, and for the publish stretch goal.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
+- [ ] This repo is cloned, so you can reach `lab2/assets/` and `lab2/data/`. If you cloned it for Lab 1, use the same clone.
 
 > **Note:**
 > Fabricator is a personal open source project by Sachin Patney. It is not an official Microsoft product. It is not affiliated with, endorsed by, sponsored by, or supported by Microsoft. The install guide is at [spatney.github.io/rayfin-fabricator](https://spatney.github.io/rayfin-fabricator/docs/start/install).
@@ -120,28 +117,39 @@ Fabricator is a desktop workbench for Rayfin (Fabric Apps) apps. Chat, preview, 
 
 1. Open the latest release: [github.com/spatney/rayfin-fabricator/releases/latest](https://github.com/spatney/rayfin-fabricator/releases/latest).
 2. On Windows 10 or 11, download the x64 setup exe. The installer is per user, not machine-wide. On the 27 November 2026 release the file is `Rayfin.Fabricator_1.67.2_x64-setup.exe`. If a newer release is at the top of that page, use that Windows setup exe.
-3. On macOS Apple Silicon, download the aarch64 DMG. On that same release the file is `Rayfin.Fabricator_1.67.2_aarch64.dmg`. Use the newer DMG if the latest release has moved on.
-4. Run the installer. On macOS, open the DMG and drag Rayfin Fabricator into Applications.
+3. Run the installer.
 
-<!-- Screenshot: Fabricator latest GitHub release, Windows setup exe and Apple Silicon DMG -->
+![](img/2026-12-02-00-37-58.png)
 
 > **Note:**
 > Windows SmartScreen may warn on a new release. Choose **More info**, then **Run anyway**. When the installer is signed, the publisher is Sachin Patney. SmartScreen can still warn.
-
-> **Note:**
-> If macOS says the app is damaged or cannot be opened, the download was quarantined. In Terminal, run `xattr -dr com.apple.quarantine "/Applications/Rayfin Fabricator.app"` once, then open the app again.
 
 On first launch, Fabricator opens setup. Work down the page, then choose **Enter Fabricator**.
 
 1. **Connect GitHub Copilot.** This step is required for the workshop. Choose **Sign in** and finish the browser or device-code steps. The account is the one that holds Copilot Pro or Pro+.
 2. **Install the tools.** Required: Node.js 22.12 or later (runs the app on this computer), npm (fetches packages), and Git (History is git). GitHub CLI (`gh`) is optional. **Local backend: rayfin-local** comes with Fabricator. There is nothing to install for it. Choose **Install** on a missing row, or **Install all**. On Windows, Fabricator tries `winget`. On macOS, it tries Homebrew. If that cannot run, use **Get it** and install from the tool's own page. If setup asks you to restart, restart, then choose **Re-check**.
-3. **Sign in to Azure.** This step is marked optional. Skip it until you want the app gallery, a Power BI report migration, or Publish. The card preview does not need Azure.
+   > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
+3. **Optional - Sign in to Azure.** Skip this for this lab for now. This step is marked optional. 
+4. **Click Enter Fabricator** to finish setup.
 
-You can bring your own model instead of Copilot: in step 1, choose **Use your own models instead**, then add OpenRouter, Ollama on this computer, or another server with an OpenAI compatible API. Do that only if the instructor says Copilot is not available. Chat and the Advisor then run on that model.
+> **Note: Technical note - ** 
+> You can bring your own model instead of Copilot: in step 1, choose **Use your own models instead**, then add OpenRouter, Ollama on this computer, or another server with an OpenAI compatible API. Do that only if the instructor says Copilot is not available. Chat and the Advisor then run on that model.
 
-<!-- Screenshot: Fabricator setup, Copilot connected, Node.js, npm, and Git checked -->
+![](img/2026-12-02-00-46-48.png)
 
-What you can do in the window, once a project is open:
+
+
+
+## 3. Create the project
+
+1. On Home, select **New project**.
+2. Project name: `Session Takeaway Card Maker`.
+3. Select **Create project**.
+
+> **Note:**
+> You can set the folder location by clicking **Change folder** before creating the project.
+
+Once you have started a new project, the window shows:
 
 - Chat to build, pick a model, and attach files or images. You can also mention a file with `@`.
 - Watch a live preview. The app runs on this computer through `rayfin-local`.
@@ -153,13 +161,7 @@ What you can do in the window, once a project is open:
 - MCP servers, skills, and secrets, from Plugins and from Code. Not this lab.
 - The app gallery, and Publish to Microsoft Fabric. Both want an Azure sign-in. Publishing is a stretch goal.
 
-<!-- Screenshot: Fabricator Home after Enter Fabricator -->
-
-## 3. Create the project
-
-1. On Home, select **New project**.
-2. Project name: `Session Takeaway Card Maker`.
-3. Select **Create project**.
+![](img/2026-12-02-00-55-27.png)
 
 A new project starts from the Rayfin Universal App template. There is no template picker. Fabricator installs the project, starts git history, and opens the Build view with chat ready. The preview on the right is the template app, running on this computer. That is expected. You have not described the card yet.
 
@@ -178,9 +180,7 @@ The project folder is the one Fabricator just created. If you cannot find it yet
 > **Note:**
 > You can attach images to the chat so the agent can use them. Drag the files onto the chat bar, or use the attach control. An attachment is not a substitute for the copy in `public/card-styles/` once the app is running.
 
-<!-- Screenshot: New project dialog, name Session Takeaway Card Maker, chat still empty -->
-
-<!-- Screenshot: public/card-styles with the four jpg files and styles.json -->
+![](img/2026-12-02-00-59-04.png)
 
 ## 4. Easy win: build the card
 
@@ -188,13 +188,21 @@ Budget about 10 to 15 minutes for this section. Write the spec first, then send 
 
 Read the spec once and change the last line if you want a different out-of-scope boundary. A spec you have actually looked at is the point of the step.
 
+This is just a simple spec for the card maker, not a prompt yet. It tells what the app should do and what is out of scope.
+
 ```text
 App: Session Takeaway Card Maker
+
 User: an attendee who just left a talk at Power Conference 2026 in Prague and wants a card to post on LinkedIn or X
+
 Job: type a session title, a speaker name, and three takeaways, preview a branded card, and export a PNG
+
 Data: what the attendee types. One example only, so the preview is not blank. No session catalog in this pass.
+
 Styles: the four files style-dark-conference.jpg (Dark Conference), style-clean-light.jpg (Clean Light), style-bold-quote.jpg (Bold Quote), and style-prague-evening.jpg (Prague Evening), plus styles.json for text color and the safe text area. They live in lab2/assets/ or in public/card-styles/.
+
 Export: a PNG at LinkedIn 1200x627 or Square 1080x1080, drawn on an HTML Canvas at that exact size.
+
 Out of scope: a database, a backend, a session picker, a headshot, a caption, and publishing.
 ```
 
@@ -203,7 +211,7 @@ Out of scope: a database, a backend, a session picker, a headshot, a caption, an
 The first lines name the app and the attendee, so the agent builds a card for someone posting about a talk, not a conference website. The data line allows one example and blocks a made-up session catalog. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` is the contract for the art. Naming those exact files stops the agent from inventing its own backgrounds or using placeholders. The out-of-scope line keeps the database, the session picker, and publishing out of the first pass. Change that last line if you want a different boundary, then leave the rest.
 
 > **Note:**
-> The out-of-scope line is doing real work. The Universal App template can tempt the agent into a data model. This card does not need one. You can add a session picker as a stretch goal after the PNG export is the right size.
+> The out-of-scope line is helpful. The Universal App template can tempt the agent into a data model. Stating what is clearly out of scope helps focus the model's attention. This card app does not need a semantic model for now. You can add a session picker as a stretch goal after the PNG export is the right size.
 
 When the spec is written and the five files are copied or attached, paste this starter prompt.
 
@@ -515,6 +523,7 @@ It defines the zip as numbered slides with a fixed job for each one, so the agen
 - **SmartScreen blocks the installer.** **More info**, then **Run anyway**. See section 2.
 - **macOS says the app is damaged.** Run the `xattr` command in section 2 once, then open Fabricator again.
 - **Setup says Node.js is missing or too old.** You need 22.12 or later. Use **Install** in setup, or install Node.js yourself, then **Re-check**. npm is installed with Node.js. Git is required for History.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
 - **Copilot sign-in fails.** Finish the device code in the browser with the GitHub account that holds Copilot. A Microsoft 365 Copilot license is not enough. Ask the instructor before you switch to your own model.
 - **The preview never loads.** `rayfin-local` may be blocked on a managed PC. Read the message in Fabricator. The install guide links to the page for a blocked local backend. You can still read the project files under **Code**.
 - **The agent invented a gradient or a placeholder background.** The four jpg files are not in the project, or the prompt was sent before the copy. Copy them into `public/card-styles/` and send the repair prompt in section 5.

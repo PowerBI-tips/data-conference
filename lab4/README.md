@@ -109,6 +109,8 @@ Do this section before 14:30, during the lecture or the break. The CLI install d
 
 The skill runs the `powerbi-report-author` CLI. The skill can install it on its own the first time, but conference Wi-Fi and approval prompts make that slow. Install it now. The CLI needs Node.js 20 or later. The workshop minimum is 22.12, which you checked in Lab 3. This is the install line from the skill itself:
 
+> **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
+
 ```powershell
 npm install -g @microsoft/powerbi-report-authoring-cli@latest
 powerbi-report-author --version

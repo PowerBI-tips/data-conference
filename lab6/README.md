@@ -83,6 +83,7 @@ Check every box before you create the project.
 
 - [ ] Windows 10 or 11, or macOS. This lab runs on both.
 - [ ] Node.js 22.12 or later and npm. Check with `node -v` and `npm -v` in a new terminal.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
 - [ ] VS Code with GitHub Copilot Chat in **Agent** mode, the same setup as Labs 3 to 5. Any coding agent that can read and edit files works.
 - [ ] A modern browser: Edge, Chrome, or Firefox.
 - [ ] Internet for the `npm create` and `npm install` step only. After that, the lab works offline.
@@ -566,6 +567,7 @@ Everything above runs offline. When you are back at a desk with a Fabric workspa
 ## If something fails
 
 - **`npm create` fails or hangs.** Check internet and that `node -v` is 22.12 or later. On a managed PC, npm may be blocked by a proxy. Ask the instructor for a zip of the project.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
 - **"No workspace targeting context".** You ran `npm run dev`. That deploys to Fabric. Use `npx vite` before section 5 and `npm run dev:local` after.
 - **The host app stays on the sign-in page.** Local only mode is not on. Check that `.env.offline` is in the project root (not in `src/` or `rayfin/`), that it says `VITE_LOCAL_ONLY=true`, and that you started with `npm run dev:local`. Restart Vite after you change an env file.
 - **"VITE_RAYFIN_PUBLISHABLE_KEY environment variable is required".** The local only check in `bootstrapAuth()` is below the publishable key check. Move it to the very first line of the function.

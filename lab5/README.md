@@ -105,6 +105,7 @@ Work through this list before you scaffold. Fix a gap now.
 
 - [ ] Windows 11 or macOS. The core lab runs on both. Section 6 with MCP needs Power BI Desktop, so Windows. Section 6 also has a file-only route that works on a Mac.
 - [ ] Node.js 22.12 or later, the workshop minimum. The template README also accepts 20.19 or later, because that is what Vite 8 needs, but use 22.12 or later so every lab runs on the same version. Check with `node -v`.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
 - [ ] Git. The scaffolder fetches the template from GitHub, and git is your undo. Check with `git --version`.
 - [ ] VS Code with GitHub Copilot Chat in Agent mode, signed in. This is the same setup as Labs 3 and 4.
 - [ ] Internet access for the scaffold and `npm install`. After that, the demo runs without a network.
@@ -686,6 +687,7 @@ The **Formula** section already renders the DAX in `src/components/catalog/deep-
 - **`npm create` ignores `--template-name` and asks which template.** PowerShell dropped the `--`. Use `npm.cmd create ...`, or pick **Semantic Directory** from the list.
 - **The scaffold fails while fetching the template.** The CLI fetches it from GitHub with git. Check `git --version`, the venue Wi-Fi, and a proxy. Try again on a phone hotspot.
 - **`npm install` fails with an engine error.** Node is too old. You need 22.12 or later, the workshop minimum. Install 22 LTS, open a new terminal, and run `npm install` again.
+  > **Note:** On Windows, you can install Node.js 24 with `winget install -e --id OpenJS.NodeJS.24`. Open a new terminal after it finishes so `node` is on your PATH.
 - **`npm run dev` fails in `predev`.** That is `rayfin env --framework vite`. Start the dev server with `npx vite` instead. Demo mode does not need `.env.local`.
 - **A sign-in page or "can't open this app outside Fabric" shows up.** The app found all five `VITE_*` values in a `.env.local` file, so it went to Live mode. For this lab, rename `.env.local` to `.env.local.off` and restart `npm run dev`.
 - **The page is blank.** Open the browser dev tools console. A TypeScript error from the last agent edit is the usual cause. Run `npx tsc -b`, paste the error into the chat, and ask the agent to fix only that error.
