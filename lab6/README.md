@@ -30,17 +30,7 @@ When the lab is done, an attendee can:
 
 ## Time and pace
 
-This lab is the hands-on part of Block 7 (16:00 to 17:00) on Wednesday 2 December 2026, and it is the last lab of the day. Lab time in the room is 16:30 to 17:00 (30 minutes). The whole lab, stretch goals included, takes 60 to 90 minutes. That is more than the room slot on purpose. In the room, do what fits in the 30 minutes. Everything after that is extra, for people who finish early or want to keep going at home. Everything in this lab runs in your browser. There is no Fabric workspace, no database, and no Power BI API call.
-
-Suggested pace:
-
-- Minutes 0 to 10: sections 1 and 2. Node is checked and the IBCS Trainer project is created. No prompt yet.
-- Minutes 10 to 20: section 3. You play the game file on its own and learn the rules it teaches.
-- Minutes 20 to 30: section 4. The agent explains the codebase. Nothing changed.
-- Minutes 30 to 45: section 5. The agent makes the full app run locally, and a finished run is saved in your browser.
-- Minutes 45 to 60: sections 6 and 7. A new IBCS rule as level 10, then a scoring change.
-- Minutes 60 to 90: sections 8 and 9, then stretch goals.
-- If you are behind at minute 40: copy the files from `lab6/reference/local-mode/` (see section 5), then go straight to section 6.
+This lab is the hands-on part of Block 7, and it is the last lab of the day. Lab time in the room is (30 minutes). The whole lab, stretch goals included, takes 60 to 90 minutes. That is more than the room slot on purpose. In the room, do what fits in the 30 minutes. Everything after that is extra, for people who finish early or want to keep going at home. Everything in this lab runs in your browser. There is no Fabric workspace, no database, and no Power BI API call.
 
 > **Note:**
 > IBCS stands for International Business Communication Standards. It is a set of rules for clear business charts and reports: actuals are solid, plan is outlined, forecast is hatched, previous year is light grey, no pie charts, and no axis breaks. You will see all of these in the game. Read more at [ibcs.com](https://www.ibcs.com/).
