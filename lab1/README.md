@@ -276,7 +276,6 @@ Before you write the app, tell me your plan in a few lines: which file you will 
 
 It states the outcome and the user first, so the agent builds a planner for an attendee. It names `lab1/data/sessions.csv` and `lab1/data/sessions.json` and the exact fields, so the agent does not guess column names or invent rows. The separator rule stops it from splitting taglines on commas. The feature list is a checklist it can verify, including the conflict rule and a concrete endpoint example. "First pass, keep it simple" plus an explicit out-of-scope list keeps keynote, lunch, and export out of this turn. The layout lines set UI expectations without a visual design spec. The last paragraph asks the agent to explain its plan and confirm assumptions before it builds.
 
-<!-- Screenshot: starter prompt in the chat bar, sessions.csv attached -->
 
 ## 5. Watch the agent, then test the Schedule Builder
 
@@ -296,8 +295,6 @@ Use only the attached sessions.csv. Show each session_id once. Do not add sessio
 It restates the two rules the first build broke: the attached CSV is the only source, and `session_id` is the identity. It is short on purpose, so the agent fixes the count instead of redesigning the app.
 
 If a permission prompt appears, allow the tools that read the attached CSV and write the app project. Do not paste a token, password, or key into the chat.
-
-<!-- Screenshot: View mode preview of the Thursday schedule grid -->
 
 Run this test. Fix misses with a short follow-up rather than rebuilding from scratch.
 
@@ -471,6 +468,8 @@ It limits the export to the current bookmarks, not the full catalog. The JSON fi
 ### Publish to the workshop workspace
 
 Select **Publish** on the app pane toolbar and choose the workshop workspace on Fabric capacity.
+
+You will use the instructor supplied username and password to publish your app. 
 
 After it opens in the workspace, repeat one conflict check: bookmark two sessions in the same time block and confirm the warning is still there.
 

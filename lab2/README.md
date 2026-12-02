@@ -211,7 +211,7 @@ Out of scope: a database, a backend, a session picker, a headshot, a caption, an
 The first lines name the app and the attendee, so the agent builds a card for someone posting about a talk, not a conference website. The data line allows one example and blocks a made-up session catalog. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, `style-prague-evening.jpg`, and `styles.json` is the contract for the art. Naming those exact files stops the agent from inventing its own backgrounds or using placeholders. The out-of-scope line keeps the database, the session picker, and publishing out of the first pass. Change that last line if you want a different boundary, then leave the rest.
 
 > **Note:**
-> The out-of-scope line is helpful. The Universal App template can tempt the agent into a data model. Stating what is clearly out of scope helps focus the model's attention. This card app does not need a semantic model for now. You can add a session picker as a stretch goal after the PNG export is the right size.
+> The out-of-scope line is helpful again. The Universal App template can tempt the agent into a data model. Stating what is clearly out of scope helps focus the model's attention. This card app does not need a semantic model for now. You can add a session picker as a stretch goal after the PNG export is the right size.
 
 When the spec is written and the five files are copied or attached, paste this starter prompt.
 
@@ -259,7 +259,7 @@ Before you write the app, tell me the folder that holds the four jpg files and s
 
 It opens with the outcome and the user, so the agent builds a posting card for one attendee. The data block allows one named example and then forbids any other invented sessions, which keeps the turn small. Naming `style-dark-conference.jpg`, `style-clean-light.jpg`, `style-bold-quote.jpg`, and `style-prague-evening.jpg`, and pointing at `styles.json` for text color and the safe text area, stops the agent from inventing its own backgrounds or using placeholders. The draw rules say those files are full-bleed cover-fit backgrounds behind the text, both in the live preview and in the exported PNG, so the download matches the screen. The feature list is a checklist: the form, the ratio toggle, the style picker, wrapping, and an HTML Canvas at 1200 by 627 or 1080 by 1080. "First pass, keep it simple" plus the out-of-scope list keeps a database and a session picker out of this turn. The last paragraph asks the agent to confirm the file path and the canvas size before it builds.
 
-<!-- Screenshot: starter prompt in the chat, the four style images attached or already in public/card-styles -->
+![](img/2026-12-02-00-59-04.png)
 
 ## 5. Test the card
 
@@ -269,7 +269,7 @@ It opens with the outcome and the user, so the agent builds a posting card for o
 
 If a permission prompt appears, allow the tools that read the project and write the app files. Do not paste a token, password, or key into the chat.
 
-<!-- Screenshot: live preview, form on one side, Dark Conference card on the other -->
+![](img/2026-12-02-01-00-00.png)
 
 Run this test. Fix misses with a short follow-up rather than rebuilding from scratch.
 
@@ -287,7 +287,12 @@ Run this test. Fix misses with a short follow-up rather than rebuilding from scr
 12. Put focus in the title field with the keyboard and reach **Export PNG** without the mouse.
 
 > **Note:**
-> The export has to happen in the browser. This lab does not use a backend, a database, or a Fabric connection to make the PNG. If the agent starts adding a table to store cards, tell it to keep the form in the page.
+> The export has to happen in the browser. Thus clicking export will not work when running inside the editor. To Test the PNG you can copy the localhost and port and place it in your web browser. Then export as usual. 
+
+![](img/2026-12-02-01-30-05.png)
+
+> **Note:**
+> This lab does not use a backend, a database, or a Fabric connection to make the PNG. If the agent starts adding a table to store cards, tell it to keep the form in the page.
 
 If the size is wrong, or the background is not one of the four photos, send this. Do not rewrite the starter prompt first.
 
@@ -307,8 +312,6 @@ Read textColor, accentColor, and safeTextArea from styles.json next to those fil
 
 It names the failure and says not to rebuild, so this turn repairs the card you already have. Repeating the four file names keeps the agent on the real backgrounds. `styles.json` is the source for text color and the safe text area. The canvas sizes are restated so the PNG matches the ratio you selected, in the preview and in the file.
 
-<!-- Screenshot: exported PNG, 1200 by 627, photo background full bleed -->
-
 ## 6. Change one element with Point and Edit
 
 Point and Edit is how you point at a part of the app instead of describing it in a paragraph. A marked-up screenshot does the same job when the click is ambiguous.
@@ -319,7 +322,7 @@ Point and Edit is how you point at a part of the app instead of describing it in
 4. Paste the prompt below and send it. Wait for the turn to finish.
 5. Check the speaker name. It is on its own line under the title, smaller than the title, and still inside the safe text area. The four photo backgrounds are still the backgrounds. Export once and confirm the PNG matches.
 
-<!-- Screenshot: Point and Edit, speaker name on the card selected, chip in the chat -->
+![](img/2026-12-02-01-34-31.png)
 
 ```text
 The element I selected is the speaker name on the card. Put the speaker name on its own line under the title. Make it smaller than the title. Keep it inside the safe text area from styles.json for the selected style. Do not change the form fields.
@@ -358,9 +361,9 @@ Change the Export PNG button label to Download PNG. Change nothing else.
 
 It is the smallest change that still edits a file, so Fabricator saves a new version you can compare in History. "Change nothing else" keeps the diff to one line.
 
-<!-- Screenshot: Code, History, at least two versions -->
+![](img/2026-12-02-01-36-10.png)
 
-<!-- Screenshot: Advisor, one finding expanded, Why it matters visible -->
+![](img/2026-12-02-01-36-40.png)
 
 ## 8. Done when
 
